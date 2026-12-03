@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevTalks — از ایده تا merge، کنار هم می‌سازیم</title>
+  <meta name="description" content="DevTalks جامعه‌ای باز از توسعه‌دهنده‌های ایرانی است؛ پروژه‌های متن‌باز، رویدادها، اعضا و یادداشت‌های فنی.">
+  <meta name="theme-color" content="#090d13">
+  <script>try { var t = localStorage.getItem("dt-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="index">
+<a class="skip-link" href="#main">پرش به محتوا</a>
+
+<div class="app">
+  <div id="titlebar"></div>
+  <div id="tabbar" class="tabbar"></div>
+
+  <div class="workspace">
+    <div id="activitybar" class="activitybar"></div>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="editor" id="main">
+      <div id="breadcrumbs" class="crumbs"></div>
+      <div class="editor-scroll" id="editorScroll">
+        <div class="page">
+
+          <section class="hero">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">
+                <span class="live"></span>
+                <span class="mono">social coding</span>
+                <span class="sep"></span>
+                <span>تهران · آنلاین · از ۱۳۹۷</span>
+              </div>
+              <h1>از ایده تا <span class="grad mono">merge</span>،<br>کنار هم می‌سازیم.</h1>
+              <p class="hero-lede">
+                DevTalks یک جامعهٔ باز از توسعه‌دهنده‌های ایرانی است؛ برای <b>یادگیری عملی</b>،
+                ساختن <b>پروژه‌های متن‌باز</b> و آشنایی با آدم‌هایی که مثل تو فکر می‌کنند.
+                نه فقط تماشا کردن — اینجا کد می‌زنیم.
+              </p>
+              <div class="hero-actions">
+                <a class="btn primary lg" href="join.html">
+                  <i data-icon="sparkles"></i>
+                  به جامعه بپیوند
+                  <i data-icon="arrow-left"></i>
+                </a>
+                <a class="btn ghost lg" href="projects.html">
+                  <i data-icon="package"></i>
+                  مرور پروژه‌ها
+                </a>
+              </div>
+              <div class="hero-stats">
+                <div class="hero-stat"><b>۲٬۴۰۰<span class="unit">+</span></b><span>عضو فعال</span></div>
+                <div class="hero-stat"><b>۳۸</b><span>پروژهٔ متن‌باز</span></div>
+                <div class="hero-stat"><b>۲۴</b><span>رویداد برگزارشده</span></div>
+                <div class="hero-stat"><b>۱۲.۶k</b><span>ستاره در گیت‌هاب</span></div>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="window agent-window">
+                <div class="winbar">
+                  <div class="win-dots"><i></i><i></i><i></i></div>
+                  <div class="win-title"><i data-icon="bot"></i><b>agent.chat</b><span>— OpenCode</span></div>
+                  <div class="win-actions"><span>claude-sonnet-4</span></div>
+                </div>
+                <div class="agent-body">
+                  <div class="agent-id">
+                    <span class="agent-bot"><i data-icon="bot"></i></span>
+                    <span class="agent-name">OpenCode <span>/ agent</span></span>
+                    <span class="agent-model">claude-sonnet</span>
+                  </div>
+                  <div class="msg user">برای بچه‌های فرانت‌اند یک رویداد خوب پیدا کن؛ ترجیحاً آنلاین.</div>
+                  <div class="agent-thread">
+                    <div class="tool-line">
+                      <span class="t-ic"><i data-icon="search" class="icon-xs"></i></span>
+                      <span>search events/</span><b>4 results</b>
+                    </div>
+                    <div class="tool-line">
+                      <span class="t-ic"><i data-icon="check" class="icon-xs"></i></span>
+                      <span>read agenda.md</span><span>— 12 lines</span>
+                    </div>
+                    <div class="tool-line">
+                      <span class="t-ic purple"><i data-icon="git-branch" class="icon-xs"></i></span>
+                      <span>filter by</span><b>frontend · online</b>
+                    </div>
+                  </div>
+                  <div class="agent-answer">
+                    پیشنهادم <b>DevTalks #24</b> است: «معماری رویدادمحور در مقیاس».
+                    <br>۱۲ دی، آنلاین و ثبت‌نامش باز است.
+                    <div class="ev-mini">
+                      <span class="ev-mini-date">12 DEY · 18:00</span>
+                      <b>۴۲ صندلی باقی مانده</b>
+                    </div>
+                  </div>
+                  <div class="agent-foot">
+                    <i data-icon="sparkles" class="icon-xs"></i>
+                    <span class="placeholder">از ایجنت بپرس…</span>
+                    <i data-icon="arrow-up-right" class="icon-xs"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="window term-window">
+                <div class="winbar">
+                  <div class="win-dots"><i></i><i></i><i></i></div>
+                  <div class="win-title"><i data-icon="terminal"></i><b>zsh</b><span>— devtalks</span></div>
+                  <div class="win-actions"><span>80×24</span></div>
+                </div>
+                <div class="term-body">
+                  <div class="term-line" style="--i:0"><span class="p">➜</span> <span class="path">~/devtalks</span> <span class="mut">$</span> devtalks init --community</div>
+                  <div class="term-line" style="--i:1"><span class="ok">✔</span> cloned devtalks/community <span class="mut">(2.4k members)</span></div>
+                  <div class="term-line" style="--i:2"><span class="ok">✔</span> 38 projects · 24 events · 8 mentors</div>
+                  <div class="term-line" style="--i:3"><span class="p">➜</span> <span class="path">~/devtalks</span> <span class="mut">$</span> npm run join <span class="term-cursor"></span></div>
+                </div>
+              </div>
+
+              <div class="float-chip top"><i data-icon="git-commit"></i> commit: “hello, world”</div>
+            </div>
+          </section>
+
+          <section class="section-tight" style="margin-top:22px">
+            <div class="repo-banner" data-reveal>
+              <div class="repo-tile"><i data-icon="git-branch"></i></div>
+              <div class="repo-banner-main">
+                <div class="repo-path">devtalks <span>/</span> community
+                  <span class="badge" style="font-family:var(--font-mono);font-size:9px;margin-inline-start:6px">Public</span>
+                </div>
+                <p>یک مخزن زنده: پروژه‌های متن‌باز، رویدادها و آدم‌هایی که با هم کامیت می‌کنند.</p>
+              </div>
+              <div class="repo-banner-actions">
+                <button class="btn sm" data-toast="ستاره ثبت شد — ممنون!">
+                  <i data-icon="star" class="icon-sm"></i> Star <b class="mono">12.4k</b>
+                </button>
+                <button class="btn sm" data-toast="لینک فورک کپی شد">
+                  <i data-icon="git-fork" class="icon-sm"></i> Fork <b class="mono">1.2k</b>
+                </button>
+                <button class="btn sm ghost" data-toast="یادآوری رویدادها فعال شد">
+                  <i data-icon="eye" class="icon-sm"></i> Watch
+                </button>
+              </div>
+              <div style="flex-basis:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px">
+                <div class="langbar" style="flex:1 1 260px">
+                  <i style="width:34%;background:var(--c-ts)" title="TypeScript"></i>
+                  <i style="width:22%;background:var(--c-go)" title="Go"></i>
+                  <i style="width:18%;background:var(--c-py)" title="Python"></i>
+                  <i style="width:12%;background:var(--c-rust)" title="Rust"></i>
+                  <i style="width:9%;background:var(--c-kotlin)" title="Kotlin"></i>
+                  <i style="width:5%;background:var(--muted)" title="Other"></i>
+                </div>
+                <div class="meta-row" style="font-size:10px;gap:10px">
+                  <span class="item"><i class="lang-dot dot-ts"></i> TypeScript ۳۴٪</span>
+                  <span class="item"><i class="lang-dot dot-go"></i> Go ۲۲٪</span>
+                  <span class="item"><i class="lang-dot dot-py"></i> Python ۱۸٪</span>
+                  <span class="item"><i class="lang-dot dot-rust"></i> Rust ۱۲٪</span>
+                  <span class="item"><i class="lang-dot dot-kotlin"></i> Kotlin ۹٪</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="events">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow"><span class="live"></span> events / upcoming</div>
+                <h2 class="section-title"><span class="hash">#</span>رویدادهای پیش‌رو</h2>
+                <p class="section-sub">حضوری و آنلاین؛ با ثبت‌نام رایگان برای اعضای جامعه.</p>
+              </div>
+              <a class="section-link" href="events.html">تقویم کامل رویدادها <i data-icon="arrow-left" class="icon-sm"></i></a>
+            </div>
+
+            <div class="grid grid-3">
+              <article class="card event-card" data-reveal>
+                <div class="ev-top">
+                  <div class="datebox"><b>۱۲</b><span>دی ۱۴۰۵</span></div>
+                  <div class="ev-top-right">
+                    <h3 class="ev-title"><a href="event.html">DevTalks #24 — معماری رویدادمحور در مقیاس</a></h3>
+                    <div class="ev-meta">
+                      <span><i data-icon="clock"></i> ۱۸:۰۰ تا ۲۰:۳۰</span>
+                      <span><i data-icon="globe"></i> آنلاین · پلتفرم اختصاصی</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="chips">
+                  <span class="badge green"><span class="dot"></span> ثبت‌نام باز</span>
+                  <span class="badge">سخنرانی + پرسش‌وپاسخ</span>
+                </div>
+                <div class="ev-cap">
+                  <div class="ev-cap-row"><span>ظرفیت باقی‌مانده</span><b>۴۲ / ۱۸۰</b></div>
+                  <div class="progress"><span style="width:77%"></span></div>
+                </div>
+                <div class="ev-foot">
+                  <div class="meta-row" style="font-size:9.5px"><span class="item"><i data-icon="users" class="icon-xs"></i> ۱۳۸ نفر</span></div>
+                  <a class="btn sm primary" href="event.html">ثبت‌نام <i data-icon="arrow-left" class="icon-xs"></i></a>
+                </div>
+              </article>
+
+              <article class="card event-card" data-reveal>
+                <div class="ev-top">
+                  <div class="datebox"><b>۲۵</b><span>آذر ۱۴۰۵</span></div>
+                  <div class="ev-top-right">
+                    <h3 class="ev-title"><a href="events.html">هکاتون متن‌باز پاییز</a></h3>
+                    <div class="ev-meta">
+                      <span><i data-icon="clock"></i> ۰۹:۰۰ تا ۲۱:۰۰ · یک روز</span>
+                      <span><i data-icon="map-pin"></i> تهران · کارگاه نوآوری</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="chips">
+                  <span class="badge orange"><span class="dot"></span> حضوری</span>
+                  <span class="badge">تیم‌های ۴ نفره</span>
+                </div>
+                <div class="ev-cap">
+                  <div class="ev-cap-row"><span>ظرفیت باقی‌مانده</span><b>۱۶ / ۸۰</b></div>
+                  <div class="progress"><span style="width:80%"></span></div>
+                </div>
+                <div class="ev-foot">
+                  <div class="meta-row" style="font-size:9.5px"><span class="item"><i data-icon="users" class="icon-xs"></i> ۶۴ نفر</span></div>
+                  <a class="btn sm" href="events.html">ثبت‌نام <i data-icon="arrow-left" class="icon-xs"></i></a>
+                </div>
+              </article>
+
+              <article class="card event-card" data-reveal>
+                <div class="ev-top">
+                  <div class="datebox"><b>۰۳</b><span>بهمن ۱۴۰۵</span></div>
+                  <div class="ev-top-right">
+                    <h3 class="ev-title"><a href="events.html">کارگاه Rust: از صفر تا یک CLI واقعی</a></h3>
+                    <div class="ev-meta">
+                      <span><i data-icon="clock"></i> ۱۷:۰۰ تا ۲۰:۰۰</span>
+                      <span><i data-icon="globe"></i> آنلاین · محدود به ۴۰ نفر</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="chips">
+                  <span class="badge accent"><span class="dot"></span> کارگاه عملی</span>
+                  <span class="badge">پیش‌نیاز: برنامه‌نویسی پایه</span>
+                </div>
+                <div class="ev-cap">
+                  <div class="ev-cap-row"><span>ظرفیت باقی‌مانده</span><b>۱۸ / ۴۰</b></div>
+                  <div class="progress"><span style="width:55%"></span></div>
+                </div>
+                <div class="ev-foot">
+                  <div class="meta-row" style="font-size:9.5px"><span class="item"><i data-icon="users" class="icon-xs"></i> ۲۲ نفر</span></div>
+                  <a class="btn sm" href="events.html">ثبت‌نام <i data-icon="arrow-left" class="icon-xs"></i></a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="projects">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">open source / community</div>
+                <h2 class="section-title"><span class="hash">#</span>پروژه‌هایی که با هم می‌سازیم</h2>
+                <p class="section-sub">متن‌باز، قابل فورک و آمادهٔ اولین pull request تو.</p>
+              </div>
+              <a class="section-link" href="projects.html">همهٔ پروژه‌ها <i data-icon="arrow-left" class="icon-sm"></i></a>
+            </div>
+
+            <div class="grid grid-3">
+              <article class="card repo-card hover" data-reveal>
+                <div class="repo-top">
+                  <div class="repo-ic"><i data-icon="layers"></i></div>
+                  <div style="min-width:0">
+                    <div class="repo-name"><a href="project.html">تاش</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">MIT</span></div>
+                    <div class="repo-owner">devtalks / taash</div>
+                  </div>
+                </div>
+                <p class="repo-desc">دیزاین سیستم راست‌چین و دسترس‌پذیر برای ساخت محصولات فارسی؛ از توکن تا کامپوننت.</p>
+                <div class="chips">
+                  <span class="tag plain">design-system</span><span class="tag plain">rtl</span><span class="tag plain">react</span>
+                </div>
+                <div class="repo-meta">
+                  <span class="item"><i class="lang-dot dot-ts"></i> TypeScript</span>
+                  <span class="item"><i data-icon="star"></i> <b>۲٬۱۴۰</b></span>
+                  <span class="item"><i data-icon="git-fork"></i> <b>۱۴۸</b></span>
+                </div>
+                <div class="repo-foot">
+                  <div class="avatars-lg">
+                    <span class="av" style="--a1:#2f81f7;--a2:#a371f7">س</span>
+                    <span class="av" style="--a1:#f778ba;--a2:#d29922">پ</span>
+                    <span class="av" style="--a1:#1f9d8f;--a2:#3fb950">ا</span>
+                  </div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">۲ روز پیش</span>
+                </div>
+              </article>
+
+              <article class="card repo-card hover" data-reveal>
+                <div class="repo-top">
+                  <div class="repo-ic green"><i data-icon="terminal"></i></div>
+                  <div style="min-width:0">
+                    <div class="repo-name"><a href="projects.html">نجوا</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">MIT</span></div>
+                    <div class="repo-owner">devtalks / najva</div>
+                  </div>
+                </div>
+                <p class="repo-desc">کلاینت HTTP ترمینالی با TUI فارسی؛ جایگزین سبک برای curl و httpie در workflow روزمره.</p>
+                <div class="chips">
+                  <span class="tag plain">cli</span><span class="tag plain">tui</span><span class="tag plain">go</span>
+                </div>
+                <div class="repo-meta">
+                  <span class="item"><i class="lang-dot dot-go"></i> Go</span>
+                  <span class="item"><i data-icon="star"></i> <b>۱٬۴۲۰</b></span>
+                  <span class="item"><i data-icon="git-fork"></i> <b>۹۲</b></span>
+                </div>
+                <div class="repo-foot">
+                  <div class="avatars-lg">
+                    <span class="av" style="--a1:#1f9d8f;--a2:#00add8">ا</span>
+                    <span class="av" style="--a1:#e85d4a;--a2:#bc8cff">ر</span>
+                  </div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">۵ روز پیش</span>
+                </div>
+              </article>
+
+              <article class="card repo-card hover" data-reveal>
+                <div class="repo-top">
+                  <div class="repo-ic purple"><i data-icon="database"></i></div>
+                  <div style="min-width:0">
+                    <div class="repo-name"><a href="projects.html">پرسمان</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">Apache-2.0</span></div>
+                    <div class="repo-owner">devtalks / porseman</div>
+                  </div>
+                </div>
+                <p class="repo-desc">پایپ‌لاین RAG برای اسناد فارسی؛ جستجوی معنایی، ارزیابی و پاسخ مبتنی بر منبع.</p>
+                <div class="chips">
+                  <span class="tag plain">rag</span><span class="tag plain">llm</span><span class="tag plain">nlp</span>
+                </div>
+                <div class="repo-meta">
+                  <span class="item"><i class="lang-dot dot-py"></i> Python</span>
+                  <span class="item"><i data-icon="star"></i> <b>۹۸۰</b></span>
+                  <span class="item"><i data-icon="git-fork"></i> <b>۷۷</b></span>
+                </div>
+                <div class="repo-foot">
+                  <div class="avatars-lg">
+                    <span class="av" style="--a1:#a371f7;--a2:#f778ba">ن</span>
+                    <span class="av" style="--a1:#2f81f7;--a2:#00add8">ح</span>
+                  </div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">۱ هفته پیش</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="members">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">people / behind the code</div>
+                <h2 class="section-title"><span class="hash">#</span>آدم‌های پشت کدها</h2>
+                <p class="section-sub">۲٬۴۰۰ توسعه‌دهنده؛ از فرانت‌اند و بک‌اند تا هوش مصنوعی و امنیت.</p>
+              </div>
+              <a class="section-link" href="members.html">همهٔ اعضا <i data-icon="arrow-left" class="icon-sm"></i></a>
+            </div>
+
+            <div class="grid grid-4">
+              <article class="card member-card hover">
+                <div class="member-cover" style="--a1:#1f6feb;--a2:#a371f7"></div>
+                <div class="member-body">
+                  <div class="member-avatar-row">
+                    <span class="avatar" style="--a1:#2f81f7;--a2:#a371f7">س</span>
+                    <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                  </div>
+                  <div class="member-name"><a href="member.html">سارا احمدی</a><span class="handle">@saraahmadi</span></div>
+                  <div class="member-role">Frontend Engineer · دیجی‌کالا</div>
+                  <div class="member-loc"><i data-icon="map-pin"></i> تهران</div>
+                  <div class="member-skills"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag plain">Design System</span></div>
+                  <div class="member-stats">
+                    <span><i data-icon="package" class="icon-xs"></i> <b>۱۲</b> پروژه</span>
+                    <span><i data-icon="star" class="icon-xs"></i> <b>۳٬۲k</b></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card member-card hover">
+                <div class="member-cover" style="--a1:#0e7490;--a2:#3fb950"></div>
+                <div class="member-body">
+                  <div class="member-avatar-row">
+                    <span class="avatar" style="--a1:#1f9d8f;--a2:#3fb950">ا</span>
+                    <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                  </div>
+                  <div class="member-name"><a href="members.html">امیرحسین کریمی</a><span class="handle">@amirkarimi</span></div>
+                  <div class="member-role">Backend Engineer · اسنپ</div>
+                  <div class="member-loc"><i data-icon="map-pin"></i> اصفهان</div>
+                  <div class="member-skills"><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag plain">gRPC</span></div>
+                  <div class="member-stats">
+                    <span><i data-icon="package" class="icon-xs"></i> <b>۹</b> پروژه</span>
+                    <span><i data-icon="star" class="icon-xs"></i> <b>۱٬۸k</b></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card member-card hover">
+                <div class="member-cover" style="--a1:#9d174d;--a2:#d29922"></div>
+                <div class="member-body">
+                  <div class="member-avatar-row">
+                    <span class="avatar" style="--a1:#f778ba;--a2:#d29922">ن</span>
+                    <span class="member-online"><span class="status-dot away"></span> در جلسه</span>
+                  </div>
+                  <div class="member-name"><a href="members.html">نگار موسوی</a><span class="handle">@negarm</span></div>
+                  <div class="member-role">ML Engineer · مستقل</div>
+                  <div class="member-loc"><i data-icon="map-pin"></i> تهران</div>
+                  <div class="member-skills"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag plain">RAG</span></div>
+                  <div class="member-stats">
+                    <span><i data-icon="package" class="icon-xs"></i> <b>۷</b> پروژه</span>
+                    <span><i data-icon="star" class="icon-xs"></i> <b>۲٬۴k</b></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card member-card hover">
+                <div class="member-cover" style="--a1:#3730a3;--a2:#06b6d4"></div>
+                <div class="member-body">
+                  <div class="member-avatar-row">
+                    <span class="avatar" style="--a1:#6366f1;--a2:#06b6d4">م</span>
+                    <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                  </div>
+                  <div class="member-name"><a href="members.html">مریم رستمی</a><span class="handle">@maryamr</span></div>
+                  <div class="member-role">Platform Engineer · کافه‌بازار</div>
+                  <div class="member-loc"><i data-icon="map-pin"></i> تهران</div>
+                  <div class="member-skills"><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag plain">Go</span></div>
+                  <div class="member-stats">
+                    <span><i data-icon="package" class="icon-xs"></i> <b>۱۴</b> پروژه</span>
+                    <span><i data-icon="star" class="icon-xs"></i> <b>۹۸۰</b></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="articles">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">notes / engineering</div>
+                <h2 class="section-title"><span class="hash">#</span>تازه از بلاگ</h2>
+                <p class="section-sub">یادداشت‌های فنی اعضا؛ بدون بازاریابی، با کد واقعی.</p>
+              </div>
+              <a class="section-link" href="articles.html">همهٔ مقالات <i data-icon="arrow-left" class="icon-sm"></i></a>
+            </div>
+
+            <div class="panel" style="padding:4px 16px" data-reveal>
+              <a class="post-row" href="article.html">
+                <div>
+                  <div class="post-kicker"><span class="tag orange">زیرساخت</span><span>۲۲ آبان ۱۴۰۵</span><span class="dot-sep">·</span><span>۱۲ دقیقه مطالعه</span></div>
+                  <div class="post-title">چرا تیم ما Rust را برای زیرساخت انتخاب کرد؟</div>
+                  <div class="post-excerpt">از هزینهٔ GC تا پیش‌بینی‌پذیری تأخیر؛ یک تصمیم مهندسی با بنچمارک، نه تعصب.</div>
+                </div>
+                <span class="post-arrow"><i data-icon="arrow-left"></i></span>
+              </a>
+              <a class="post-row" href="articles.html">
+                <div>
+                  <div class="post-kicker"><span class="tag">فرانت‌اند</span><span>۱۵ آبان ۱۴۰۵</span><span class="dot-sep">·</span><span>۹ دقیقه مطالعه</span></div>
+                  <div class="post-title">دیزاین سیستم راست‌چین؛ از فیگما تا کامپوننت</div>
+                  <div class="post-excerpt">فاصله‌ها، تایپوگرافی فارسی و RTL؛ چیزهایی که در طراحی‌های LTR دیده نمی‌شوند.</div>
+                </div>
+                <span class="post-arrow"><i data-icon="arrow-left"></i></span>
+              </a>
+              <a class="post-row" href="articles.html">
+                <div>
+                  <div class="post-kicker"><span class="tag purple">هوش مصنوعی</span><span>۰۳ آبان ۱۴۰۵</span><span class="dot-sep">·</span><span>۱۵ دقیقه مطالعه</span></div>
+                  <div class="post-title">RAG فارسی: درس‌هایی از ساخت پرسمان</div>
+                  <div class="post-excerpt">چانکینگ، امبدینگ و ارزیابی پاسخ؛ آن‌چه بعد از سه ماه کار واقعی یاد گرفتیم.</div>
+                </div>
+                <span class="post-arrow"><i data-icon="arrow-left"></i></span>
+              </a>
+            </div>
+          </section>
+
+          <section class="cta-terminal" data-reveal>
+            <div class="cta-inner">
+              <div>
+                <div class="eyebrow" style="margin-bottom:8px">~/devtalks $ join</div>
+                <h2>جای تو بین ما خالی است.</h2>
+                <p>فرقی نمی‌کند تازه شروع کرده باشی یا ده سال است کد می‌نویسی؛ اگر کنجکاوی، جای تو همین‌جاست. عضویت رایگان است و با یک فرم شروع می‌شود.</p>
+                <div class="hero-actions" style="margin-bottom:0">
+                  <a class="btn primary" href="join.html"><i data-icon="sparkles"></i> درخواست عضویت</a>
+                  <a class="btn ghost" href="events.html"><i data-icon="calendar"></i> رویداد بعدی</a>
+                </div>
+              </div>
+              <div>
+                <div class="cta-cmd">
+                  <span class="p">$</span> <span class="cmd">devtalks join</span> <span class="flag">--role</span> frontend<br>
+                  <span class="mut">→ 2,400 members · 38 repos · one community</span><br>
+                  <span class="p">✔</span> welcome aboard <span class="cursor"></span>
+                </div>
+                <div class="cta-cmd-note">// no résumé required — just curiosity</div>
+              </div>
+            </div>
+          </section>
+
+          <template id="page-outline">
+            <a href="#events">رویدادهای پیش‌رو</a>
+            <a href="#projects">پروژه‌ها</a>
+            <a href="#members">اعضاء</a>
+            <a href="#articles">مقالات</a>
+          </template>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="statusbar" class="statusbar"></div>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

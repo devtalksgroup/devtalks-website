@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اعضای جامعه — DevTalks</title>
+  <meta name="description" content="فهرست اعضای جامعه DevTalks؛ توسعه‌دهنده‌های فرانت‌اند، بک‌اند، موبایل، هوش مصنوعی، زیرساخت و امنیت.">
+  <meta name="theme-color" content="#090d13">
+  <script>try { var t = localStorage.getItem("dt-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="members">
+<a class="skip-link" href="#main">پرش به محتوا</a>
+
+<div class="app">
+  <div id="titlebar"></div>
+  <div id="tabbar" class="tabbar"></div>
+
+  <div class="workspace">
+    <div id="activitybar" class="activitybar"></div>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="editor" id="main">
+      <div id="breadcrumbs" class="crumbs"></div>
+      <div class="editor-scroll" id="editorScroll">
+        <div class="page">
+
+          <header class="page-head">
+            <div class="eyebrow"><span class="live"></span> community / people</div>
+            <div class="page-head-row">
+              <div>
+                <h1 class="page-title">اعضای جامعه <span class="count-badge">۲٬۴۰۰</span></h1>
+                <p class="page-desc">آدم‌هایی که پشت پروژه‌ها و رویدادها هستند. پروفایل هر عضو مثل یک رزومهٔ زنده، تجربه و فعالیت واقعی‌اش را نشان می‌دهد.</p>
+              </div>
+              <div class="page-actions">
+                <a class="btn ghost" href="join.html#faq"><i data-icon="book-open"></i> راهنمای پروفایل</a>
+                <a class="btn primary" href="join.html"><i data-icon="sparkles"></i> عضویت در جامعه</a>
+              </div>
+            </div>
+          </header>
+
+          <div class="list-toolbar" id="filters">
+            <div class="searchbox">
+              <i data-icon="search"></i>
+              <input class="input" id="memberSearch" type="search" placeholder="جستجوی نام، نقش یا مهارت…" aria-label="جستجوی اعضا">
+            </div>
+            <div class="chips">
+              <button class="chip-filter active" data-mfilter="all">همه</button>
+              <button class="chip-filter" data-mfilter="frontend">فرانت‌اند</button>
+              <button class="chip-filter" data-mfilter="backend">بک‌اند</button>
+              <button class="chip-filter" data-mfilter="mobile">موبایل</button>
+              <button class="chip-filter" data-mfilter="ai">هوش مصنوعی</button>
+              <button class="chip-filter" data-mfilter="devops">زیرساخت</button>
+              <button class="chip-filter" data-mfilter="security">امنیت</button>
+            </div>
+            <span class="toolbar-result" id="memberCount">۹ عضو</span>
+          </div>
+
+          <div class="grid grid-3" id="membersGrid">
+
+            <article class="card member-card hover" data-member-card data-role="frontend design">
+              <div class="member-cover" style="--a1:#1f6feb;--a2:#a371f7"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#2f81f7;--a2:#a371f7">س</span>
+                  <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                </div>
+                <div class="member-name"><a href="member.html">سارا احمدی</a><span class="handle">@saraahmadi</span></div>
+                <div class="member-role">Frontend Engineer · دیجی‌کالا</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> تهران · عضو از ۱۳۹۹</div>
+                <div class="member-skills"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag plain">Design System</span><span class="tag plain">a11y</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۱۲</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۳٬۲k</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۵</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card member-card hover" data-member-card data-role="backend">
+              <div class="member-cover" style="--a1:#0e7490;--a2:#3fb950"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#1f9d8f;--a2:#3fb950">ا</span>
+                  <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                </div>
+                <div class="member-name"><a href="member.html">امیرحسین کریمی</a><span class="handle">@amirkarimi</span></div>
+                <div class="member-role">Backend Engineer · اسنپ</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> اصفهان · عضو از ۱۳۹۸</div>
+                <div class="member-skills"><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag plain">gRPC</span><span class="tag plain">Kafka</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۹</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۱٬۸k</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۱۲</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card member-card hover" data-member-card data-role="ai data">
+              <div class="member-cover" style="--a1:#9d174d;--a2:#d29922"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#f778ba;--a2:#d29922">ن</span>
+                  <span class="member-online"><span class="status-dot away"></span> در جلسه</span>
+                </div>
+                <div class="member-name"><a href="member.html">نگار موسوی</a><span class="handle">@negarm</span></div>
+                <div class="member-role">ML Engineer · مستقل</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> تهران · عضو از ۱۴۰۰</div>
+                <div class="member-skills"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag plain">RAG</span><span class="tag plain">NLP</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۷</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۲٬۴k</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۴</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card member-card hover" data-member-card data-role="mobile">
+              <div class="member-cover" style="--a1:#7c3aed;--a2:#06b6d4"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#8b5cf6;--a2:#06b6d4">ر</span>
+                  <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                </div>
+                <div class="member-name"><a href="member.html">رضا شریفی</a><span class="handle">@rezash</span></div>
+                <div class="member-role">Android Developer · کافه‌بازار</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> شیراز · عضو از ۱۴۰۱</div>
+                <div class="member-skills"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag plain">Coroutines</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۶</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۷۸۰</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۷</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card member-card hover" data-member-card data-role="devops backend">
+              <div class="member-cover" style="--a1:#3730a3;--a2:#06b6d4"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#6366f1;--a2:#06b6d4">م</span>
+                  <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                </div>
+                <div class="member-name"><a href="member.html">مریم رستمی</a><span class="handle">@maryamr</span></div>
+                <div class="member-role">Platform Engineer · کافه‌بازار</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> تهران · عضو از ۱۳۹۷</div>
+                <div class="member-skills"><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag plain">Go</span><span class="tag plain">Observability</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۱۴</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۹۸۰</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۱۸</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card member-card hover" data-member-card data-role="backend">
+              <div class="member-cover" style="--a1:#7c2d12;--a2:#f59e0b"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#e85d4a;--a2:#f59e0b">ع</span>
+                  <span class="member-online"><span class="status-dot"></span> آفلاین</span>
+                </div>
+                <div class="member-name"><a href="member.html">علی تهرانی</a><span class="handle">@alitehrani</span></div>
+                <div class="member-role">Systems Engineer · مستقل</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> تبریز · عضو از ۱۴۰۰</div>
+                <div class="member-skills"><span class="tag">Rust</span><span class="tag">WASM</span><span class="tag plain">Linux</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۸</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۲٬۱k</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۶</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card member-card hover" data-member-card data-role="frontend design">
+              <div class="member-cover" style="--a1:#0f766e;--a2:#84cc16"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#14b8a6;--a2:#84cc16">پ</span>
+                  <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                </div>
+                <div class="member-name"><a href="member.html">پویا نیک‌پور</a><span class="handle">@pouyan</span></div>
+                <div class="member-role">Design Engineer · مستقل</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> مشهد · عضو از ۱۴۰۲</div>
+                <div class="member-skills"><span class="tag">CSS</span><span class="tag">Motion</span><span class="tag plain">Figma</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۵</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۱٬۲k</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۳</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card member-card hover" data-member-card data-role="security backend">
+              <div class="member-cover" style="--a1:#7f1d1d;--a2:#f43f5e"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#ef4444;--a2:#f43f5e">ا</span>
+                  <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                </div>
+                <div class="member-name"><a href="member.html">الهام صادقی</a><span class="handle">@elhams</span></div>
+                <div class="member-role">Security Engineer · ابرآروان</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> تهران · عضو از ۱۴۰۱</div>
+                <div class="member-skills"><span class="tag">AppSec</span><span class="tag">Go</span><span class="tag plain">Threat Model</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۴</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۶۴۰</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۹</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card member-card hover" data-member-card data-role="data ai">
+              <div class="member-cover" style="--a1:#1e3a8a;--a2:#0ea5e9"></div>
+              <div class="member-body">
+                <div class="member-avatar-row">
+                  <span class="avatar" style="--a1:#3b82f6;--a2:#0ea5e9">ح</span>
+                  <span class="member-online"><span class="status-dot online"></span> آنلاین</span>
+                </div>
+                <div class="member-name"><a href="member.html">حسین رضایی</a><span class="handle">@hosseinr</span></div>
+                <div class="member-role">Data Engineer · دیجی‌کالا</div>
+                <div class="member-loc"><i data-icon="map-pin"></i> کرج · عضو از ۱۳۹۹</div>
+                <div class="member-skills"><span class="tag">Spark</span><span class="tag">Kafka</span><span class="tag plain">Airflow</span></div>
+                <div class="member-stats">
+                  <span><i data-icon="package" class="icon-xs"></i> <b>۱۱</b> پروژه</span>
+                  <span><i data-icon="star" class="icon-xs"></i> <b>۸۹۰</b> ستاره</span>
+                  <span><i data-icon="calendar" class="icon-xs"></i> <b>۵</b> رویداد</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="empty-state" id="membersEmpty" hidden>
+            <i data-icon="search"></i>
+            عضوی با این مشخصات پیدا نشد. فیلترها را پاک کن یا عبارت دیگری امتحان کن.
+          </div>
+
+          <section class="section-tight" id="join">
+            <div class="cta-terminal">
+              <div class="cta-inner">
+                <div>
+                  <div class="eyebrow" style="margin-bottom:8px">profile / as a living resume</div>
+                  <h2>پروفایل تو، رزومهٔ زندهٔ توست.</h2>
+                  <p>کامیت‌ها، پروژه‌ها و رویدادهایی که در آن‌ها بودی، خودشان دربارهٔ تو حرف می‌زنند. پروفایل DevTalks یک لینک کوتاه و به‌روز از کاری است که واقعاً انجام می‌دهی.</p>
+                  <div class="hero-actions" style="margin-bottom:0">
+                    <a class="btn primary" href="join.html"><i data-icon="user"></i> ساخت پروفایل</a>
+                    <a class="btn ghost" href="member.html"><i data-icon="eye"></i> یک نمونه ببین</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="cta-cmd">
+                    <span class="p">$</span> <span class="cmd">devtalks profile</span> <span class="flag">--create</span><br>
+                    <span class="mut">→ username: @your-handle</span><br>
+                    <span class="ok">✔</span> profile is live <span class="cursor"></span>
+                  </div>
+                  <div class="cta-cmd-note">// auto-synced with GitHub</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <template id="page-outline">
+            <a href="#filters">جستجو و فیلتر</a>
+            <a href="#membersGrid">فهرست اعضا</a>
+            <a href="#join">ساخت پروفایل</a>
+          </template>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="statusbar" class="statusbar"></div>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

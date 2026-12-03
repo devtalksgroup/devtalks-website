@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>چرا تیم ما Rust را برای زیرساخت انتخاب کرد؟ — DevTalks</title>
+  <meta name="description" content="روایت مهاجرت یک سرویس پرترافیک از Go به Rust؛ بنچمارک، هزینهٔ نگهداری و درس‌های واقعی.">
+  <meta name="theme-color" content="#090d13">
+  <script>try { var t = localStorage.getItem("dt-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="article">
+<a class="skip-link" href="#main">پرش به محتوا</a>
+
+<div class="app">
+  <div id="titlebar"></div>
+  <div id="tabbar" class="tabbar"></div>
+
+  <div class="workspace">
+    <div id="activitybar" class="activitybar"></div>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="editor" id="main">
+      <div id="breadcrumbs" class="crumbs"></div>
+      <div class="read-progress" id="readProgress"><i></i></div>
+      <div class="editor-scroll" id="editorScroll">
+        <div class="page">
+
+          <div class="article-hero">
+            <div class="list-toolbar" style="margin-bottom:14px">
+              <a class="section-link" href="articles.html"><i data-icon="arrow-right" class="icon-sm"></i> بازگشت به مقالات</a>
+              <span class="toolbar-result">engineering / infra</span>
+            </div>
+            <div class="chips">
+              <span class="tag orange">زیرساخت</span>
+              <span class="tag plain">Rust</span>
+              <span class="tag plain">Performance</span>
+              <span class="badge">مقالهٔ ویژه</span>
+            </div>
+            <h1>چرا تیم ما Rust را برای زیرساخت انتخاب کرد؟</h1>
+            <p class="lede">از هزینهٔ GC تا پیش‌بینی‌پذیری تأخیر؛ روایت مهاجرت یک سرویس پرترافیک از Go به Rust، با بنچمارک، نمودار و اشتباه‌هایی که دیگر تکرار نمی‌کنیم.</p>
+
+            <div class="article-byline">
+              <div class="who">
+                <span class="avatar" style="--a1:#e85d4a;--a2:#f59e0b">ع</span>
+                <div><b>علی تهرانی</b><span>Systems Engineer · عضو DevTalks</span></div>
+              </div>
+              <span class="meta-row" style="margin-inline-start:12px">
+                <span class="item"><i data-icon="calendar" class="icon-xs"></i> ۲۲ آبان ۱۴۰۵</span>
+                <span class="item"><i data-icon="clock" class="icon-xs"></i> ۱۲ دقیقه مطالعه</span>
+              </span>
+              <span class="spacer"></span>
+              <div class="chips">
+                <button class="icon-btn" data-copy="https://devtalks.ir/articles/why-rust" aria-label="کپی لینک" title="کپی لینک"><i data-icon="link" class="icon-sm"></i></button>
+                <button class="icon-btn" data-toast="لینک برای تلگرام کپی شد" aria-label="تلگرام" title="تلگرام"><i data-icon="send" class="icon-sm"></i></button>
+                <button class="icon-btn" data-toast="نسخهٔ چاپی در نسخهٔ نهایی" aria-label="چاپ" title="چاپ"><i data-icon="download" class="icon-sm"></i></button>
+              </div>
+            </div>
+
+            <div class="article-cover">
+              <span class="quote-mark">“</span>
+              <span class="glyph">rs</span>
+              <span class="tag">FEATURED · 12 MIN READ</span>
+            </div>
+          </div>
+
+          <div class="article-layout">
+            <article class="article-main prose">
+              <p>سه سال پیش، سرویس پروکسی ما با Go نوشته شده بود و خوب کار می‌کرد. تا وقتی که نه. ترافیک از ۲۰ هزار به ۹۰ هزار درخواست در ثانیه رسید و همان کدی که «کافی بود»، شروع کرد به نشان دادن رفتارهایی که در بنچمارک‌های آزمایشی دیده نمی‌شد: پیک‌های تأخیر، مصرف حافظهٔ نامنظم و یک GC که دقیقاً در بدترین لحظه تصمیم می‌گرفت چرخ بزند.</p>
+              <p>این مقاله داستان تعویض زبان نیست؛ داستان <strong>اندازه‌گیری</strong> است. اگر بعد از خواندنش به این نتیجه برسی که Rust برای تیم شما لازم نیست، برای من هم یک نتیجهٔ موفق است.</p>
+
+              <blockquote>«مهاجرت به Rust تصمیم درستی بود، اما نه به این دلیل که Rust مُد است؛ به این دلیل که مدل هزینه‌های ما را عوض کرد.»</blockquote>
+
+              <h2 id="why"><span class="h">##</span>چرا اصلاً به فکر مهاجرت افتادیم؟</h2>
+              <p>سرویس ما یک پروکسی HTTP با حالت‌های اتصال طولانی بود. سه مشکل مشخص داشتیم:</p>
+              <ul>
+                <li><strong>پیک تأخیر p99:</strong> هر چند دقیقه، GC باعث پرش ۳۰۰ تا ۶۰۰ میلی‌ثانیه‌ای می‌شد. برای یک درخواست معمولی فاجعه نیست؛ برای یک اتصال WebSocket یعنی قطع شدن.</li>
+                <li><strong>مصرف حافظه:</strong> با هر دیپلوی، مصرف پایه بالا می‌رفت و بعد از ۴۸ ساعت به سقف می‌رسید. همه‌چیز در heap بود، اما نه به شکلی که قابل پیش‌بینی باشد.</li>
+                <li><strong>هزینهٔ CPU:</strong> برای هر گیگابیت، دو برابر رقیب هزینه می‌دادیم. در مقیاس، این یعنی ماشین بیشتر و پول بیشتر.</li>
+              </ul>
+              <p>قبل از هر تصمیمی، یک هفته صرف ساخت یک prototype کردیم؛ نه برای اثبات برتری Rust، بلکه برای پیدا کردن هزینه‌های پنهانش. این مهم‌ترین بخش ماجراست.</p>
+
+              <h2 id="bench"><span class="h">##</span>آنچه اندازه گرفتیم</h2>
+              <p>بنچمارک روی همان سخت‌افزار، همان ترافیک و همان پیکربندی شبکه انجام شد. اعداد زیر میانگین سه اجرای مستقل در بازهٔ ۳۰ دقیقه‌ای هستند؛ نه بهترین اجرا.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>معیار</th><th>Go</th><th>Rust</th><th>تغییر</th></tr></thead>
+                  <tbody>
+                    <tr><td>تأخیر p50</td><td class="mono">8.4 ms</td><td class="mono">7.9 ms</td><td>−۶٪</td></tr>
+                    <tr><td>تأخیر p99</td><td class="mono">412 ms</td><td class="mono">38 ms</td><td>−۹۱٪</td></tr>
+                    <tr><td>حافظهٔ پایه</td><td class="mono">780 MB</td><td class="mono">240 MB</td><td>−۶۹٪</td></tr>
+                    <tr><td>CPU در ۹۰k RPS</td><td class="mono">62%</td><td class="mono">28%</td><td>−۵۵٪</td></tr>
+                    <tr><td>حجم باینری</td><td class="mono">18 MB</td><td class="mono">4.2 MB</td><td>−۷۷٪</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>نکتهٔ مهم، p50 نیست؛ <strong>p99</strong> است. اختلاف ۸.۴ و ۷.۹ میلی‌ثانیه در میانه تقریباً بی‌معناست. اما کاهش پیک‌های نیم‌ثانیه‌ای، تجربهٔ اتصال‌های طولانی را از «گاهی قطع می‌شود» به «پایدار است» برد.</p>
+
+              <h3>یک قطعه از کدی که نوشتیم</h3>
+              <p>مدل مالکیت Rust باعث شد چند باگ همزمانی که در Go با mutex مدیریت می‌کردیم، در زمان کامپایل غیرممکن شوند. این نسخه ساده‌شدهٔ مسیر داغ سرویس است:</p>
+              <div class="codeblock">
+                <div class="cb-head"><span class="mono">proxy.rs</span><span class="lang">rust</span><button class="copy-btn" data-copy='async fn handle(req: Request) -> Result<Response, Error> {' aria-label="کپی"><i data-icon="copy" class="icon-xs"></i></button></div>
+                <pre><code><span class="tok-k">use</span> tracing::info_span;
+
+<span class="tok-k">async fn</span> <span class="tok-f">handle</span>(req: Request) -&gt; <span class="tok-t">Result</span>&lt;Response, Error&gt; {
+    <span class="tok-k">let</span> span = info_span!(<span class="tok-s">"proxy"</span>, id = %req.id);
+    <span class="tok-k">let</span> _guard = span.enter();
+
+    <span class="tok-k">let</span> upstream = pool.acquire().<span class="tok-k">await</span>?;
+    <span class="tok-k">let</span> res = upstream.forward(req).<span class="tok-k">await</span>?;
+
+    metrics::record(<span class="tok-s">"proxy.latency"</span>, res.elapsed);
+    <span class="tok-t">Ok</span>(res)
+}</code></pre>
+              </div>
+              <div class="callout warn">
+                <i data-icon="alert-circle"></i>
+                <div><b>Rust رایگان نیست.</b><p>زمان کامپایل، منحنی یادگیری borrow checker و کمبود نیروی متخصص هزینه دارند. اگر p99 شما ۵۰ میلی‌ثانیه است و GC مشکل اصلی نیست، مهاجرت احتمالاً توجیه ندارد.</p></div>
+              </div>
+
+              <h2 id="migration"><span class="h">##</span>مهاجرت تدریجی، نه big bang</h2>
+              <p>هیچ‌وقت کل سرویس را یک‌جا بازنویسی نکردیم. مسیر ما این بود:</p>
+              <ol>
+                <li>یک مسیر فرعی (endpoint سبک) را با Rust نوشتیم و پشت همان load balancer گذاشتیم.</li>
+                <li>ترافیک را از ۱٪ به ۱۰٪ و بعد ۵۰٪ افزایش دادیم؛ با امکان بازگشت فوری.</li>
+                <li>بعد از سه هفته پایداری، مسیر اصلی را منتقل کردیم و Go را فقط برای ابزارهای داخلی نگه داشتیم.</li>
+              </ol>
+              <p>این روش کندتر است، اما ریسک را مدیریت می‌کند. مزیت دیگرش این بود که تیم هم‌زمان با کد، <em>روش کار</em> با Rust را یاد گرفت.</p>
+
+              <h2 id="lessons"><span class="h">##</span>سه چیزی که سخت بود</h2>
+              <ul>
+                <li><strong>ابزار مشاهده‌پذیری:</strong> معادل‌های دقیق کتابخانه‌های Go همیشه وجود نداشت. سه هفته صرف ساخت tracing و metric کردیم.</li>
+                <li><strong>همزمانی:</strong> مدل async Rust قدرتمند است، اما lifetimeها در کدهای واقعی دردسر دارند؛ مخصوصاً وقتی با trait object ترکیب شوند.</li>
+                <li><strong>استخدام و آموزش:</strong> نمی‌توان انتظار داشت همهٔ تیم از روز اول Rust بنویسند. یک نفر باید مالکیت فنی و منتورشیپ را بپذیرد.</li>
+              </ul>
+
+              <h2 id="conclusion"><span class="h">##</span>جمع‌بندی</h2>
+              <p>Rust برای ما نه یک انتخاب مذهبی بود و نه یک شوخی. مسئله این بود که <strong>هزینهٔ پیش‌بینی‌ناپذیری</strong> در مقیاس ما از هزینهٔ یادگیری بیشتر شده بود. اگر روزی همین معادله برعکس شود، دوباره تصمیم می‌گیریم.</p>
+              <p>اگر می‌خواهی دربارهٔ جزئیات بنچمارک یا کد صحبت کنیم، در رویداد بعدی یا در کانال <code>#infra</code> جامعه پیدا شو. کد prototype هم در <a href="projects.html">مخزن مدار</a> منتشر شده است.</p>
+
+              <div class="author-box">
+                <span class="avatar lg" style="--a1:#e85d4a;--a2:#f59e0b">ع</span>
+                <div class="who"><b>علی تهرانی</b><span>Systems Engineer · @alitehrani</span></div>
+                <p>روی Rust، WASM و زیرساخت‌های کم‌تأخیر کار می‌کند. از اعضای قدیمی DevTalks و نگهدارندهٔ پروژهٔ مدار. اگر دربارهٔ این مقاله سؤالی داری، در گیت‌هاب پیدایش کن.</p>
+                <a class="btn sm" href="member.html"><i data-icon="user" class="icon-sm"></i> پروفایل</a>
+              </div>
+
+              <div class="article-nav">
+                <a href="articles.html"><span><i data-icon="arrow-right" class="icon-xs"></i> مقالهٔ قبلی</span><b>تست‌پذیری در Go بدون جادو</b></a>
+                <a href="articles.html" style="text-align:end"><span style="justify-content:flex-end">مقالهٔ بعدی <i data-icon="arrow-left" class="icon-xs"></i></span><b>RAG فارسی؛ درس‌هایی از پرسمان</b></a>
+              </div>
+            </article>
+
+            <aside class="toc">
+              <div class="toc-title">ON THIS PAGE</div>
+              <div class="toc-list">
+                <a href="#why">چرا مهاجرت؟</a>
+                <a href="#bench">آنچه اندازه گرفتیم</a>
+                <a href="#migration">مهاجرت تدریجی</a>
+                <a href="#lessons">سه چیز سخت</a>
+                <a href="#conclusion">جمع‌بندی</a>
+              </div>
+              <div class="toc-share">
+                <button class="icon-btn" data-copy="https://devtalks.ir/articles/why-rust" aria-label="کپی لینک"><i data-icon="link" class="icon-sm"></i></button>
+                <button class="icon-btn" data-toast="لینک برای تلگرام کپی شد" aria-label="تلگرام"><i data-icon="send" class="icon-sm"></i></button>
+                <button class="icon-btn" data-toast="ذخیره شد" aria-label="ذخیره"><i data-icon="book-open" class="icon-sm"></i></button>
+              </div>
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:9.5px;color:var(--muted);line-height:1.9">
+                <b style="display:block;color:var(--text-2);margin-bottom:4px">در خبرنامه عضو شو</b>
+                هر دو هفته یک ایمیل خواندنی.
+                <form class="news-form" data-newsletter style="margin-top:8px">
+                  <input class="input" type="email" placeholder="email" aria-label="ایمیل" required style="height:30px;font-size:9.5px">
+                  <button class="btn primary sm" aria-label="ثبت"><i data-icon="send" class="icon-xs"></i></button>
+                </form>
+              </div>
+            </aside>
+          </div>
+
+          <template id="page-outline">
+            <a href="#why">چرا مهاجرت؟</a>
+            <a href="#bench">بنچمارک</a>
+            <a href="#migration">مهاجرت</a>
+            <a href="#lessons">درس‌ها</a>
+            <a href="#conclusion">جمع‌بندی</a>
+          </template>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="statusbar" class="statusbar"></div>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

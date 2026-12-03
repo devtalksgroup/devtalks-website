@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عضویت در جامعه — DevTalks</title>
+  <meta name="description" content="به جامعهٔ DevTalks بپیوند؛ فرم عضویت، مزایا، قوانین رفتاری و سؤال‌های متداول.">
+  <meta name="theme-color" content="#090d13">
+  <script>try { var t = localStorage.getItem("dt-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="join">
+<a class="skip-link" href="#main">پرش به محتوا</a>
+
+<div class="app">
+  <div id="titlebar"></div>
+  <div id="tabbar" class="tabbar"></div>
+
+  <div class="workspace">
+    <div id="activitybar" class="activitybar"></div>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="editor" id="main">
+      <div id="breadcrumbs" class="crumbs"></div>
+      <div class="editor-scroll" id="editorScroll">
+        <div class="page">
+
+          <section class="join-hero">
+            <div class="hero-eyebrow">
+              <span class="live"></span>
+              <span class="mono">join / community</span>
+              <span class="sep"></span>
+              <span>عضویت رایگان · پاسخ در ۴۸ ساعت</span>
+            </div>
+            <div class="hero join-hero-grid">
+              <div class="hero-copy">
+                <h1 style="font-size:clamp(31px,4vw,48px)">عضو شدن،<br>یک <span class="grad mono">دستور</span> است.</h1>
+                <p class="hero-lede">DevTalks جای رزومه‌های بی‌روح نیست؛ جای آدم‌هایی است که می‌خواهند چیزی بسازند. فرم را پر کن، خودت را معرفی کن و مسیرت را انتخاب کن: پروژه، رویداد یا نوشتن.</p>
+                <div class="hero-actions">
+                  <a class="btn primary lg" href="#apply"><i data-icon="sparkles"></i> شروع عضویت</a>
+                  <a class="btn ghost lg" href="#faq"><i data-icon="book-open"></i> قوانین جامعه</a>
+                </div>
+                <div class="hero-stats">
+                  <div class="hero-stat"><b>۲٬۴۰۰<span class="unit">+</span></b><span>عضو</span></div>
+                  <div class="hero-stat"><b>۳۸</b><span>پروژه</span></div>
+                  <div class="hero-stat"><b>۲۴</b><span>رویداد</span></div>
+                  <div class="hero-stat"><b>۱۷</b><span>شهر</span></div>
+                </div>
+              </div>
+              <div style="position:relative">
+                <div class="window" style="max-width:430px;margin-inline-start:auto">
+                  <div class="winbar">
+                    <div class="win-dots"><i></i><i></i><i></i></div>
+                    <div class="win-title"><i data-icon="terminal"></i><b>join.sh</b><span>— bash</span></div>
+                    <div class="win-actions"><span>exit 0</span></div>
+                  </div>
+                  <div class="term-body" style="min-height:190px">
+                    <div class="term-line" style="--i:0"><span class="p">➜</span> <span class="path">~/devtalks</span> <span class="mut">$</span> devtalks join <span class="key">--role</span> frontend</div>
+                    <div class="term-line" style="--i:1"><span class="ok">✔</span> reading profile… <span class="mut">github.com/you</span></div>
+                    <div class="term-line" style="--i:2"><span class="ok">✔</span> interests: <span class="key">react</span>, <span class="key">design-systems</span></div>
+                    <div class="term-line" style="--i:3"><span class="ok">✔</span> welcome aboard, <span class="warn">friend</span></div>
+                    <div class="term-line" style="--i:4"><span class="mut">→</span> next: say hi in <span class="path">#general</span> <span class="term-cursor"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="why">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">why join</div>
+                <h2 class="section-title"><span class="hash">#</span>چه چیزی به دست می‌آوری</h2>
+                <p class="section-sub">نه یک گروه تلگرام دیگر؛ یک زیرساخت برای رشد واقعی.</p>
+              </div>
+            </div>
+            <div class="grid grid-4">
+              <article class="card benefit-card">
+                <div class="icon-box"><i data-icon="git-pull-request"></i></div>
+                <h3>پروژهٔ واقعی</h3>
+                <p>از اولین issue تا merge؛ روی کدی کار می‌کنی که واقعاً استفاده می‌شود و در گیت‌هاب دیده می‌شود.</p>
+              </article>
+              <article class="card benefit-card">
+                <div class="icon-box" style="color:var(--accent-2);border-color:color-mix(in srgb,var(--accent-2) 30%,var(--border));background:color-mix(in srgb,var(--accent-2) 10%,transparent)"><i data-icon="users"></i></div>
+                <h3>منتورشیپ</h3>
+                <p>با یک عضو باتجربه جفت می‌شوی؛ ریویوی کد، مسیر یادگیری و پاسخ سؤال‌های سخت.</p>
+              </article>
+              <article class="card benefit-card">
+                <div class="icon-box" style="color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,var(--border));background:var(--green-soft)"><i data-icon="calendar"></i></div>
+                <h3>رویداد و کارگاه</h3>
+                <p>دسترسی اولویت‌دار به رویدادها، کارگاه‌های عملی و ضبط جلسه‌ها؛ بعضی‌ها فقط برای اعضا هستند.</p>
+              </article>
+              <article class="card benefit-card">
+                <div class="icon-box" style="color:var(--orange);border-color:color-mix(in srgb,var(--orange) 30%,var(--border));background:color-mix(in srgb,var(--orange) 10%,transparent)"><i data-icon="pen"></i></div>
+                <h3>نوشتن و دیده‌شدن</h3>
+                <p>مقاله‌ات در بلاگ جامعه منتشر می‌شود، در رویداد ارائه می‌دهی و شبکه‌ای از هم‌مسیرها می‌سازی.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="how">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">how it works</div>
+                <h2 class="section-title"><span class="hash">#</span>سه قدم تا عضویت</h2>
+                <p class="section-sub">هیچ آزمون سختی در کار نیست؛ فقط باید بخواهی بسازی.</p>
+              </div>
+            </div>
+            <div class="grid grid-3">
+              <article class="card benefit-card">
+                <span class="step-no">01</span>
+                <div class="icon-box"><i data-icon="file-text"></i></div>
+                <h3>فرم کوتاه</h3>
+                <p>پنج دقیقه وقت می‌برد. اسم، نقش، مهارت‌ها و یک جمله دربارهٔ این‌که چرا می‌خواهی عضو شوی.</p>
+              </article>
+              <article class="card benefit-card">
+                <span class="step-no">02</span>
+                <div class="icon-box" style="color:var(--accent-2);border-color:color-mix(in srgb,var(--accent-2) 30%,var(--border));background:color-mix(in srgb,var(--accent-2) 10%,transparent)"><i data-icon="message-square"></i></div>
+                <h3>یک سلام</h3>
+                <p>در کانال #general خودت را معرفی می‌کنی؛ یک پیام کوتاه کافی است. بعد از آن، مسیر را با هم انتخاب می‌کنیم.</p>
+              </article>
+              <article class="card benefit-card">
+                <span class="step-no">03</span>
+                <div class="icon-box" style="color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,var(--border));background:var(--green-soft)"><i data-icon="rocket"></i></div>
+                <h3>شروع کن</h3>
+                <p>یک پروژه، یک رویداد یا یک مقاله. اولین قدم همیشه کوچک است؛ مهم این است که برداشته شود.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="apply">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow"><span class="live"></span> application / open</div>
+                <h2 class="section-title"><span class="hash">#</span>درخواست عضویت</h2>
+                <p class="section-sub">فرم را پر کن؛ معمولاً کمتر از ۴۸ ساعت جواب می‌گیری.</p>
+              </div>
+              <span class="badge green"><span class="dot"></span> پذیرش باز است</span>
+            </div>
+
+            <div class="event-layout" style="margin-top:0">
+              <div class="panel join-form-panel">
+                <h2>به DevTalks خوش آمدی</h2>
+                <p class="lead">هیچ فیلدی اجباری نیست جز نام، ایمیل و قوانین. اگر GitHub نداری، مهم نیست؛ با ایمیل ادامه بده.</p>
+                <form data-success="#joinSuccess" data-ticket="#joinTicket">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="join-name">نام و نام خانوادگی <span class="req">*</span></label>
+                      <input class="input" id="join-name" name="name" required placeholder="مثلاً سارا احمدی">
+                    </div>
+                    <div class="field">
+                      <label for="join-email">ایمیل <span class="req">*</span></label>
+                      <input class="input" id="join-email" name="email" type="email" required placeholder="you@example.com" dir="ltr">
+                    </div>
+                    <div class="field">
+                      <label for="join-github">گیت‌هاب</label>
+                      <input class="input" id="join-github" name="github" placeholder="github.com/username" dir="ltr">
+                    </div>
+                    <div class="field">
+                      <label for="join-city">شهر</label>
+                      <input class="input" id="join-city" name="city" placeholder="تهران">
+                    </div>
+                    <div class="field">
+                      <label for="join-role">نقش اصلی</label>
+                      <select class="select" id="join-role" name="role">
+                        <option>توسعه‌دهندهٔ فرانت‌اند</option>
+                        <option>توسعه‌دهندهٔ بک‌اند</option>
+                        <option>موبایل</option>
+                        <option>هوش مصنوعی / داده</option>
+                        <option>زیرساخت / DevOps</option>
+                        <option>امنیت</option>
+                        <option>طراحی / محصول</option>
+                        <option>دانشجو / در حال یادگیری</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="join-level">سطح تجربه</label>
+                      <select class="select" id="join-level" name="level">
+                        <option>تازه شروع کرده‌ام</option>
+                        <option>۱ تا ۳ سال</option>
+                        <option>۳ تا ۶ سال</option>
+                        <option>بیش از ۶ سال</option>
+                      </select>
+                    </div>
+                    <div class="field span-2">
+                      <label>مهارت‌ها و علاقه‌ها</label>
+                      <div class="check-grid">
+                        <label class="check-pill"><input type="checkbox" name="skills" value="react"> React</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="typescript"> TypeScript</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="go"> Go</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="python"> Python</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="rust"> Rust</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="android"> Android</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="kubernetes"> Kubernetes</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="ml"> ML / AI</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="security"> Security</label>
+                        <label class="check-pill"><input type="checkbox" name="skills" value="design"> Design</label>
+                      </div>
+                    </div>
+                    <div class="field span-2">
+                      <label for="join-about">یک جمله دربارهٔ خودت</label>
+                      <textarea class="textarea" id="join-about" name="about" placeholder="مثلاً: دو سال است React کار می‌کنم و می‌خواهم روی دیزاین سیستم‌ها و دسترس‌پذیری عمیق‌تر شوم."></textarea>
+                    </div>
+                  </div>
+                  <label class="consent" style="margin-top:12px">
+                    <input type="checkbox" required>
+                    <span>با <a href="#faq" style="color:var(--accent)">قوانین رفتاری جامعه</a> موافقم و می‌دانم که عضویت رایگان است و هر زمان می‌توانم خارج شوم.</span>
+                  </label>
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px">
+                    <button class="btn primary" type="submit"><i data-icon="send"></i> ارسال درخواست</button>
+                    <span style="font-size:9.5px;color:var(--muted)">با ارسال، ایمیلی برای تأیید دریافت می‌کنی.</span>
+                  </div>
+                </form>
+
+                <div class="form-success" id="joinSuccess" hidden>
+                  <div class="tick"><i data-icon="check" class="icon-lg"></i></div>
+                  <h3>درخواستت ثبت شد!</h3>
+                  <p>تا ۴۸ ساعت آینده یک ایمیل از ما می‌گیری. اگر تازه‌واردی، نگران نباش؛ هیچ آزمونی در پیش نیست.</p>
+                  <div class="ticket"><i data-icon="ticket" class="icon-sm"></i> <span id="joinTicket" class="mono">DT-1405-0000</span></div>
+                  <div class="chips" style="justify-content:center">
+                    <a class="btn sm ghost" href="events.html">رویداد بعدی را ببین</a>
+                    <a class="btn sm" href="projects.html">پروژه‌ها را مرور کن</a>
+                  </div>
+                </div>
+              </div>
+
+              <aside style="display:flex;flex-direction:column;gap:14px">
+                <section class="panel">
+                  <div class="panel-head"><i data-icon="users"></i> چه کسانی می‌توانند عضو شوند؟</div>
+                  <div class="panel-body">
+                    <div class="fact-list">
+                      <div class="fact"><i data-icon="check-circle"></i> توسعه‌دهنده، طراح، محصول</div>
+                      <div class="fact"><i data-icon="check-circle"></i> دانشجو و تازه‌کار</div>
+                      <div class="fact"><i data-icon="check-circle"></i> علاقه‌مند به متن‌باز</div>
+                      <div class="fact"><i data-icon="check-circle"></i> کسی که وقت دارد مشارکت کند</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="fact"><i data-icon="clock"></i> پاسخ معمول: <b>۴۸ ساعت</b></div>
+                    <div class="fact"><i data-icon="coffee"></i> عضویت: <b>همیشه رایگان</b></div>
+                  </div>
+                </section>
+
+                <div class="callout" style="margin:0">
+                  <i data-icon="shield"></i>
+                  <div><b>کد رفتاری</b><p>بدون توهین، بدون اسپم، بدون «فقط سؤال بپرس و برو». ما اینجا می‌سازیم، پس به هم وقت می‌دهیم.</p></div>
+                </div>
+
+                <section class="panel quote-card">
+                  <i data-icon="quote" class="icon-lg"></i>
+                  <blockquote>«فکر می‌کردم برای عضو شدن باید حرفه‌ای باشم. روز اول یک باگ مستندسازی را fix کردم و هفتهٔ بعد ریویو گرفتم. همین شد شروع.»</blockquote>
+                  <div class="who">
+                    <span class="avatar sm" style="--a1:#14b8a6;--a2:#84cc16">پ</span>
+                    <div><b>پویا نیک‌پور</b><span>عضو از ۱۴۰۲</span></div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </section>
+
+          <section class="section" id="faq">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">questions / answers</div>
+                <h2 class="section-title"><span class="hash">#</span>سؤال‌های متداول</h2>
+                <p class="section-sub">اگر جوابت اینجا نبود، در فرم بپرس یا به hello@devtalks.ir ایمیل بزن.</p>
+              </div>
+            </div>
+            <div class="two-col" style="align-items:start">
+              <div class="faq">
+                <details open>
+                  <summary><i data-icon="info" class="icon-sm" style="color:var(--accent)"></i> عضویت هزینه دارد؟<i data-icon="plus" class="icon-sm plus"></i></summary>
+                  <div class="faq-body">نه. عضویت در جامعه رایگان است. بعضی کارگاه‌های تخصصی ممکن است هزینهٔ اجرایی داشته باشند، اما رویدادهای اصلی و دسترسی به جامعه همیشه رایگان است.</div>
+                </details>
+                <details>
+                  <summary><i data-icon="info" class="icon-sm" style="color:var(--accent)"></i> باید حرفه‌ای باشم تا پذیرفته شوم؟<i data-icon="plus" class="icon-sm plus"></i></summary>
+                  <div class="faq-body">نه. حدود یک‌سوم اعضا دانشجو یا در حال یادگیری‌اند. چیزی که مهم است، انگیزه و تمایل به مشارکت است، نه تعداد سال‌های تجربه.</div>
+                </details>
+                <details>
+                  <summary><i data-icon="info" class="icon-sm" style="color:var(--accent)"></i> چطور در پروژه‌ها مشارکت کنم؟<i data-icon="plus" class="icon-sm plus"></i></summary>
+                  <div class="faq-body">از بخش پروژه‌ها یک مخزن انتخاب کن، ایشوهای «شروع خوب» را ببین و راهنمای مشارکت را بخوان. اگر گیر کردی، در کانال #contributing بپرس.</div>
+                </details>
+                <details>
+                  <summary><i data-icon="info" class="icon-sm" style="color:var(--accent)"></i> اگر درخواستم رد شود چه می‌شود؟<i data-icon="plus" class="icon-sm plus"></i></summary>
+                  <div class="faq-body">در عمل «رد» نداریم؛ اگر ظرفیت یا تناسب نقش فعلاً نباشد، در لیست انتظار می‌مانی و برای رویدادهای عمومی دعوت می‌شوی. می‌توانی بعداً دوباره درخواست بدهی.</div>
+                </details>
+                <details>
+                  <summary><i data-icon="info" class="icon-sm" style="color:var(--accent)"></i> قوانین رفتاری چیست؟<i data-icon="plus" class="icon-sm plus"></i></summary>
+                  <div class="faq-body">احترام، پذیرش بازخورد و عدم تبعیض. هر نوع آزار، توهین یا اسپم باعث حذف می‌شود. برای گزارش، به یکی از اعضای هیئت‌مدیره پیام بده؛ گزارش‌ها محرمانه می‌مانند.</div>
+                </details>
+              </div>
+
+              <div class="panel" id="history">
+                <div class="panel-head"><i data-icon="git-commit"></i> تاریخچهٔ جامعه @ <span class="end mono" style="font-size:9px">main</span></div>
+                <div class="panel-body">
+                  <div class="history">
+                    <div class="history-item"><span class="year">۱۳۹۷</span><div><b>اولین meetup</b><p>۲۳ نفر در یک کافه در تهران؛ موضوع: React و آیندهٔ فرانت‌اند.</p></div></div>
+                    <div class="history-item"><span class="year">۱۳۹۹</span><div><b>اولین پروژهٔ متن‌باز</b><p>تاش متولد شد؛ دیزاین سیستم راست‌چین برای محصولات فارسی.</p></div></div>
+                    <div class="history-item"><span class="year">۱۴۰۱</span><div><b>اولین هکاتون</b><p>۹۰ نفر، ۱۴ پروژه و یک قرارداد همکاری که از دل هکاتون درآمد.</p></div></div>
+                    <div class="history-item"><span class="year">۱۴۰۳</span><div><b>۱٬۰۰۰ عضو</b><p>جامعه از یک شهر به ۱۲ شهر رسید و کانال‌های تخصصی اضافه شد.</p></div></div>
+                    <div class="history-item"><span class="year">۱۴۰۵</span><div><b>۲٬۴۰۰ عضو، ۳۸ پروژه</b><p>و این سایت؛ یک رابط که شبیه ابزارهایی است که هر روز استفاده می‌کنیم.</p></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <template id="page-outline">
+            <a href="#why">مزایا</a>
+            <a href="#how">مسیر عضویت</a>
+            <a href="#apply">فرم درخواست</a>
+            <a href="#faq">سؤال‌های متداول</a>
+            <a href="#history">تاریخچه</a>
+          </template>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="statusbar" class="statusbar"></div>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
