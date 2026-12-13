@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /app
+Disallow: /login.html
+Disallow: /signup.html
+
+Sitemap: https://devtalks.ir/sitemap.xml

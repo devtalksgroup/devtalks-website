@@ -4,312 +4,302 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>رویدادها — DevTalks</title>
-  <meta name="description" content="رویدادهای آینده و برگزارشدهٔ جامعه DevTalks؛ ثبت‌نام، برنامه، سخنرانان و گزارش‌ها.">
+  <meta name="description" content="رویدادهای جاری، پیش‌رو و برگزارشدهٔ جامعهٔ DevTalks؛ دورهمی، کارگاه و شب‌های گفت‌وگو. ثبت‌نام برای اعضای جامعه آزاد است.">
   <meta name="theme-color" content="#090d13">
+  <link rel="canonical" href="https://devtalks.ir/events.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="رویدادها — DevTalks">
+  <meta property="og:description" content="رویدادهای جاری، پیش‌رو و برگزارشدهٔ جامعهٔ DevTalks؛ دورهمی، کارگاه و شب‌های گفت‌وگو. ثبت‌نام برای اعضای جامعه آزاد است.">
+  <meta property="og:url" content="https://devtalks.ir/events.html">
+  <meta property="og:site_name" content="DevTalks">
   <script>try { var t = localStorage.getItem("dt-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-page="events">
+<body class="site-body" data-site-page="events">
 <a class="skip-link" href="#main">پرش به محتوا</a>
 
-<div class="app">
-  <div id="titlebar"></div>
-  <div id="tabbar" class="tabbar"></div>
+<header class="site-header" data-site-header>
+  <div class="site-wrap nav-wrap">
+    <a class="brand site-brand" href="index.html" aria-label="DevTalks — خانه">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>
+      <span class="brand-text"><span class="brand-name">Dev<span>Talks</span></span><span class="brand-sub">community // open source</span></span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی">
+      <a href="index.html">خانه</a>
+      <a href="events.html" class="active">رویدادها</a>
+      <a href="members.html">اعضا</a>
+      <a href="projects.html">پروژه‌ها</a>
+      <a href="articles.html">مقالات</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="تغییر تم" title="تغییر تم"></button>
+      <a class="btn sm ghost" href="login.html" data-auth="guest">ورود</a>
+      <a class="btn sm primary" href="signup.html" data-auth="guest">عضویت</a>
+      <a class="nav-user" href="app/index.html" data-auth="user" hidden>
+        <span class="nav-avatar" data-user-initial>س</span>
+        <span data-user-name>عضو DevTalks</span>
+      </a>
+      <button class="icon-btn" data-site-logout data-auth="user" hidden aria-label="خروج از حساب" title="خروج"><i data-icon="logout"></i></button>
+      <button class="nav-burger" data-nav-toggle aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteNav"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
 
-  <div class="workspace">
-    <div id="activitybar" class="activitybar"></div>
-    <aside id="sidebar" class="sidebar"></aside>
-
-    <main class="editor" id="main">
-      <div id="breadcrumbs" class="crumbs"></div>
-      <div class="editor-scroll" id="editorScroll">
-        <div class="page">
-
-          <header class="page-head">
-            <div class="eyebrow"><span class="live"></span> events / community calendar</div>
-            <div class="page-head-row">
-              <div>
-                <h1 class="page-title">رویدادهای DevTalks <span class="count-badge">۲۴</span></h1>
-                <p class="page-desc">هر ماه یک بهانه برای دور هم جمع شدن: سخنرانی، کارگاه عملی، هکاتون و شب‌های شبکه‌سازی. بیشتر رویدادها رایگان و مخصوص اعضای جامعه‌اند.</p>
-              </div>
-              <div class="page-actions">
-                <button class="btn ghost" data-toast="فایل تقویم (ics) در نسخهٔ نهایی دانلود می‌شود"><i data-icon="calendar"></i> اشتراک تقویم</button>
-                <a class="btn primary" href="join.html"><i data-icon="send"></i> پیشنهاد رویداد</a>
-              </div>
-            </div>
-          </header>
-
-          <section class="event-hero" id="next">
-            <div class="event-hero-inner">
-              <div>
-                <div class="chips">
-                  <span class="badge solid"><span class="dot"></span> رویداد بعدی</span>
-                  <span class="badge green"><i data-icon="globe" class="icon-xs"></i> آنلاین</span>
-                  <span class="badge"><i data-icon="ticket" class="icon-xs"></i> رایگان</span>
-                </div>
-                <h2 class="event-hero-title">DevTalks #24 — معماری رویدادمحور در مقیاس</h2>
-                <p class="lede">از طراحی دامنه تا مصرف رویداد در مقیاس میلیونی؛ دو تجربهٔ واقعی از تیم‌هایی که سیستم‌شان زیر بار فروپاشی نکرد. با پرسش‌وپاسخ آزاد و اتاق گفتگو.</p>
-                <div class="event-facts">
-                  <span><i data-icon="calendar"></i> ۱۲ دی ۱۴۰۵</span>
-                  <span><i data-icon="clock"></i> ۱۸:۰۰ تا ۲۰:۳۰</span>
-                  <span><i data-icon="globe"></i> پلتفرم اختصاصی DevTalks</span>
-                  <span><i data-icon="users"></i> ۱۳۸ نفر ثبت‌نام کرده‌اند</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px">
-                  <div>
-                    <div class="mono" style="font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px;direction:ltr">TIME UNTIL START</div>
-                    <div class="countdown" data-countdown="2027-01-02T18:00:00+03:30" aria-label="زمان باقی‌مانده تا رویداد">
-                      <div class="cd"><b data-cd="d">۰۰</b><span>روز</span></div>
-                      <div class="cd"><b data-cd="h">۰۰</b><span>ساعت</span></div>
-                      <div class="cd"><b data-cd="m">۰۰</b><span>دقیقه</span></div>
-                      <div class="cd"><b data-cd="s">۰۰</b><span>ثانیه</span></div>
-                    </div>
-                  </div>
-                  <div class="avatars-lg" style="padding-inline-start:10px" title="سخنرانان">
-                    <span class="av" style="--a1:#1f9d8f;--a2:#3fb950">ا</span>
-                    <span class="av" style="--a1:#6366f1;--a2:#06b6d4">م</span>
-                    <span class="av" style="--a1:#2f81f7;--a2:#a371f7">س</span>
-                    <span class="av" style="--a1:#f778ba;--a2:#d29922">ن</span>
-                    <span class="av" style="--a1:#e85d4a;--a2:#bc8cff">+</span>
-                  </div>
-                </div>
-              </div>
-              <div class="reg-box">
-                <div class="price"><b>رایگان</b><span>ویژهٔ اعضای جامعه</span></div>
-                <div class="meta"><span>ظرفیت باقی‌مانده</span><b>۴۲ / ۱۸۰</b></div>
-                <div class="progress" style="margin-bottom:12px"><span style="width:77%"></span></div>
-                <div class="fact-list">
-                  <div class="fact"><i data-icon="video"></i> ضبط جلسه برای اعضا</div>
-                  <div class="fact"><i data-icon="message-square"></i> اتاق پرسش‌وپاسخ</div>
-                  <div class="fact"><i data-icon="award"></i> گواهی حضور</div>
-                </div>
-                <a class="btn primary block" href="event.html" style="margin-top:14px">ثبت‌نام در رویداد <i data-icon="arrow-left" class="icon-sm"></i></a>
-                <div class="reg-note">ثبت‌نام تا ۱۰ دی ۱۴۰۵ باز است</div>
-              </div>
-            </div>
-          </section>
-
-          <div class="filterbar" style="margin-top:22px" id="filters">
-            <button class="chip-filter active" data-efilter="all">همه رویدادها</button>
-            <button class="chip-filter" data-efilter="upcoming">پیش‌رو</button>
-            <button class="chip-filter" data-efilter="past">برگزارشده</button>
-            <span class="divider"></span>
-            <button class="chip-filter" data-efilter="online">آنلاین</button>
-            <button class="chip-filter" data-efilter="inperson">حضوری</button>
-            <span class="spacer"></span>
-            <span class="toolbar-result">۴ رویداد پیش‌رو · ۴ رویداد گذشته</span>
-          </div>
-
-          <section class="section-tight" data-event-section="upcoming" id="upcoming">
-            <div class="section-head">
-              <div>
-                <h2 class="section-title"><span class="hash">#</span>پیش‌رو</h2>
-                <p class="section-sub">ثبت‌نام زودهنگام؛ ظرفیت کارگاه‌ها محدود است.</p>
-              </div>
-            </div>
-
-            <div class="grid grid-3">
-              <article class="card event-card" data-event-item data-status="upcoming" data-format="inperson">
-                <div class="ev-top">
-                  <div class="datebox"><b>۲۵</b><span>آذر ۱۴۰۵</span></div>
-                  <div class="ev-top-right">
-                    <h3 class="ev-title"><a href="event.html">هکاتون متن‌باز پاییز</a></h3>
-                    <div class="ev-meta">
-                      <span><i data-icon="clock"></i> ۰۹:۰۰ تا ۲۱:۰۰</span>
-                      <span><i data-icon="map-pin"></i> تهران · کارگاه نوآوری</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="chips"><span class="badge orange"><span class="dot"></span> حضوری</span><span class="badge">تیم‌های ۴ نفره</span></div>
-                <div class="ev-cap">
-                  <div class="ev-cap-row"><span>ظرفیت باقی‌مانده</span><b>۱۶ / ۸۰</b></div>
-                  <div class="progress"><span style="width:80%"></span></div>
-                </div>
-                <div class="ev-foot">
-                  <span class="mono" style="font-size:9px;color:var(--muted)">prize: ۵۰M IRR</span>
-                  <a class="btn sm" href="event.html">ثبت‌نام <i data-icon="arrow-left" class="icon-xs"></i></a>
-                </div>
-              </article>
-
-              <article class="card event-card" data-event-item data-status="upcoming" data-format="online">
-                <div class="ev-top">
-                  <div class="datebox"><b>۰۳</b><span>بهمن ۱۴۰۵</span></div>
-                  <div class="ev-top-right">
-                    <h3 class="ev-title"><a href="event.html">کارگاه Rust: از صفر تا یک CLI واقعی</a></h3>
-                    <div class="ev-meta">
-                      <span><i data-icon="clock"></i> ۱۷:۰۰ تا ۲۰:۰۰</span>
-                      <span><i data-icon="globe"></i> آنلاین · ۴۰ نفر</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="chips"><span class="badge accent"><span class="dot"></span> کارگاه</span><span class="badge">پیش‌نیاز: برنامه‌نویسی پایه</span></div>
-                <div class="ev-cap">
-                  <div class="ev-cap-row"><span>ظرفیت باقی‌مانده</span><b>۱۸ / ۴۰</b></div>
-                  <div class="progress"><span style="width:55%"></span></div>
-                </div>
-                <div class="ev-foot">
-                  <span class="mono" style="font-size:9px;color:var(--muted)">level: beginner</span>
-                  <a class="btn sm" href="event.html">ثبت‌نام <i data-icon="arrow-left" class="icon-xs"></i></a>
-                </div>
-              </article>
-
-              <article class="card event-card" data-event-item data-status="upcoming" data-format="inperson">
-                <div class="ev-top">
-                  <div class="datebox"><b>۳۰</b><span>آذر ۱۴۰۵</span></div>
-                  <div class="ev-top-right">
-                    <h3 class="ev-title"><a href="event.html">شب شبکه‌سازی: پایان سال، آغاز پروژه‌ها</a></h3>
-                    <div class="ev-meta">
-                      <span><i data-icon="clock"></i> ۱۸:۳۰ تا ۲۱:۰۰</span>
-                      <span><i data-icon="map-pin"></i> تهران · کافه‌ی نقطه</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="chips"><span class="badge orange"><span class="dot"></span> حضوری</span><span class="badge">بدون ارائه</span></div>
-                <div class="ev-cap">
-                  <div class="ev-cap-row"><span>ظرفیت باقی‌مانده</span><b>۲۴ / ۶۰</b></div>
-                  <div class="progress"><span style="width:60%"></span></div>
-                </div>
-                <div class="ev-foot">
-                  <span class="mono" style="font-size:9px;color:var(--muted)">no slides, just people</span>
-                  <a class="btn sm" href="event.html">ثبت‌نام <i data-icon="arrow-left" class="icon-xs"></i></a>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section class="section" data-event-section="past" id="past">
-            <div class="section-head">
-              <div>
-                <h2 class="section-title"><span class="hash">#</span>برگزارشده</h2>
-                <p class="section-sub">گزارش، ویدیو و اسلایدها؛ برای آن‌هایی که نبودند.</p>
-              </div>
-              <a class="section-link" href="#" data-toast="آرشیو کامل رویدادها در نسخهٔ نهایی"><i data-icon="archive" class="icon-sm"></i> آرشیو کامل</a>
-            </div>
-
-            <div class="event-layout" style="margin-top:0">
-              <div class="grid grid-2">
-                <article class="card past-card" data-event-item data-status="past" data-format="online">
-                  <div class="past-cover" style="--c1:#123a63;--c2:#3b1d63">
-                    <span class="num-big">#23</span>
-                    <span class="badge" style="background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.2);color:#fff">آنلاین</span>
-                  </div>
-                  <div class="past-body">
-                    <h3>فرانت‌اند در مقیاس: از کامپوننت تا سازمان</h3>
-                    <div class="meta">۲۲ آبان ۱۴۰۵ · ۲۱۰ شرکت‌کننده · ۳ سخنران</div>
-                    <div class="past-actions">
-                      <button class="btn sm ghost" data-toast="گزارش رویداد در نسخهٔ نهایی باز می‌شود"><i data-icon="file-text" class="icon-sm"></i> گزارش</button>
-                      <button class="btn sm ghost" data-toast="ویدیو در نسخهٔ نهایی پخش می‌شود"><i data-icon="play" class="icon-sm"></i> ویدیو</button>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="card past-card" data-event-item data-status="past" data-format="online">
-                  <div class="past-cover" style="--c1:#5b214f;--c2:#7c2d12">
-                    <span class="num-big">#22</span>
-                    <span class="badge" style="background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.2);color:#fff">آنلاین</span>
-                  </div>
-                  <div class="past-body">
-                    <h3>هوش مصنوعی کاربردی: از دمو تا محصول</h3>
-                    <div class="meta">۱۰ مهر ۱۴۰۵ · ۱۸۶ شرکت‌کننده · ۲ سخنران</div>
-                    <div class="past-actions">
-                      <button class="btn sm ghost" data-toast="گزارش رویداد در نسخهٔ نهایی باز می‌شود"><i data-icon="file-text" class="icon-sm"></i> گزارش</button>
-                      <button class="btn sm ghost" data-toast="ویدیو در نسخهٔ نهایی پخش می‌شود"><i data-icon="play" class="icon-sm"></i> ویدیو</button>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="card past-card" data-event-item data-status="past" data-format="inperson">
-                  <div class="past-cover" style="--c1:#0f5132;--c2:#14532d">
-                    <span class="num-big">#H1</span>
-                    <span class="badge" style="background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.2);color:#fff">حضوری</span>
-                  </div>
-                  <div class="past-body">
-                    <h3>هکاتون متن‌باز بهار</h3>
-                    <div class="meta">۲۲ خرداد ۱۴۰۵ · ۹۰ شرکت‌کننده · ۱۴ پروژه</div>
-                    <div class="past-actions">
-                      <button class="btn sm ghost" data-toast="گزارش هکاتون در نسخهٔ نهایی باز می‌شود"><i data-icon="file-text" class="icon-sm"></i> گزارش</button>
-                      <button class="btn sm ghost" data-toast="پروژه‌های هکاتون در نسخهٔ نهایی"><i data-icon="git-fork" class="icon-sm"></i> پروژه‌ها</button>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="card past-card" data-event-item data-status="past" data-format="online">
-                  <div class="past-cover" style="--c1:#4c1d95;--c2:#0e7490">
-                    <span class="num-big">#W2</span>
-                    <span class="badge" style="background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.2);color:#fff">آنلاین</span>
-                  </div>
-                  <div class="past-body">
-                    <h3>کارگاه Kubernetes: از manifest تا Incident</h3>
-                    <div class="meta">۱۵ اردیبهشت ۱۴۰۵ · ۷۰ شرکت‌کننده · ۴ ساعت</div>
-                    <div class="past-actions">
-                      <button class="btn sm ghost" data-toast="اسلایدهای کارگاه در نسخهٔ نهایی"><i data-icon="file-text" class="icon-sm"></i> اسلایدها</button>
-                      <button class="btn sm ghost" data-toast="ویدیو در نسخهٔ نهایی پخش می‌شود"><i data-icon="play" class="icon-sm"></i> ویدیو</button>
-                    </div>
-                  </div>
-                </article>
-              </div>
-
-              <aside style="display:flex;flex-direction:column;gap:14px">
-                <div class="panel calendar" id="calendar">
-                  <div class="cal-head">
-                    <button class="icon-btn" type="button" aria-label="ماه قبل"><i data-icon="chevron-right" class="icon-sm"></i></button>
-                    <b>آذر ۱۴۰۵</b>
-                    <button class="icon-btn" type="button" aria-label="ماه بعد"><i data-icon="chevron-left" class="icon-sm"></i></button>
-                  </div>
-                  <div class="cal-grid">
-                    <span class="cal-dow">ش</span><span class="cal-dow">ی</span><span class="cal-dow">د</span><span class="cal-dow">س</span><span class="cal-dow">چ</span><span class="cal-dow">پ</span><span class="cal-dow">ج</span>
-                    <span></span>
-                    <span class="cal-day">۱</span><span class="cal-day">۲</span><span class="cal-day">۳</span><span class="cal-day">۴</span><span class="cal-day">۵</span><span class="cal-day">۶</span>
-                    <span class="cal-day">۷</span><span class="cal-day today">۸</span><span class="cal-day">۹</span><span class="cal-day">۱۰</span><span class="cal-day">۱۱</span><span class="cal-day">۱۲</span><span class="cal-day">۱۳</span>
-                    <span class="cal-day">۱۴</span><span class="cal-day">۱۵</span><span class="cal-day">۱۶</span><span class="cal-day">۱۷</span><span class="cal-day event">۱۸</span><span class="cal-day">۱۹</span><span class="cal-day">۲۰</span>
-                    <span class="cal-day">۲۱</span><span class="cal-day">۲۲</span><span class="cal-day">۲۳</span><span class="cal-day">۲۴</span><span class="cal-day event">۲۵</span><span class="cal-day">۲۶</span><span class="cal-day">۲۷</span>
-                    <span class="cal-day">۲۸</span><span class="cal-day">۲۹</span><span class="cal-day event">۳۰</span>
-                    <span class="cal-day muted">۱</span><span class="cal-day muted">۲</span><span class="cal-day muted">۳</span><span class="cal-day muted">۴</span>
-                  </div>
-                  <div class="cal-legend">
-                    <span><i style="background:var(--accent)"></i> رویداد</span>
-                    <span><i style="background:transparent;border:1px solid var(--border-strong)"></i> امروز</span>
-                    <span>سه رویداد در آذر</span>
-                  </div>
-                </div>
-
-                <div class="panel">
-                  <div class="panel-body">
-                    <div class="eyebrow" style="margin-bottom:6px">stay in the loop</div>
-                    <div style="font-size:13px;font-weight:700;margin-bottom:4px">یادآوری رویدادها</div>
-                    <p style="font-size:10.5px;color:var(--muted);line-height:1.85;margin-bottom:10px">هفته‌ای یک ایمیل کوتاه: رویداد بعدی، ظرفیت باقی‌مانده و لینک ثبت‌نام.</p>
-                    <form class="news-form" data-newsletter>
-                      <input class="input" type="email" placeholder="you@example.com" aria-label="ایمیل" required>
-                      <button class="btn primary" aria-label="ثبت ایمیل"><i data-icon="send" class="icon-sm"></i></button>
-                    </form>
-                  </div>
-                </div>
-              </aside>
-            </div>
-          </section>
-
-          <div class="empty-state" id="eventsEmpty" hidden>
-            <i data-icon="calendar"></i>
-            رویدادی با این فیلتر پیدا نشد. فیلتر را عوض کن.
-          </div>
-
-          <template id="page-outline">
-            <a href="#next">رویداد بعدی</a>
-            <a href="#upcoming">پیش‌رو</a>
-            <a href="#past">برگزارشده</a>
-            <a href="#calendar">تقویم آذر</a>
-          </template>
+<main class="site-main" id="main">
+  <section class="page-hero">
+    <div class="site-wrap page-hero-inner">
+      <div>
+        <span class="kicker">events / come as you are</span>
+        <h1>رویدادها؛ بهانه‌ای برای<br><span class="grad">دور هم بودن</span> و یاد گرفتن.</h1>
+        <p class="site-sub">دورهمی، کارگاه و شب‌های گفت‌وگو. بیشتر رویدادها رایگان‌اند و برای شرکت لازم نیست متخصص باشی. برای ثبت‌نام کافی است عضو جامعه باشی.</p>
+        <div class="page-hero-actions">
+          <a class="btn primary" href="#upcoming"><i data-icon="calendar"></i> رویدادهای پیش‌رو</a>
+          <a class="btn ghost" href="signup.html" data-auth="guest"><i data-icon="sparkles"></i> عضو شو تا ثبت‌نام کنی</a>
+          <a class="btn ghost" href="app/events.html" data-auth="user" hidden><i data-icon="arrow-left"></i> پنل رویدادهای من</a>
         </div>
       </div>
-    </main>
-  </div>
+      <div class="page-hero-side">
+        <div class="hero-mini-stat"><span>رویداد برگزارشده</span><b>۲۴</b></div>
+        <div class="hero-mini-stat"><span>شرکت‌کننده</span><b>۲٬۴۰۰+</b></div>
+        <div class="hero-mini-stat"><span>شهر</span><b>۱۷</b></div>
+      </div>
+    </div>
+  </section>
 
-  <div id="statusbar" class="statusbar"></div>
-</div>
+  <section class="site-section compact" id="jari" style="padding-top:10px">
+    <div class="site-wrap">
+
+      <div class="site-toolbar">
+        <div class="site-chips">
+          <button class="site-chip active" data-event-filter="all">همه</button>
+          <button class="site-chip" data-event-filter="live">در حال برگزاری</button>
+          <button class="site-chip" data-event-filter="upcoming">پیش‌رو</button>
+          <button class="site-chip" data-event-filter="past">برگزارشده</button>
+          <span class="divider" style="width:1px;height:20px;background:var(--border);margin:0 3px"></span>
+          <button class="site-chip" data-event-filter="online">آنلاین</button>
+          <button class="site-chip" data-event-filter="inperson">حضوری</button>
+        </div>
+        <span class="result" data-event-count>۸ رویداد</span>
+      </div>
+
+      <div class="meta-row" style="margin:-10px 0 24px">
+        <span class="item"><i data-icon="eye" class="icon-xs"></i> جزئیات رویدادها برای همه آزاد است</span>
+        <span class="item"><i data-icon="lock" class="icon-xs"></i> برای ثبت‌نام باید وارد حساب شوی</span>
+        <span class="item"><i data-icon="check-circle" class="icon-xs"></i> بیشتر رویدادها رایگان</span>
+        <span class="item"><i data-icon="video" class="icon-xs"></i> ضبط بعضی جلسه‌ها برای اعضا</span>
+      </div>
+
+      <!-- live -->
+      <section data-event-section="live">
+        <div class="site-section-head row" style="margin-bottom:18px">
+          <div>
+            <span class="kicker"><span class="pulse"></span> happening now</span>
+            <h2 class="site-h2" style="font-size:clamp(24px,3vw,34px)">همین حالا در جریان است</h2>
+          </div>
+        </div>
+        <article class="live-event" data-event-item data-status="live online">
+          <div class="live-main">
+            <div class="live-badges">
+              <span class="badge solid"><span class="dot"></span> در حال برگزاری</span>
+              <span class="badge green"><i data-icon="globe" class="icon-xs"></i> آنلاین</span>
+              <span class="badge"><i data-icon="ticket" class="icon-xs"></i> رایگان</span>
+            </div>
+            <h2><a href="events/live-idea.html">شب گفت‌وگو: از ایده تا اولین قدم</a></h2>
+            <p class="live-desc">سه نفر از جامعه دربارهٔ ایدهای می‌گویند که آن را به قدم اول تبدیل کردند؛ از تردید و شروع‌های کوچک تا چیزی که امروز به آن افتخار می‌کنند. جلسه با پرسش‌وپاسخ آزاد ادامه پیدا می‌کند.</p>
+            <div class="live-facts">
+              <span><i data-icon="calendar"></i> امروز · ۳ آذر ۱۴۰۵</span>
+              <span><i data-icon="clock"></i> ۱۸:۰۰ تا ۲۱:۳۰</span>
+              <span><i data-icon="users"></i> ۱۸۰ نفر در جلسه</span>
+              <span><i data-icon="message-square"></i> اتاق پرسش‌وپاسخ باز است</span>
+            </div>
+          </div>
+          <div class="live-side">
+            <div class="price"><b>در حال پخش</b><span>ورود فقط برای اعضا</span></div>
+            <div class="live-cap"><span>ظرفیت جلسه</span><b>۱۸۰ / ۱۸۰</b></div>
+            <div class="progress"><span style="width:100%"></span></div>
+            <a class="btn primary block" href="login.html" data-auth-gate data-next="app/events.html"><i data-icon="play" class="icon-sm"></i> ورود به جلسه</a>
+            <a class="btn block ghost sm" href="events/live-idea.html">جزئیات رویداد</a>
+            <div class="live-note">لینک جلسه برای اعضای ثبت‌نام‌شده ایمیل شده است.</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- upcoming -->
+      <section class="site-section compact" id="upcoming" style="padding-bottom:0" data-event-section="upcoming">
+        <div class="site-section-head row" style="margin-bottom:20px">
+          <div>
+            <span class="kicker">save your seat</span>
+            <h2 class="site-h2" style="font-size:clamp(24px,3vw,34px)">رویدادهای پیش‌رو</h2>
+            <p class="site-sub">ثبت‌نام زودهنگام؛ ظرفیت بعضی کارگاه‌ها محدود است.</p>
+          </div>
+        </div>
+        <div class="site-event-grid">
+          <article class="site-event-card" data-event-item data-status="upcoming online">
+            <div class="site-event-top">
+              <div class="site-datebox"><b>۱۲</b><span>دی ۱۴۰۵</span></div>
+              <div class="site-event-top-main">
+                <div class="site-event-status"><span class="badge green"><i data-icon="globe" class="icon-xs"></i> آنلاین</span><span class="badge">مناسب همه</span></div>
+                <h3><a href="events/story-night.html">شب قصه‌های فناوری</a></h3>
+              </div>
+            </div>
+            <p class="site-event-desc">چهار روایت واقعی از شروع کردن؛ برای کسانی که دوست دارند بدانند آدم‌های دیگر چطور مسیرشان را پیدا کردند.</p>
+            <div class="site-event-meta"><span><i data-icon="clock"></i> ۱۸:۰۰ تا ۲۰:۳۰</span><span><i data-icon="users"></i> ۱۳۸ نفر ثبت‌نام کرده‌اند</span></div>
+            <div class="site-event-foot"><span class="who">رایگان · ویژهٔ اعضا</span><span style="display:flex;gap:5px"><a class="btn ghost" href="events/story-night.html">جزئیات</a><a class="btn primary" href="login.html" data-auth-gate data-next="app/events.html">ثبت‌نام</a></span></div>
+          </article>
+
+          <article class="site-event-card" data-event-item data-status="upcoming inperson">
+            <div class="site-event-top">
+              <div class="site-datebox"><b>۲۵</b><span>آذر ۱۴۰۵</span></div>
+              <div class="site-event-top-main">
+                <div class="site-event-status"><span class="badge orange"><i data-icon="map-pin" class="icon-xs"></i> حضوری</span><span class="badge">تهران</span></div>
+                <h3><a href="events/autumn-meetup.html">دورهمی پاییزی DevTalks</a></h3>
+              </div>
+            </div>
+            <p class="site-event-desc">یک عصر بدون سخنرانی رسمی؛ بازی، گفت‌وگو و آشنایی با آدم‌هایی که مثل تو کنجکاوند. با پذیرایی و فضای دوستانه.</p>
+            <div class="site-event-meta"><span><i data-icon="clock"></i> ۱۶:۰۰ تا ۱۹:۰۰</span><span><i data-icon="map-pin"></i> کارگاه نوآوری · تهران</span></div>
+            <div class="site-event-foot"><span class="who">رایگان · ظرفیت ۸۰ نفر</span><span style="display:flex;gap:5px"><a class="btn ghost" href="events/autumn-meetup.html">جزئیات</a><a class="btn primary" href="login.html" data-auth-gate data-next="app/events.html">ثبت‌نام</a></span></div>
+          </article>
+
+          <article class="site-event-card" data-event-item data-status="upcoming online">
+            <div class="site-event-top">
+              <div class="site-datebox"><b>۰۳</b><span>بهمن ۱۴۰۵</span></div>
+              <div class="site-event-top-main">
+                <div class="site-event-status"><span class="badge green"><i data-icon="globe" class="icon-xs"></i> آنلاین</span><span class="badge">کارگاه</span></div>
+                <h3><a href="events/resume-workshop.html">کارگاه رزومه و پروفایل حرفه‌ای</a></h3>
+              </div>
+            </div>
+            <p class="site-event-desc">با هم رزومه‌ات را می‌نویسیم و دربارهٔ اینکه چطور مسیر شغلی‌ات را روایت کنی حرف می‌زنیم. برای تازه‌کارها و کسانی که دنبال تغییر مسیرند.</p>
+            <div class="site-event-meta"><span><i data-icon="clock"></i> ۱۷:۰۰ تا ۱۹:۰۰</span><span><i data-icon="award"></i> همراه با بازخورد فردی</span></div>
+            <div class="site-event-foot"><span class="who">رایگان · ویژهٔ اعضا</span><span style="display:flex;gap:5px"><a class="btn ghost" href="events/resume-workshop.html">جزئیات</a><a class="btn primary" href="login.html" data-auth-gate data-next="app/events.html">ثبت‌نام</a></span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- past -->
+      <section class="site-section compact" id="past" style="padding-bottom:0" data-event-section="past">
+        <div class="site-section-head row" style="margin-bottom:20px">
+          <div>
+            <span class="kicker">already happened</span>
+            <h2 class="site-h2" style="font-size:clamp(24px,3vw,34px)">برگزارشده</h2>
+            <p class="site-sub">بعضی رویدادها گذشته‌اند، اما تجربه و یادداشت‌هایشان مانده است.</p>
+          </div>
+        </div>
+        <div class="past-list">
+          <article class="past-row" data-event-item data-status="past inperson">
+            <div class="past-date"><b>۱۸</b><span>آبان ۱۴۰۵</span></div>
+            <div class="past-main"><h3><a href="events/open-source-intro.html">آشنایی با دنیای متن‌باز</a></h3><p>یک نشست ساده دربارهٔ اینکه «کد باز» چیست و چطور می‌شود در آن مشارکت کرد.</p></div>
+            <div class="past-meta"><span><i data-icon="users"></i> ۲۴۰ نفر</span><span><i data-icon="clock"></i> ۲ ساعت</span><span class="badge">مناسب تازه‌کارها</span></div>
+          </article>
+          <article class="past-row" data-event-item data-status="past online">
+            <div class="past-date"><b>۰۵</b><span>مهر ۱۴۰۵</span></div>
+            <div class="past-main"><h3><a href="events/women-in-tech.html">نشست بانوان در فناوری</a></h3><p>گفت‌وگویی صمیمی دربارهٔ مسیر، چالش‌ها و فرصت‌های حضور بانوان در صنعت فناوری.</p></div>
+            <div class="past-meta"><span><i data-icon="users"></i> ۱۸۰ نفر</span><span><i data-icon="video"></i> ضبط دارد</span><span class="badge">آنلاین</span></div>
+          </article>
+          <article class="past-row" data-event-item data-status="past inperson">
+            <div class="past-date"><b>۲۰</b><span>شهریور ۱۴۰۵</span></div>
+            <div class="past-main"><h3><a href="events/community-picnic.html">پیک‌نیک جامعه</a></h3><p>یک روز بیرون از فضای کار؛ بازی، غذا و آشنایی خانواده‌های DevTalks.</p></div>
+            <div class="past-meta"><span><i data-icon="users"></i> ۳۲۰ نفر</span><span><i data-icon="map-pin"></i> پارک لاله</span><span class="badge orange">حضوری</span></div>
+          </article>
+          <article class="past-row" data-event-item data-status="past online">
+            <div class="past-date"><b>۱۲</b><span>مرداد ۱۴۰۵</span></div>
+            <div class="past-main"><h3><a href="events/first-step-workshop.html">کارگاه اولین قدم</a></h3><p>برای کسانی که می‌خواستند شروع کنند اما نمی‌دانستند از کجا؛ با تمرین‌های کوچک و عملی.</p></div>
+            <div class="past-meta"><span><i data-icon="users"></i> ۹۰ نفر</span><span><i data-icon="book-open"></i> جزوه دارد</span><span class="badge green">کارگاه</span></div>
+          </article>
+        </div>
+      </section>
+
+      <div id="eventsEmpty" class="empty-state" data-event-empty hidden>
+        <i data-icon="calendar"></i>
+        <div>با این فیلتر رویدادی پیدا نشد. یک فیلتر دیگر را امتحان کن.</div>
+      </div>
+
+      <section class="site-section" style="padding-bottom:0">
+        <div class="site-section-head center" data-reveal>
+          <span class="kicker">why show up</span>
+          <h2 class="site-h2">چرا در رویدادها شرکت کنیم؟</h2>
+          <p class="site-sub">رویدادها فقط برای یاد گرفتن نیستند؛ برای دیده شدن، سؤال پرسیدن و پیدا کردن آدم‌هایی هستند که مسیر مشابهی دارند.</p>
+        </div>
+        <div class="explainer-grid">
+          <article class="explainer-card" data-reveal><i data-icon="message-square"></i><span class="num">01</span><h3>سؤال بپرس، بدون استرس</h3><p>فضای رویدادها دوستانه است. هیچ‌کس قرار نیست همه‌چیز را بداند و هیچ سؤالی «زیادی ساده» نیست.</p></article>
+          <article class="explainer-card" data-reveal><i data-icon="users"></i><span class="num">02</span><h3>آدم‌های تازه را بشناس</h3><p>خیلی از همکاری‌ها و دوستی‌های جامعه از یک گفت‌وگوی کوتاه بعد از رویداد شروع شده‌اند.</p></article>
+          <article class="explainer-card" data-reveal><i data-icon="zap"></i><span class="num">03</span><h3>با انرژی برگرد</h3><p>دیدن اینکه آدم‌های دیگر چطور مسیرشان را ساخته‌اند، بهترین سوخت برای شروع قدم بعدی است.</p></article>
+        </div>
+      </section>
+
+      <div class="join-banner" style="margin-top:54px" data-reveal>
+        <div class="join-inner">
+          <div class="join-copy">
+            <h2>رویداد بعدی را<br><span class="grad">از دست نده.</span></h2>
+            <p>عضو شو تا بتوانی ثبت‌نام کنی، لینک جلسه را بگیری و ضبط رویدادها را ببینی.</p>
+            <div class="join-actions">
+              <a class="btn primary xl" href="signup.html" data-auth="guest"><i data-icon="sparkles"></i> ساخت حساب رایگان</a>
+              <a class="btn primary xl" href="app/index.html" data-auth="user" hidden><i data-icon="sparkles"></i> ورود به برنامه</a>
+              <a class="btn ghost xl" href="index.html#faq"><i data-icon="info"></i> سؤال‌های پرتکرار</a>
+            </div>
+          </div>
+          <div class="join-facts">
+            <div class="join-fact"><i data-icon="check-circle"></i><span>ثبت‌نام رایگان برای اعضا</span></div>
+            <div class="join-fact"><i data-icon="video"></i><span>ضبط بعضی جلسه‌ها در برنامه</span></div>
+            <div class="join-fact"><i data-icon="users"></i><span>فضای محترمانه برای همه</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-wrap">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <a class="brand" href="index.html" aria-label="DevTalks">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>
+          <span class="brand-text"><span class="brand-name">Dev<span>Talks</span></span><span class="brand-sub">community // open source</span></span>
+        </a>
+        <p>جامعه‌ای باز از آدم‌های کنجکاو؛ برای یاد گرفتن، ساختن پروژه‌های مشترک و رشد کنار هم.</p>
+        <div class="site-foot-socials">
+          <a class="icon-btn" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i data-icon="github" class="icon-sm"></i></a>
+          <a class="icon-btn" href="mailto:hello@devtalks.ir" aria-label="ایمیل"><i data-icon="mail" class="icon-sm"></i></a>
+          <a class="icon-btn" href="signup.html" aria-label="عضویت"><i data-icon="send" class="icon-sm"></i></a>
+        </div>
+      </div>
+      <div class="site-foot-col">
+        <h4>community</h4>
+        <a href="events.html">رویدادها</a>
+        <a href="members.html">اعضا</a>
+        <a href="projects.html">پروژه‌ها</a>
+        <a href="articles.html">مقالات</a>
+      </div>
+      <div class="site-foot-col">
+        <h4>get started</h4>
+        <a href="signup.html">ساخت حساب</a>
+        <a href="login.html">ورود به برنامه</a>
+        <a href="index.html#faq">سؤال‌های پرتکرار</a>
+        <a href="index.html#about">دربارهٔ DevTalks</a>
+      </div>
+      <div class="site-foot-news">
+        <h4 style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px">newsletter</h4>
+        <p>هر دو هفته یک ایمیل کوتاه: رویداد بعدی، پروژه‌های تازه و چند خواندنی خوب.</p>
+        <form class="site-news-form" data-site-newsletter>
+          <input class="input" type="email" placeholder="you@example.com" aria-label="ایمیل خبرنامه" required>
+          <button class="btn primary" aria-label="عضویت در خبرنامه"><i data-icon="send" class="icon-sm"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <span>© ۱۴۰۵ DevTalks</span><span class="dot-sep">·</span>
+      <span>ساخته‌شده با کنجکاوی، همکاری و کمی قهوه</span>
+      <span class="mono">website v1.0</span>
+    </div>
+  </div>
+</footer>
 
 <script src="assets/js/icons.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

@@ -3,297 +3,288 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>پروژه‌های متن‌باز — DevTalks</title>
-  <meta name="description" content="پروژه‌های متن‌باز جامعه DevTalks؛ تاش، نجوا، پرسمان، رصد، مدار و کاروان.">
+  <title>پروژه‌ها — DevTalks</title>
+  <meta name="description" content="پروژه‌های مشترک جامعهٔ DevTalks؛ ابزارهای متن‌باز فارسی برای طراحی، داده، رویداد و آموزش. با کارهایی که با هم ساخته‌ایم آشنا شو.">
   <meta name="theme-color" content="#090d13">
+  <link rel="canonical" href="https://devtalks.ir/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="پروژه‌ها — DevTalks">
+  <meta property="og:description" content="پروژه‌های مشترک جامعهٔ DevTalks؛ ابزارهای متن‌باز فارسی برای طراحی، داده، رویداد و آموزش. با کارهایی که با هم ساخته‌ایم آشنا شو.">
+  <meta property="og:url" content="https://devtalks.ir/projects.html">
+  <meta property="og:site_name" content="DevTalks">
   <script>try { var t = localStorage.getItem("dt-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-page="projects">
+<body class="site-body" data-site-page="projects">
 <a class="skip-link" href="#main">پرش به محتوا</a>
 
-<div class="app">
-  <div id="titlebar"></div>
-  <div id="tabbar" class="tabbar"></div>
+<header class="site-header" data-site-header>
+  <div class="site-wrap nav-wrap">
+    <a class="brand site-brand" href="index.html" aria-label="DevTalks — خانه">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>
+      <span class="brand-text"><span class="brand-name">Dev<span>Talks</span></span><span class="brand-sub">community // open source</span></span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی">
+      <a href="index.html">خانه</a>
+      <a href="events.html">رویدادها</a>
+      <a href="members.html">اعضا</a>
+      <a href="projects.html" class="active">پروژه‌ها</a>
+      <a href="articles.html">مقالات</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="تغییر تم" title="تغییر تم"></button>
+      <a class="btn sm ghost" href="login.html" data-auth="guest">ورود</a>
+      <a class="btn sm primary" href="signup.html" data-auth="guest">عضویت</a>
+      <a class="nav-user" href="app/index.html" data-auth="user" hidden>
+        <span class="nav-avatar" data-user-initial>س</span>
+        <span data-user-name>عضو DevTalks</span>
+      </a>
+      <button class="icon-btn" data-site-logout data-auth="user" hidden aria-label="خروج از حساب" title="خروج"><i data-icon="logout"></i></button>
+      <button class="nav-burger" data-nav-toggle aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteNav"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
 
-  <div class="workspace">
-    <div id="activitybar" class="activitybar"></div>
-    <aside id="sidebar" class="sidebar"></aside>
-
-    <main class="editor" id="main">
-      <div id="breadcrumbs" class="crumbs"></div>
-      <div class="editor-scroll" id="editorScroll">
-        <div class="page">
-
-          <header class="page-head">
-            <div class="eyebrow"><span class="live"></span> open source / community repos</div>
-            <div class="page-head-row">
-              <div>
-                <h1 class="page-title">پروژه‌های جامعه <span class="count-badge">۳۸</span></h1>
-                <p class="page-desc">پروژه‌هایی که با هم می‌سازیم و نگه می‌داریم. همه متن‌بازند، همه‌شان issue برای شروع دارند و هیچ‌کدام «فقط برای رزومه» نیستند.</p>
-              </div>
-              <div class="page-actions">
-                <a class="btn ghost" href="https://github.com" target="_blank" rel="noopener"><i data-icon="github"></i> سازمان در گیت‌هاب</a>
-                <a class="btn primary" href="join.html"><i data-icon="plus"></i> پروژهٔ جدید</a>
-              </div>
-            </div>
-          </header>
-
-          <div class="panel stat-strip">
-            <div class="hero-stat"><b>۱۲.۶k</b><span>ستارهٔ گیت‌هاب</span></div>
-            <div class="hero-stat"><b>۳۸</b><span>مخزن فعال</span></div>
-            <div class="hero-stat"><b>۱۹۲</b><span>مشارکت‌کننده</span></div>
-            <div class="hero-stat"><b>۶</b><span>زبان اصلی</span></div>
-          </div>
-
-          <div class="list-toolbar" id="filters" style="margin-top:18px">
-            <div class="searchbox">
-              <i data-icon="search"></i>
-              <input class="input" id="projectSearch" type="search" placeholder="جستجوی پروژه، زبان یا موضوع…" aria-label="جستجوی پروژه‌ها">
-            </div>
-            <div class="chips">
-              <button class="chip-filter active" data-pfilter="all">همه</button>
-              <button class="chip-filter" data-pfilter="ts">TypeScript</button>
-              <button class="chip-filter" data-pfilter="go">Go</button>
-              <button class="chip-filter" data-pfilter="py">Python</button>
-              <button class="chip-filter" data-pfilter="rust">Rust</button>
-              <button class="chip-filter" data-pfilter="kotlin">Kotlin</button>
-            </div>
-            <div style="width:160px;margin-inline-start:auto">
-              <select class="select" id="projectSort" aria-label="مرتب‌سازی">
-                <option value="stars">بیشترین ستاره</option>
-                <option value="updated">آخرین به‌روزرسانی</option>
-                <option value="name">نام پروژه</option>
-              </select>
-            </div>
-          </div>
-          <div class="meta-row" style="margin-top:-8px;margin-bottom:16px">
-            <span class="item"><i data-icon="git-branch" class="icon-xs"></i> همهٔ مخزن‌ها عمومی</span>
-            <span class="item"><i data-icon="shield" class="icon-xs"></i> مجوزهای OSI</span>
-            <span class="toolbar-result" id="projectCount">۶ پروژه</span>
-          </div>
-
-          <div class="grid grid-3" id="projectGrid">
-
-            <article class="card repo-card hover" data-project-card data-lang="ts" data-stars="2140" data-updated="20261127" data-name="taash">
-              <div class="repo-top">
-                <div class="repo-ic"><i data-icon="layers"></i></div>
-                <div style="min-width:0">
-                  <div class="repo-name"><a href="project.html">تاش</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">MIT</span></div>
-                  <div class="repo-owner">devtalks / taash</div>
-                </div>
-                <span class="badge green" style="margin-inline-start:auto"><span class="dot"></span> فعال</span>
-              </div>
-              <p class="repo-desc">دیزاین سیستم راست‌چین و دسترس‌پذیر؛ ۴۸ کامپوننت، توکن‌های رنگ و مستندات فارسی برای ساخت محصولات.</p>
-              <div class="chips"><span class="tag plain">design-system</span><span class="tag plain">rtl</span><span class="tag plain">react</span><span class="tag plain">a11y</span></div>
-              <div class="repo-meta">
-                <span class="item"><i class="lang-dot dot-ts"></i> TypeScript</span>
-                <span class="item"><i data-icon="star"></i> <b>۲٬۱۴۰</b></span>
-                <span class="item"><i data-icon="git-fork"></i> <b>۱۴۸</b></span>
-                <span class="item"><i data-icon="alert-circle"></i> <b>۱۲</b> ایشو</span>
-              </div>
-              <div class="repo-foot">
-                <div class="avatars-lg">
-                  <span class="av" style="--a1:#2f81f7;--a2:#a371f7">س</span><span class="av" style="--a1:#f778ba;--a2:#d29922">پ</span><span class="av" style="--a1:#1f9d8f;--a2:#3fb950">ا</span>
-                </div>
-                <span class="badge green" style="font-size:8.5px"><i data-icon="sparkles" class="icon-xs"></i> شروع خوب</span>
-              </div>
-            </article>
-
-            <article class="card repo-card hover" data-project-card data-lang="go" data-stars="1420" data-updated="20261124" data-name="najva">
-              <div class="repo-top">
-                <div class="repo-ic green"><i data-icon="terminal"></i></div>
-                <div style="min-width:0">
-                  <div class="repo-name"><a href="project.html">نجوا</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">MIT</span></div>
-                  <div class="repo-owner">devtalks / najva</div>
-                </div>
-                <span class="badge green" style="margin-inline-start:auto"><span class="dot"></span> فعال</span>
-              </div>
-              <p class="repo-desc">کلاینت HTTP ترمینالی با رابط TUI؛ جایگزین سبک curl و httpie برای workflow روزمرهٔ توسعه‌دهنده‌ها.</p>
-              <div class="chips"><span class="tag plain">cli</span><span class="tag plain">tui</span><span class="tag plain">http</span></div>
-              <div class="repo-meta">
-                <span class="item"><i class="lang-dot dot-go"></i> Go</span>
-                <span class="item"><i data-icon="star"></i> <b>۱٬۴۲۰</b></span>
-                <span class="item"><i data-icon="git-fork"></i> <b>۹۲</b></span>
-                <span class="item"><i data-icon="alert-circle"></i> <b>۸</b> ایشو</span>
-              </div>
-              <div class="repo-foot">
-                <div class="avatars-lg"><span class="av" style="--a1:#1f9d8f;--a2:#00add8">ا</span><span class="av" style="--a1:#e85d4a;--a2:#bc8cff">ر</span></div>
-                <span class="badge orange" style="font-size:8.5px">نیازمند کمک</span>
-              </div>
-            </article>
-
-            <article class="card repo-card hover" data-project-card data-lang="py" data-stars="980" data-updated="20261120" data-name="porseman">
-              <div class="repo-top">
-                <div class="repo-ic purple"><i data-icon="database"></i></div>
-                <div style="min-width:0">
-                  <div class="repo-name"><a href="project.html">پرسمان</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">Apache-2.0</span></div>
-                  <div class="repo-owner">devtalks / porseman</div>
-                </div>
-                <span class="badge accent" style="margin-inline-start:auto">پژوهشی</span>
-              </div>
-              <p class="repo-desc">پایپ‌لاین RAG برای اسناد فارسی؛ جستجوی معنایی، ارزیابی پاسخ و استناد به منبع در رابط وب.</p>
-              <div class="chips"><span class="tag plain">rag</span><span class="tag plain">llm</span><span class="tag plain">nlp</span></div>
-              <div class="repo-meta">
-                <span class="item"><i class="lang-dot dot-py"></i> Python</span>
-                <span class="item"><i data-icon="star"></i> <b>۹۸۰</b></span>
-                <span class="item"><i data-icon="git-fork"></i> <b>۷۷</b></span>
-                <span class="item"><i data-icon="alert-circle"></i> <b>۱۵</b> ایشو</span>
-              </div>
-              <div class="repo-foot">
-                <div class="avatars-lg"><span class="av" style="--a1:#a371f7;--a2:#f778ba">ن</span><span class="av" style="--a1:#2f81f7;--a2:#00add8">ح</span><span class="av" style="--a1:#1f9d8f;--a2:#3fb950">ا</span></div>
-                <span class="badge" style="font-size:8.5px">۲ روز پیش</span>
-              </div>
-            </article>
-
-            <article class="card repo-card hover" data-project-card data-lang="ts go" data-stars="760" data-updated="20261118" data-name="rasad">
-              <div class="repo-top">
-                <div class="repo-ic orange"><i data-icon="activity"></i></div>
-                <div style="min-width:0">
-                  <div class="repo-name"><a href="project.html">رصد</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">MIT</span></div>
-                  <div class="repo-owner">devtalks / rasad</div>
-                </div>
-                <span class="badge green" style="margin-inline-start:auto"><span class="dot"></span> فعال</span>
-              </div>
-              <p class="repo-desc">داشبورد سبک observability برای تیم‌های کوچک؛ متریک، trace و هشدار بدون هزینهٔ ابزارهای سنگین.</p>
-              <div class="chips"><span class="tag plain">observability</span><span class="tag plain">otel</span><span class="tag plain">dashboard</span></div>
-              <div class="repo-meta">
-                <span class="item"><i class="lang-dot dot-ts"></i> TypeScript</span>
-                <span class="item"><i class="lang-dot dot-go"></i> Go</span>
-                <span class="item"><i data-icon="star"></i> <b>۷۶۰</b></span>
-                <span class="item"><i data-icon="git-fork"></i> <b>۵۴</b></span>
-              </div>
-              <div class="repo-foot">
-                <div class="avatars-lg"><span class="av" style="--a1:#6366f1;--a2:#06b6d4">م</span><span class="av" style="--a1:#e85d4a;--a2:#f59e0b">ع</span></div>
-                <span class="badge" style="font-size:8.5px">۵ روز پیش</span>
-              </div>
-            </article>
-
-            <article class="card repo-card hover" data-project-card data-lang="rust" data-stars="610" data-updated="20261115" data-name="madar">
-              <div class="repo-top">
-                <div class="repo-ic orange"><i data-icon="cpu"></i></div>
-                <div style="min-width:0">
-                  <div class="repo-name"><a href="project.html">مدار</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">MIT</span></div>
-                  <div class="repo-owner">devtalks / madar</div>
-                </div>
-                <span class="badge" style="margin-inline-start:auto">بتا</span>
-              </div>
-              <p class="repo-desc">اجراکنندهٔ CI سبک و قابل‌جاسازی؛ pipelineها را روی ماشین خودت اجرا کن، بدون وابستگی به ابر.</p>
-              <div class="chips"><span class="tag plain">ci</span><span class="tag plain">rust</span><span class="tag plain">self-hosted</span></div>
-              <div class="repo-meta">
-                <span class="item"><i class="lang-dot dot-rust"></i> Rust</span>
-                <span class="item"><i data-icon="star"></i> <b>۶۱۰</b></span>
-                <span class="item"><i data-icon="git-fork"></i> <b>۴۱</b></span>
-                <span class="item"><i data-icon="alert-circle"></i> <b>۶</b> ایشو</span>
-              </div>
-              <div class="repo-foot">
-                <div class="avatars-lg"><span class="av" style="--a1:#e85d4a;--a2:#f59e0b">ع</span><span class="av" style="--a1:#6366f1;--a2:#06b6d4">م</span></div>
-                <span class="badge green" style="font-size:8.5px"><i data-icon="sparkles" class="icon-xs"></i> شروع خوب</span>
-              </div>
-            </article>
-
-            <article class="card repo-card hover" data-project-card data-lang="kotlin" data-stars="420" data-updated="20261110" data-name="karavan">
-              <div class="repo-top">
-                <div class="repo-ic purple"><i data-icon="package"></i></div>
-                <div style="min-width:0">
-                  <div class="repo-name"><a href="project.html">کاروان</a><span class="badge" style="font-family:var(--font-mono);font-size:8px">MIT</span></div>
-                  <div class="repo-owner">devtalks / karavan</div>
-                </div>
-                <span class="badge green" style="margin-inline-start:auto"><span class="dot"></span> فعال</span>
-              </div>
-              <p class="repo-desc">کتابخانهٔ sync آفلاین‌محور برای اندروید؛ حل تعارض، صف آپلود و کش محلی با Compose.</p>
-              <div class="chips"><span class="tag plain">android</span><span class="tag plain">offline-first</span><span class="tag plain">compose</span></div>
-              <div class="repo-meta">
-                <span class="item"><i class="lang-dot dot-kotlin"></i> Kotlin</span>
-                <span class="item"><i data-icon="star"></i> <b>۴۲۰</b></span>
-                <span class="item"><i data-icon="git-fork"></i> <b>۳۸</b></span>
-                <span class="item"><i data-icon="alert-circle"></i> <b>۹</b> ایشو</span>
-              </div>
-              <div class="repo-foot">
-                <div class="avatars-lg"><span class="av" style="--a1:#8b5cf6;--a2:#06b6d4">ر</span><span class="av" style="--a1:#2f81f7;--a2:#a371f7">س</span></div>
-                <span class="badge" style="font-size:8.5px">۱ هفته پیش</span>
-              </div>
-            </article>
-
-          </div>
-
-          <div class="empty-state" id="projectsEmpty" hidden>
-            <i data-icon="package"></i>
-            پروژه‌ای با این فیلتر پیدا نشد. زبان یا عبارت جستجو را تغییر بده.
-          </div>
-
-          <section class="panel" id="good-first" style="margin-top:22px">
-            <div class="panel-head">
-              <i data-icon="git-pull-request"></i> برای شروع، این ایشوها را ببین
-              <span class="end"><a class="section-link" href="https://github.com" target="_blank" rel="noopener">همهٔ ایشوها <i data-icon="arrow-up-right" class="icon-xs"></i></a></span>
-            </div>
-            <div class="panel-body" style="padding:0">
-              <div class="issue-row">
-                <i data-icon="circle-dot"></i>
-                <div>
-                  <a class="issue-title" href="project.html">فوکوس در Select هنگام باز شدن منو در RTL</a>
-                  <div class="issue-meta">تاش · #482 · ۳ نظر · مناسب برای شروع</div>
-                </div>
-                <div class="issue-labels"><span class="tag green">good first issue</span><span class="tag plain">a11y</span></div>
-              </div>
-              <div class="issue-row">
-                <i data-icon="circle-dot"></i>
-                <div>
-                  <a class="issue-title" href="project.html">پشتیبانی از پروکسی SOCKS5 در نجوا</a>
-                  <div class="issue-meta">نجوا · #127 · ۷ نظر · نیازمند طراحی</div>
-                </div>
-                <div class="issue-labels"><span class="tag orange">help wanted</span><span class="tag plain">networking</span></div>
-              </div>
-              <div class="issue-row" style="border-bottom:0">
-                <i data-icon="circle-dot"></i>
-                <div>
-                  <a class="issue-title" href="project.html">افزودن معیار faithfulness به ارزیابی پرسمان</a>
-                  <div class="issue-meta">پرسمان · #88 · ۱۲ نظر · پژوهشی</div>
-                </div>
-                <div class="issue-labels"><span class="tag purple">research</span><span class="tag plain">eval</span></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="cta-terminal" id="start" style="margin-top:22px">
-            <div class="cta-inner">
-              <div>
-                <div class="eyebrow" style="margin-bottom:8px">contribute / step by step</div>
-                <h2>اولین pull request، شاید امشب.</h2>
-                <p>یک ایشو با برچسب «شروع خوب» بردار، مخزن را فورک کن و تغییر کوچکت را بفرست. اگر گیر کردی، در کانال #contributing بپرس؛ کسی تو را تنها نمی‌گذارد.</p>
-                <div class="hero-actions" style="margin-bottom:0">
-                  <a class="btn primary" href="project.html"><i data-icon="git-pull-request"></i> یک ایشو ببین</a>
-                  <a class="btn ghost" href="articles.html"><i data-icon="book-open"></i> راهنمای مشارکت</a>
-                </div>
-              </div>
-              <div>
-                <div class="cta-cmd">
-                  <span class="p">$</span> <span class="cmd">gh repo clone</span> devtalks/taash<br>
-                  <span class="p">$</span> <span class="cmd">git checkout</span> <span class="flag">-b</span> fix/rtl-select<br>
-                  <span class="p">$</span> <span class="cmd">git push</span> origin HEAD <span class="cursor"></span>
-                </div>
-                <div class="cta-cmd-note">// +۱ کامیت برای جامعه</div>
-              </div>
-            </div>
-          </section>
-
-          <template id="page-outline">
-            <a href="#filters">جستجو و فیلتر</a>
-            <a href="#projectGrid">همهٔ پروژه‌ها</a>
-            <a href="#good-first">ایشوهای شروع</a>
-            <a href="#start">مشارکت</a>
-          </template>
+<main class="site-main" id="main">
+  <section class="page-hero">
+    <div class="site-wrap page-hero-inner">
+      <div>
+        <span class="kicker">projects / build in public</span>
+        <h1>پروژه‌هایی که<br><span class="grad">با هم</span> می‌سازیم.</h1>
+        <p class="site-sub">این‌ها فقط تمرین کدنویسی نیستند؛ ابزارهایی هستند که آدم‌ها و تیم‌ها واقعاً از آن‌ها استفاده می‌کنند. کدشان برای همه باز است تا هر کسی بتواند یاد بگیرد یا بهترش کند.</p>
+        <div class="page-hero-actions">
+          <a class="btn primary" href="signup.html" data-auth="guest"><i data-icon="sparkles"></i> عضو شو و مشارکت کن</a>
+          <a class="btn primary" href="app/projects.html" data-auth="user" hidden><i data-icon="package"></i> پنل پروژه‌ها</a>
+          <a class="btn ghost" href="#opensource"><i data-icon="book-open"></i> متن‌باز یعنی چه؟</a>
         </div>
       </div>
-    </main>
-  </div>
+      <div class="page-hero-side">
+        <div class="hero-mini-stat"><span>پروژهٔ فعال</span><b>۳۸</b></div>
+        <div class="hero-mini-stat"><span>همکار</span><b>۱۹۲</b></div>
+        <div class="hero-mini-stat"><span>حوزهٔ اصلی</span><b>۶</b></div>
+      </div>
+    </div>
+  </section>
 
-  <div id="statusbar" class="statusbar"></div>
-</div>
+  <section class="site-section compact" style="padding-top:12px">
+    <div class="site-wrap">
+      <div class="stat-strip-site">
+        <div class="cell"><b>۳۸</b><span>پروژهٔ فعال</span></div>
+        <div class="cell"><b>۱۹۲</b><span>همکار در پروژه‌ها</span></div>
+        <div class="cell"><b>۱۲.۶k</b><span>بار ذخیره و پسند</span></div>
+        <div class="cell"><b>۶</b><span>حوزهٔ اصلی</span></div>
+      </div>
+
+      <div class="site-toolbar">
+        <div class="site-search">
+          <i data-icon="search"></i>
+          <input type="search" placeholder="جستجوی پروژه، موضوع یا ابزار…" aria-label="جستجوی پروژه‌ها" data-project-search>
+        </div>
+        <div class="site-chips">
+          <button class="site-chip active" data-project-filter="all">همه</button>
+          <button class="site-chip" data-project-filter="product">محصول و طراحی</button>
+          <button class="site-chip" data-project-filter="data">داده و هوش مصنوعی</button>
+          <button class="site-chip" data-project-filter="education">آموزش</button>
+          <button class="site-chip" data-project-filter="infra">زیرساخت</button>
+        </div>
+        <span class="result" data-project-count>۶ پروژه</span>
+      </div>
+
+      <div class="meta-row" style="margin:-10px 0 22px">
+        <span class="item"><i data-icon="eye" class="icon-xs"></i> مشاهدهٔ اطلاعات پروژه‌ها برای همه آزاد است</span>
+        <span class="item"><i data-icon="lock" class="icon-xs"></i> مشارکت در پروژه‌ها از طریق برنامه</span>
+        <span class="item"><i data-icon="shield" class="icon-xs"></i> همه با مجوزهای آزاد</span>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-tile" data-project-card data-tags="product" data-reveal>
+          <div class="project-top">
+            <div class="project-title-row">
+              <span class="project-ic"><i data-icon="layers"></i></span>
+              <div><h3><a href="projects/taash.html">تاش</a></h3><div class="project-owner">devtalks / taash</div></div>
+            </div>
+            <span class="badge green"><span class="dot"></span> فعال</span>
+          </div>
+          <p class="project-desc">جعبه‌ابزاری برای طراحی محصولات فارسی و راست‌چین؛ از دکمه و فرم تا رنگ و فاصله‌ها، همه از قبل فکر شده‌اند.</p>
+          <div class="project-impact">به کار رفته در <b>۴۰+ محصول</b> فارسی</div>
+          <div class="project-meta"><span><i data-icon="users"></i> ۱۴ همکار</span><span><i data-icon="heart"></i> ۲٬۱۴۰ پسند</span><span><i data-icon="tag"></i> طراحی</span></div>
+          <div class="project-foot"><span class="tag green">شروع خوب برای طراح‌ها</span><a class="site-link" href="projects/taash.html">مشاهدهٔ جزئیات <i data-icon="arrow-left"></i></a></div>
+        </article>
+
+        <article class="project-tile" data-project-card data-tags="data" data-reveal>
+          <div class="project-top">
+            <div class="project-title-row">
+              <span class="project-ic"><i data-icon="database"></i></span>
+              <div><h3><a href="projects/porseman.html">پرسمان</a></h3><div class="project-owner">devtalks / porseman</div></div>
+            </div>
+            <span class="badge accent">پژوهشی</span>
+          </div>
+          <p class="project-desc">دستیار جست‌وجو در اسناد فارسی؛ پاسخ را از دل متن‌ها پیدا می‌کند، خلاصه می‌کند و منبعش را نشان می‌دهد.</p>
+          <div class="project-impact">پاسخ سریع‌تر برای <b>پژوهشگرها و تیم‌ها</b></div>
+          <div class="project-meta"><span><i data-icon="users"></i> ۹ همکار</span><span><i data-icon="book-open"></i> ۳ مقاله</span><span><i data-icon="tag"></i> هوش مصنوعی</span></div>
+          <div class="project-foot"><span class="tag purple">پژوهش و زبان فارسی</span><a class="site-link" href="projects/porseman.html">مشاهدهٔ جزئیات <i data-icon="arrow-left"></i></a></div>
+        </article>
+
+        <article class="project-tile" data-project-card data-tags="product" data-reveal>
+          <div class="project-top">
+            <div class="project-title-row">
+              <span class="project-ic"><i data-icon="calendar-check"></i></span>
+              <div><h3><a href="projects/madar.html">مدار</a></h3><div class="project-owner">devtalks / madar</div></div>
+            </div>
+            <span class="badge green"><span class="dot"></span> فعال</span>
+          </div>
+          <p class="project-desc">پلتفرم رویدادهای جامعه؛ ثبت‌نام، بلیت، ظرفیت و پخش آنلاین را ساده می‌کند تا تمرکز روی خود رویداد بماند.</p>
+          <div class="project-impact">میزبانی <b>۲۴ رویداد</b> بدون دردسر</div>
+          <div class="project-meta"><span><i data-icon="users"></i> ۸ همکار</span><span><i data-icon="zap"></i> به‌روزرسانی این هفته</span><span><i data-icon="tag"></i> رویداد</span></div>
+          <div class="project-foot"><span class="tag">محصول واقعی</span><a class="site-link" href="projects/madar.html">مشاهدهٔ جزئیات <i data-icon="arrow-left"></i></a></div>
+        </article>
+
+        <article class="project-tile" data-project-card data-tags="infra" data-reveal>
+          <div class="project-top">
+            <div class="project-title-row">
+              <span class="project-ic"><i data-icon="terminal"></i></span>
+              <div><h3><a href="projects/najva.html">نجوا</a></h3><div class="project-owner">devtalks / najva</div></div>
+            </div>
+            <span class="badge orange">نیازمند کمک</span>
+          </div>
+          <p class="project-desc">ابزاری سبک برای کار با سرویس‌های اینترنتی از داخل ترمینال؛ کارهای روزمرهٔ مهندسان را کمی ساده‌تر و سریع‌تر می‌کند.</p>
+          <div class="project-impact">استفادهٔ روزانه توسط <b>تیم‌های فنی</b></div>
+          <div class="project-meta"><span><i data-icon="users"></i> ۶ همکار</span><span><i data-icon="heart"></i> ۱٬۴۲۰ پسند</span><span><i data-icon="tag"></i> ابزار</span></div>
+          <div class="project-foot"><span class="tag orange">دنبال همکار</span><a class="site-link" href="projects/najva.html">مشاهدهٔ جزئیات <i data-icon="arrow-left"></i></a></div>
+        </article>
+
+        <article class="project-tile" data-project-card data-tags="education" data-reveal>
+          <div class="project-top">
+            <div class="project-title-row">
+              <span class="project-ic"><i data-icon="compass"></i></span>
+              <div><h3><a href="projects/karavan.html">کاروان</a></h3><div class="project-owner">devtalks / karavan</div></div>
+            </div>
+            <span class="badge green"><span class="dot"></span> فعال</span>
+          </div>
+          <p class="project-desc">راهنمای مسیر یادگیری برای تازه‌کارها؛ مسیرهای کوتاه، منابع فارسی و قدم‌های عملی برای شروع بدون سردرگمی.</p>
+          <div class="project-impact">همراه <b>۳۰۰+ تازه‌کار</b> در شروع مسیر</div>
+          <div class="project-meta"><span><i data-icon="users"></i> ۱۱ همکار</span><span><i data-icon="book-open"></i> ۱۸ مسیر</span><span><i data-icon="tag"></i> آموزش</span></div>
+          <div class="project-foot"><span class="tag green">مناسب تازه‌کارها</span><a class="site-link" href="projects/karavan.html">مشاهدهٔ جزئیات <i data-icon="arrow-left"></i></a></div>
+        </article>
+
+        <article class="project-tile" data-project-card data-tags="infra" data-reveal>
+          <div class="project-top">
+            <div class="project-title-row">
+              <span class="project-ic"><i data-icon="activity"></i></span>
+              <div><h3><a href="projects/rasad.html">رصد</a></h3><div class="project-owner">devtalks / rasad</div></div>
+            </div>
+            <span class="badge accent">در حال توسعه</span>
+          </div>
+          <p class="project-desc">داشبورد شفافیت جامعه؛ نشان می‌دهد پروژه‌ها چطور پیش می‌روند و هر کسی کجای کار ایستاده است.</p>
+          <div class="project-impact">شفافیت برای <b>۳۸ پروژهٔ جامعه</b></div>
+          <div class="project-meta"><span><i data-icon="users"></i> ۵ همکار</span><span><i data-icon="zap"></i> نسخهٔ آزمایشی</span><span><i data-icon="tag"></i> زیرساخت</span></div>
+          <div class="project-foot"><span class="tag purple">داده و شفافیت</span><a class="site-link" href="projects/rasad.html">مشاهدهٔ جزئیات <i data-icon="arrow-left"></i></a></div>
+        </article>
+      </div>
+
+      <div class="empty-state" data-project-empty hidden>
+        <i data-icon="package"></i>
+        <div>پروژه‌ای با این مشخصات پیدا نشد. عبارت دیگری را امتحان کن.</div>
+      </div>
+
+      <section class="site-section" id="opensource" style="padding-bottom:0">
+        <div class="site-section-head center" data-reveal>
+          <span class="kicker">open source, simply put</span>
+          <h2 class="site-h2">متن‌باز یعنی چه؟</h2>
+          <p class="site-sub">«متن‌باز» یا «اوپن سورس» یعنی کد یک نرم‌افزار برای همه قابل دیدن و استفاده است. مثل یک دستور غذا که هر کسی می‌تواند بخواند، درست کند و بهترش کند.</p>
+        </div>
+        <div class="explainer-grid">
+          <article class="explainer-card" data-reveal><i data-icon="eye"></i><span class="num">01</span><h3>همه می‌توانند ببینند</h3><p>کد پنهان نیست. هر کسی می‌تواند ببیند یک ابزار چطور کار می‌کند و از آن یاد بگیرد.</p></article>
+          <article class="explainer-card" data-reveal><i data-icon="refresh"></i><span class="num">02</span><h3>همه می‌توانند بهترش کنند</h3><p>اگر چیزی خراب است یا می‌شود بهتر شود، هر کسی می‌تواند پیشنهاد بدهد و در ساختش کمک کند.</p></article>
+          <article class="explainer-card" data-reveal><i data-icon="heart"></i><span class="num">03</span><h3>با هم، برای همه</h3><p>پروژه‌ها مال یک نفر نیستند؛ مال جامعه‌ای هستند که با هم نگهشان می‌دارند.</p></article>
+        </div>
+      </section>
+
+      <section class="site-section compact">
+        <div class="site-section-head center" data-reveal>
+          <span class="kicker">how to take part</span>
+          <h2 class="site-h2">چطور در یک پروژه مشارکت کنم؟</h2>
+        </div>
+        <div class="explainer-grid">
+          <article class="explainer-card" data-reveal><span class="num">STEP 1</span><h3>عضو شو</h3><p>یک حساب بساز و وارد برنامه شو. آنجا فهرست کامل پروژه‌ها و وضعیتشان را می‌بینی.</p><a class="site-link" href="signup.html" style="margin-top:10px">ساخت حساب <i data-icon="arrow-left"></i></a></article>
+          <article class="explainer-card" data-reveal><span class="num">STEP 2</span><h3>یکی را انتخاب کن</h3><p>پروژه‌ای را پیدا کن که برایت جذاب است. لازم نیست متخصص باشی؛ بعضی کارها فقط کنجکاوی می‌خواهند.</p></article>
+          <article class="explainer-card" data-reveal><span class="num">STEP 3</span><h3>سلام کن</h3><p>در برنامه به تیم پروژه پیام بده و بگو دوست داری چطور کمک کنی. بقیهٔ مسیر با هم جلو می‌رود.</p></article>
+        </div>
+      </section>
+
+      <div class="join-banner" style="margin-top:14px" data-reveal>
+        <div class="join-inner">
+          <div class="join-copy">
+            <h2>چیزی بساز که<br><span class="grad">به کار آدم‌ها</span> بیاید.</h2>
+            <p>در پروژه‌های جامعه مشارکت کن؛ از یک کار کوچک شروع کن و ببین چطور یک ایده به ابزاری واقعی تبدیل می‌شود.</p>
+            <div class="join-actions">
+              <a class="btn primary xl" href="signup.html" data-auth="guest"><i data-icon="sparkles"></i> ساخت حساب رایگان</a>
+              <a class="btn primary xl" href="app/projects.html" data-auth="user" hidden><i data-icon="package"></i> دیدن پروژه‌ها در برنامه</a>
+              <a class="btn ghost xl" href="index.html#faq"><i data-icon="info"></i> سؤال‌های پرتکرار</a>
+            </div>
+          </div>
+          <div class="join-facts">
+            <div class="join-fact"><i data-icon="check-circle"></i><span>مشارکت بدون نیاز به سابقهٔ حرفه‌ای</span></div>
+            <div class="join-fact"><i data-icon="users"></i><span>تیم‌های دوستانه و بازخورد صادقانه</span></div>
+            <div class="join-fact"><i data-icon="award"></i><span>یادگیری عملی روی پروژهٔ واقعی</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-wrap">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <a class="brand" href="index.html" aria-label="DevTalks">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>
+          <span class="brand-text"><span class="brand-name">Dev<span>Talks</span></span><span class="brand-sub">community // open source</span></span>
+        </a>
+        <p>جامعه‌ای باز از آدم‌های کنجکاو؛ برای یاد گرفتن، ساختن پروژه‌های مشترک و رشد کنار هم.</p>
+        <div class="site-foot-socials">
+          <a class="icon-btn" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i data-icon="github" class="icon-sm"></i></a>
+          <a class="icon-btn" href="mailto:hello@devtalks.ir" aria-label="ایمیل"><i data-icon="mail" class="icon-sm"></i></a>
+          <a class="icon-btn" href="signup.html" aria-label="عضویت"><i data-icon="send" class="icon-sm"></i></a>
+        </div>
+      </div>
+      <div class="site-foot-col">
+        <h4>community</h4>
+        <a href="events.html">رویدادها</a>
+        <a href="members.html">اعضا</a>
+        <a href="projects.html">پروژه‌ها</a>
+        <a href="articles.html">مقالات</a>
+      </div>
+      <div class="site-foot-col">
+        <h4>get started</h4>
+        <a href="signup.html">ساخت حساب</a>
+        <a href="login.html">ورود به برنامه</a>
+        <a href="index.html#faq">سؤال‌های پرتکرار</a>
+        <a href="index.html#about">دربارهٔ DevTalks</a>
+      </div>
+      <div class="site-foot-news">
+        <h4 style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px">newsletter</h4>
+        <p>هر دو هفته یک ایمیل کوتاه: رویداد بعدی، پروژه‌های تازه و چند خواندنی خوب.</p>
+        <form class="site-news-form" data-site-newsletter>
+          <input class="input" type="email" placeholder="you@example.com" aria-label="ایمیل خبرنامه" required>
+          <button class="btn primary" aria-label="عضویت در خبرنامه"><i data-icon="send" class="icon-sm"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <span>© ۱۴۰۵ DevTalks</span><span class="dot-sep">·</span>
+      <span>ساخته‌شده با کنجکاوی، همکاری و کمی قهوه</span>
+      <span class="mono">website v1.0</span>
+    </div>
+  </div>
+</footer>
 
 <script src="assets/js/icons.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

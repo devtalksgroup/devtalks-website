@@ -8,7 +8,6 @@
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 
   --h-title: 48px;
-  --h-tabs: 40px;
   --h-crumb: 32px;
   --h-status: 27px;
   --activity-w: 52px;
@@ -276,43 +275,6 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
 .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
 .tb-pill { display: none; }
 .mobile-only { display: none !important; }
-
-/* tabs */
-.tabbar {
-  height: var(--h-tabs); flex: none;
-  display: flex; align-items: stretch;
-  background: var(--bg-2);
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto; overflow-y: hidden;
-  scrollbar-width: none;
-  position: relative; z-index: 20;
-}
-.tabbar::-webkit-scrollbar { display: none; }
-.tab {
-  display: flex; align-items: center; gap: 7px;
-  padding: 0 12px; min-width: 0;
-  border-inline-end: 1px solid var(--border);
-  border-block-start: 1.5px solid transparent;
-  color: var(--muted); font-size: 12px; white-space: nowrap;
-  position: relative; flex: none;
-  transition: background .15s, color .15s;
-}
-.tab:hover { color: var(--text-2); background: var(--panel); }
-.tab.active {
-  background: var(--bg); color: var(--text);
-  border-block-start-color: var(--accent);
-  box-shadow: inset 0 -1px 0 var(--bg);
-}
-.tab .ficon { opacity: .9; }
-.tab.active .tab-close { opacity: .7; }
-.tab-close {
-  width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center;
-  opacity: 0; margin-inline-start: 2px; color: var(--muted);
-}
-.tab:hover .tab-close, .tab.active .tab-close { opacity: .75; }
-.tab-close:hover { background: var(--panel-3); color: var(--text); }
-.tabbar-fill { flex: 1; border-inline-end: 1px solid var(--border); min-width: 24px; }
-.tabbar-actions { display: flex; align-items: center; gap: 2px; padding: 0 6px; flex: none; }
 
 .ficon { width: 15px; height: 15px; flex: none; display: inline-block; vertical-align: middle; }
 .fi-html { color: var(--c-html); }
@@ -1726,7 +1688,7 @@ button.status-item { border: 0; background: none; color: #fff; }
 }
 
 @media (max-width: 760px) {
-  :root { --h-title: 46px; --h-tabs: 38px; --h-status: 25px; }
+  :root { --h-title: 46px; --h-status: 25px; }
   .titlebar { gap: 8px; padding: 0 10px; }
   .brand-sub { display: none; }
   .brand-name { font-size: 13px; }
@@ -1779,7 +1741,6 @@ button.status-item { border: 0; background: none; color: #fff; }
   .footer-bottom { font-size: 9px; }
   .file-row { grid-template-columns: 1.2fr 1fr; }
   .file-date { display: none; }
-  .tab { padding: 0 9px; font-size: 11px; }
   .crumbs { padding: 0 10px; }
   .crumbs-actions { display: none; }
   .readme { padding: 15px; }

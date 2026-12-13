@@ -8,6 +8,11 @@
   const ic = (n, c) => (window.DT ? window.DT.icon(n, c) : "");
   const fileIc = (n) => (window.DT ? window.DT.fileIcon(n) : "");
   const page = D.body.getAttribute("data-page") || "index";
+  const auth = window.DT_AUTH;
+  const user = auth ? auth.currentUser() : null;
+  const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const userName = esc(user ? auth.displayName(user) : "عضو DevTalks");
+  const userInitial = esc(user ? auth.initial(user) : "د");
 
   const FA_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
   const toFa = (v) => String(v).replace(/\d/g, (d) => FA_DIGITS[+d]).replace(/,/g, "٬");
@@ -77,54 +82,18 @@
       ic("search") + '<span class="cmdk-label">جستجو در جامعه یا اجرای دستور…</span><kbd>⌘K</kbd></button>',
       '<div class="tb-actions">',
       '<span class="pill tb-pill"><span class="dot"></span> ۲٬۴۰۰ عضو</span>',
-      '<a class="btn sm ghost" href="join.html" style="height:28px">' + ic("sparkles", "icon-sm") + " عضویت</a>",
+      '<a class="icon-btn" href="../index.html" aria-label="وب‌سایت DevTalks" title="وب‌سایت">' + ic("globe") + "</a>",
       '<a class="icon-btn" href="https://github.com" target="_blank" rel="noopener" aria-label="گیت‌هاب DevTalks" title="گیت‌هاب">' + ic("github") + "</a>",
       '<button class="icon-btn" data-theme-toggle aria-label="تغییر تم" title="تغییر تم"></button>',
-      '<a class="tb-avatar" href="member.html" aria-label="پروفایل من">س</a>',
+      '<a class="tb-avatar" href="member.html" aria-label="پروفایل من — ' + userName + '" title="' + userName + '">' + userInitial + "</a>",
+      '<button class="icon-btn" data-logout aria-label="خروج از حساب" title="خروج">' + ic("logout") + "</button>",
       "</div>"
     ].join("");
   }
 
   /* ------------------------------------------------------------------ */
-  /* Tabs & breadcrumbs                                                 */
+  /* Breadcrumbs                                                        */
   /* ------------------------------------------------------------------ */
-  function buildTabs() {
-    const el = $("#tabbar");
-    if (!el) return;
-    const base = ["index", "members", "events", "projects", "articles"];
-    const list = base.slice();
-    if (!list.includes(page)) {
-      const after = { member: "members", event: "events", project: "projects", article: "articles", join: "index" }[page];
-      const at = list.indexOf(after);
-      list.splice(at + 1, 0, page);
-    }
-    el.innerHTML =
-      list.map((key) => {
-        const p = PAGES[key];
-        return (
-          '<a class="tab' + (key === page ? " active" : "") + '" href="' + p.file + '" title="' + p.tabFile + '">' +
-          fileIc(p.tabFile) + "<span>" + p.tab + '</span><span class="tab-close" aria-hidden="true">' + ic("x", "icon-xs") + "</span></a>"
-        );
-      }).join("") +
-      '<div class="tabbar-fill"></div>' +
-      '<div class="tabbar-actions">' +
-      '<button class="icon-btn" aria-label="تقسیم ویرایشگر" title="تقسیم ویرایشگر">' + ic("panel-right", "icon-sm") + "</button>" +
-      '<button class="icon-btn" aria-label="تنظیمات چیدمان" title="تنظیمات چیدمان">' + ic("maximize", "icon-sm") + "</button>" +
-      "</div>";
-    $$(".tab-close", el).forEach((x) =>
-      x.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const tab = x.closest(".tab");
-        if (tab.classList.contains("active")) {
-          toast("تب فعال را نمی‌شود بست؛ اول تب دیگری را باز کن", "info");
-          return;
-        }
-        tab.style.display = "none";
-      })
-    );
-  }
-
   function buildCrumbs() {
     const el = $("#breadcrumbs");
     if (!el) return;
@@ -164,7 +133,7 @@
       '<div class="act-spacer"></div>' +
       '<button class="act-btn" data-palette-open aria-label="تنظیمات" title="تنظیمات">' + ic("sliders") + '<span class="act-tip">تنظیمات</span></button>' +
       '<a class="act-btn" href="https://github.com" target="_blank" rel="noopener" aria-label="گیت‌هاب">' + ic("github") + '<span class="act-tip">GitHub</span></a>' +
-      '<a href="member.html" aria-label="پروفایل من" class="act-avatar">س</a>';
+      '<a href="member.html" aria-label="پروفایل من — ' + userName + '" title="' + userName + '" class="act-avatar">' + userInitial + "</a>";
   }
 
   /* ------------------------------------------------------------------ */
@@ -220,7 +189,7 @@
       "</div>" +
       '<div class="side-card-stat">' + ic("activity", "icon-xs") + "<span><b>۳۸</b> فعالیت این هفته</span></div>" +
       "<p>پروژه‌های متن‌باز، رویدادها و آدم‌هایی که با هم می‌سازند.</p>" +
-      '<a class="btn sm primary" href="join.html">' + ic("sparkles", "icon-xs") + " عضویت در جامعه</a>" +
+      '<a class="btn sm primary" href="member.html">' + ic("user", "icon-xs") + " پروفایل من</a>" +
       "</div></div>";
 
     $$(".tree-folder", el).forEach((btn) => {
@@ -881,7 +850,6 @@
   /* ------------------------------------------------------------------ */
   function boot() {
     buildTitlebar();
-    buildTabs();
     buildCrumbs();
     buildActivity();
     buildSidebar();
@@ -908,6 +876,12 @@
     D.addEventListener("click", (e) => {
       const openBtn = e.target.closest("[data-palette-open]");
       if (openBtn) { e.preventDefault(); openPalette(); return; }
+      if (e.target.closest("[data-logout]")) {
+        e.preventDefault();
+        if (auth) auth.logout();
+        location.href = "../login.html";
+        return;
+      }
       if (e.target.closest("[data-theme-toggle]")) {
         applyTheme(currentTheme() === "dark" ? "light" : "dark", false);
         return;
