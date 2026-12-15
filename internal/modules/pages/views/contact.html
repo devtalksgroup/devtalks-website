@@ -1,0 +1,19 @@
+{{define "content"}}<div class="content-main">
+  <div class="site-wrap">
+    <section class="narrow card">
+      <div class="eyebrow">تماس</div>
+      <h1>ارتباط با ما</h1>
+      {{if .Site.ContactEmail}}<p class="ltr meta">{{.Site.ContactEmail}}</p>{{end}}
+      <p class="muted">پیشنهادها، پرسش‌ها و درخواست همکاری خود را بفرستید.</p>
+      {{if .Error}}<div class="alert" role="alert">{{.Error}}</div>{{end}}
+      {{if .Data}}<p role="status" class="tag green" style="margin-bottom:14px">پیام شما ثبت شد.</p>{{end}}
+      <form hx-boost="false" method="post" action="/contact" class="form-grid">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <label>نام<input name="name" required maxlength="160"></label>
+        <label>ایمیل<input class="ltr" type="email" name="email" required maxlength="254"></label>
+        <label>پیام<textarea name="body" required maxlength="5000"></textarea></label>
+        <button class="btn primary" type="submit">ارسال پیام <i data-icon="send" class="icon-sm"></i></button>
+      </form>
+    </section>
+  </div>
+</div>{{end}}

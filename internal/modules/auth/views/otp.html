@@ -1,0 +1,52 @@
+{{define "content"}}<div class="auth-card">
+  <a class="brand" href="/" aria-label="{{.Site.Name}}">
+    {{if .Site.Logo}}<img class="brand-logo" src="{{.Site.Logo}}" alt="">{{else}}<span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>{{end}}
+    <span class="brand-text"><span class="brand-name">{{.Site.Name}}</span><span class="brand-sub">KERMAN DEVELOPERS</span></span>
+  </a>
+  <span class="kicker">sms login</span>
+  <h1>ورود یا عضویت با پیامک</h1>
+  <p class="auth-sub">کد ورود به شماره موبایلت ارسال می‌شود؛ اعتبار کد ۵ دقیقه است.</p>
+  {{if .Error}}<div class="auth-error" role="alert" style="margin-top:16px"><i data-icon="alert-circle" class="icon-sm"></i><span>{{.Error}}</span></div>{{end}}
+  {{if .Data.Sent}}
+  <form hx-boost="false" class="auth-form" method="post" action="/login/otp">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <input type="hidden" name="action" value="verify">
+    <input type="hidden" name="phone" value="{{.Data.Phone}}">
+    <div class="auth-field">
+      <label for="code">کد پیامک</label>
+      <div class="auth-input">
+        <i data-icon="message-square"></i>
+        <input id="code" class="ltr" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="••••••">
+      </div>
+    </div>
+    <div class="auth-field">
+      <label for="username">نام کاربری <span style="color:var(--muted-2);font-weight:400">(فقط برای حساب جدید)</span></label>
+      <div class="auth-input">
+        <i data-icon="user"></i>
+        <input id="username" class="ltr" name="username" minlength="3" maxlength="32" autocomplete="username" placeholder="username">
+      </div>
+    </div>
+    <button class="btn primary block" type="submit">تأیید و ورود <i data-icon="arrow-left" class="icon-sm"></i></button>
+  </form>
+  <form hx-boost="false" method="post" action="/login/otp" style="margin-top:12px;text-align:center">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <input type="hidden" name="action" value="request">
+    <input type="hidden" name="phone" value="{{.Data.Phone}}">
+    <button class="site-link" type="submit">ارسال مجدد کد</button>
+  </form>
+  {{else}}
+  <form hx-boost="false" class="auth-form" method="post" action="/login/otp">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <input type="hidden" name="action" value="request">
+    <div class="auth-field">
+      <label for="phone">شماره موبایل</label>
+      <div class="auth-input">
+        <i data-icon="message-square"></i>
+        <input id="phone" class="ltr" name="phone" type="tel" value="{{.Data.Phone}}" pattern="09[0-9]{9}" placeholder="09xxxxxxxxx" autocomplete="tel" required>
+      </div>
+    </div>
+    <button class="btn primary block" type="submit">دریافت کد ورود <i data-icon="arrow-left" class="icon-sm"></i></button>
+  </form>
+  {{end}}
+  <p class="auth-alt">با رمز عبور وارد می‌شوی؟ <a href="/login">ورود با رمز عبور</a></p>
+</div>{{end}}

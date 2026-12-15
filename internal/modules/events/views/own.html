@@ -1,0 +1,1 @@
+{{define "content"}}<h1>رویدادهای من</h1><div class="grid">{{range .Data}}<article class="card"><h3>{{.Title}}</h3><p class="meta">{{.Start}} • {{.Venue}}</p><p>{{.Status}}</p><a href="/events/{{.ID}}">مشاهده جزئیات</a></article>{{else}}<p class="empty">هنوز در رویدادی ثبت‌نام نکرده‌اید. <a href="/events">مشاهده رویدادها</a></p>{{end}}</div>{{end}}

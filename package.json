@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": {"assets": "node scripts/assets.mjs"},
+  "dependencies": {"htmx.org": "2.0.11"}
+}

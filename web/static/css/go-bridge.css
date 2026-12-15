@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Kerman Developers — bridge between the Go templates and the DevTalks UI.
+   The Go module templates (dashboard/admin/forms) use legacy class names
+   (.button, .card, .form-grid, .eyebrow...). This file maps them onto the
+   design tokens from style.css/site.css so every template renders in the
+   new UI without rewriting each form. Loaded after style.css, before site.css.
+   ========================================================================== */
+
+/* legacy design-token aliases */
+:root {
+  --surface: var(--panel);
+  --ink: var(--text);
+  --line: var(--border);
+  --accent-dark: var(--accent);
+  --soft: var(--accent-soft);
+  --danger: var(--red);
+  --radius: var(--r-lg);
+}
+
+.container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+/* brand name may be Persian while .brand-name is mono/ltr in the UI kit */
+.brand-name { font-family: var(--font-mono), var(--font-ui); }
+
+/* legacy buttons (.button) -> UI .btn look */
+.button {
+  height: 38px; padding: 0 15px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+  font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none;
+  transition: background .16s, border-color .16s, transform .16s, box-shadow .16s;
+}
+.button:hover { background: var(--panel-3); border-color: var(--border-strong); text-decoration: none; }
+.button:active { transform: translateY(1px); }
+.button:not(.secondary):not(.danger) {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink); border-color: transparent; font-weight: 700;
+  box-shadow: 0 10px 26px -14px var(--accent);
+}
+.button:not(.secondary):not(.danger):hover { filter: brightness(1.06); }
+.button.secondary { background: var(--panel-2); }
+.button.secondary:hover { background: var(--panel-3); }
+.button.danger {
+  background: var(--red-soft); color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 40%, var(--border));
+}
+.button.danger:hover { background: var(--red-soft); border-color: var(--red); }
+.button.small { height: 30px; padding: 0 11px; font-size: 11.5px; border-radius: 7px; }
+.button.full { width: 100%; }
+.button[disabled], button[disabled] { opacity: .5; pointer-events: none; }
+
+/* cards & layout helpers used by Go templates */
+.card { padding: 20px; }
+.grid:not(.grid-2):not(.grid-3):not(.grid-4):not(.grid-auto) {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px;
+}
+.stack { display: grid; gap: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.card > .actions:first-child, .card > .actions:last-child { margin-top: 0; }
+.card > .actions:last-child { margin-top: 14px; }
+.section { margin-top: 36px; }
+.section-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.section-heading h1, .section-heading h2 { margin: 0; }
+.narrow { max-width: 580px; margin-inline: auto; }
+.full { width: 100%; }
+.meta { color: var(--muted); font-size: 12px; }
+.stat {
+  font-family: var(--font-mono), var(--font-ui);
+  font-size: 28px; font-weight: 800; line-height: 1.5; letter-spacing: -.02em;
+}
+.empty {
+  padding: 34px; text-align: center; border: 1px dashed var(--border);
+  border-radius: var(--r-lg); color: var(--muted); font-size: 12.5px;
+}
+.alert {
+  padding: 10px 14px; margin-bottom: 16px;
+  border: 1px solid color-mix(in srgb, var(--red) 35%, var(--border));
+  background: var(--red-soft); color: var(--red);
+  border-radius: 10px; font-size: 12.5px; line-height: 1.9;
+}
+.unread { border-inline-start: 3px solid var(--accent); }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.brand-logo { width: 34px; height: 34px; object-fit: contain; border-radius: 10px; }
+
+/* forms: Go templates wrap inputs in bare <label> elements */
+label { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.form-grid { display: grid; gap: 16px; }
+.form-grid > label, .card > label { display: flex; flex-direction: column; gap: 6px; }
+.inline { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
+input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+  width: 100%; height: 40px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text); font-size: 12.5px;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea { height: auto; min-height: 110px; padding: 10px 12px; resize: vertical; line-height: 1.9; }
+input[type="file"] { height: auto; padding: 9px 12px; }
+input[type="color"] { height: 40px; padding: 4px; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; }
+input:not([type="checkbox"]):not([type="radio"]):focus,
+textarea:focus, select:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input::placeholder, textarea::placeholder { color: var(--muted-2); }
+
+/* tables */
+.table-wrap { overflow: auto; padding: 4px; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+td, th { padding: 11px 12px; text-align: start; border-bottom: 1px solid var(--border-soft); font-size: 12.5px; }
+th { color: var(--muted); font-size: 11.5px; font-weight: 700; }
+tbody tr:hover { background: var(--panel-2); }
+
+/* panel page typography */
+.page h1 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; line-height: 1.5; margin: 6px 0 14px; }
+.page h2 { font-size: 20px; font-weight: 800; line-height: 1.6; margin: 0 0 10px; }
+.page h3 { font-size: 15px; font-weight: 700; line-height: 1.7; margin: 0 0 8px; }
+.page .eyebrow { margin-bottom: 2px; }
+
+/* avatars / profiles */
+img.avatar { object-fit: cover; background: var(--panel-3); }
+.avatar.large { width: 88px; height: 88px; border-radius: 20px; font-size: 28px; }
+.profile-head { display: flex; gap: 16px; align-items: center; }
+.profile-grid { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 850px) { .profile-grid { grid-template-columns: 1fr; } }
+
+/* markdown / prose */
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+.markdown { overflow-wrap: anywhere; font-size: 14px; line-height: 2; color: var(--text-2); }
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 { color: var(--text); margin: 22px 0 8px; }
+.markdown p { margin: 0 0 12px; }
+.markdown a { color: var(--accent); }
+.markdown pre {
+  direction: ltr; text-align: left; background: var(--code-bg); color: #d7e7e5;
+  padding: 16px 18px; border-radius: 12px; border: 1px solid var(--code-border);
+  overflow: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.8;
+}
+.markdown code { font-family: var(--font-mono); font-size: .92em; }
+.markdown blockquote {
+  border-inline-start: 3px solid var(--accent); padding: 4px 16px; margin: 12px 0; color: var(--muted);
+}
+.markdown table { display: block; overflow: auto; white-space: normal; }
+.markdown img { max-width: 100%; height: auto; border-radius: 12px; }
+.markdown ul, .markdown ol { padding-inline-start: 22px; margin: 0 0 12px; }
+
+/* media */
+.event-image { width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); }
+.event-image[hidden] { display: none; }
+.catalog-cover { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+.qr-code {
+  display: block; width: 256px; max-width: 100%; height: auto;
+  margin: 20px auto; background: #fff; border-radius: 12px; padding: 8px;
+}
+
+/* certificate */
+.certificate {
+  text-align: center; border: 3px double var(--accent);
+  padding: clamp(24px, 6vw, 64px);
+  background: linear-gradient(160deg, var(--accent-soft), var(--panel));
+}
+@media print {
+  .site-header, .site-footer, .titlebar, .activitybar, .sidebar, .statusbar,
+  .sidebar-backdrop, #nav-progress, .request-notice { display: none !important; }
+  .certificate { border: 3px double #333; background: #fff; color: #111; break-inside: avoid; }
+  .container, .site-wrap { width: 100%; }
+  .main, .site-main { padding: 0; }
+}
+
+/* HTMX + request notice (Go shell behaviour, UI tokens) */
+#nav-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  pointer-events: none; transform-origin: right; transition: opacity .15s;
+}
+.htmx-indicator { opacity: 0; }
+.htmx-request.htmx-indicator { opacity: 1; animation: nav-pulse 1s ease-in-out infinite; }
+@keyframes nav-pulse { 0%,100% { transform: scaleX(.2); } 50% { transform: scaleX(.9); } }
+#shell.htmx-swapping { opacity: .7; }
+.request-notice {
+  position: fixed; bottom: 20px; inset-inline-start: 20px; z-index: 200;
+  max-width: min(420px, calc(100vw - 40px)); padding: 12px 18px;
+  border-radius: 999px; border: 1px solid var(--border-strong);
+  background: var(--panel); color: var(--text); box-shadow: var(--shadow-lg);
+  font-size: 12px;
+}
+.request-notice[hidden] { display: none; }
+
+/* legacy hero fallback (kept for any template still using .hero) */
+.hero h1 { margin: 10px 0 12px; }
+
+/* toolbar selects stay compact (bridge inputs default to width:100%) */
+.site-toolbar select { width: auto; }
+
+/* panel sidebar links inside the app shell (tree look) */
+.panel-nav { padding: 6px; display: flex; flex-direction: column; gap: 1px; }
+.panel-nav .tree-file { height: auto; min-height: 28px; padding-top: 5px; padding-bottom: 5px; white-space: normal; }

@@ -1,0 +1,10 @@
+/.env
+/data/
+/bin/
+/node_modules/
+/web/static/htmx.min.js
+*.db
+*.db-wal
+*.db-shm
+
+/.env.tmp.*

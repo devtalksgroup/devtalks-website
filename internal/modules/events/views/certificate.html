@@ -1,0 +1,8 @@
+{{define "content"}}<div class="content-main">
+  <div class="site-wrap">
+    <article class="card certificate">
+      <div class="eyebrow">انجمن برنامه‌نویسان کرمان</div>
+      {{if .Data.Revoked}}<h1>گواهی باطل شده است</h1>{{else}}<h1>گواهی حضور</h1><p>گواهی می‌شود که</p><h2>{{.Data.Recipient}}</h2><p>در رویداد تخصصی</p><h2>{{.Data.Title}}</h2><p>شرکت کرده است.</p><p>تاریخ صدور: {{.Data.Issued}}</p><p class="meta">شناسهٔ اعتبارسنجی: <span dir="ltr">{{.Data.ID}}</span></p>{{end}}
+    </article>
+  </div>
+</div>{{end}}

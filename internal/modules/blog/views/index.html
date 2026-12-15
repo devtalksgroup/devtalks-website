@@ -1,0 +1,53 @@
+{{define "content"}}
+  <section class="page-hero">
+    <div class="site-wrap page-hero-inner">
+      <div>
+        <span class="kicker">notes / engineering</span>
+        <h1>مقالات؛ تجربه‌هایی که<br><span class="grad">از دل کار واقعی</span> می‌آیند.</h1>
+        <p class="site-sub">دانش و تجربیات فنی اعضای انجمن. خواندن برای همه آزاد است؛ برای نوشتن باید عضو باشی.</p>
+        <div class="page-hero-actions">
+          <a class="btn ghost" href="/blog/rss.xml"><i data-icon="list" class="icon-sm"></i> RSS</a>
+          {{if .User.ID}}<a class="btn primary" href="/dashboard/blog/new"><i data-icon="pen" class="icon-sm"></i> ثبت مقاله</a>{{end}}
+        </div>
+      </div>
+      <div class="page-hero-side">
+        <div class="hero-mini-stat"><span>دسته‌بندی</span><b>{{len .Data.Categories}}</b></div>
+        <div class="hero-mini-stat"><span>برچسب</span><b>{{len .Data.Tags}}</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section compact" style="padding-top:8px">
+    <div class="site-wrap">
+      <div class="site-toolbar">
+        <div class="site-chips">
+          <a class="site-chip{{if not .Data.Category}} active{{end}}" href="/blog">همهٔ دسته‌ها</a>
+          {{range .Data.Categories}}<a class="site-chip{{if eq $.Data.Category .Slug}} active{{end}}" href="/blog?category={{.Slug}}">{{.Name}}</a>{{end}}
+        </div>
+      </div>
+      {{if .Data.Tags}}
+      <div class="site-toolbar" style="margin-top:-8px">
+        <div class="site-chips">
+          <a class="site-chip{{if not .Data.Tag}} active{{end}}" href="/blog">همهٔ مطالب</a>
+          {{range .Data.Tags}}<a class="site-chip{{if eq $.Data.Tag .}} active{{end}}" href="/blog?tag={{.}}">{{.}}</a>{{end}}
+        </div>
+      </div>
+      {{end}}
+
+      <div class="story-grid">
+        {{range .Data.Items}}
+        <article class="story-card" data-reveal>
+          <a class="story-cover" href="/blog/{{.ID}}" data-glyph="✦" aria-label="خواندن مقاله"><span class="tag">مقاله</span></a>
+          <div class="story-body">
+            <h3><a href="/blog/{{.ID}}">{{.Title}}</a></h3>
+            <p>{{.Summary}}</p>
+            <a class="story-open" href="/blog/{{.ID}}">خواندن مقاله <i data-icon="arrow-left"></i></a>
+          </div>
+        </article>
+        {{else}}
+        <div class="empty-state">هنوز محتوایی منتشر نشده است.</div>
+        {{end}}
+      </div>
+    </div>
+  </section>
+{{end}}

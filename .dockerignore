@@ -1,0 +1,9 @@
+.git
+.env
+data
+bin
+node_modules
+
+.env.*
+!.env.example
+web/static/htmx.min.js

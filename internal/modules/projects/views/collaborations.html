@@ -1,0 +1,1 @@
+{{define "content"}}<h1>همکاری‌های من</h1><div class="stack">{{range .Data}}<article class="card"><h3>{{if .Public}}<a href="/projects/{{.ID}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3><span class="tag">{{.Status}}</span></article>{{else}}<p class="empty">هنوز درخواستی برای همکاری ارسال نکرده‌اید.</p>{{end}}</div>{{end}}

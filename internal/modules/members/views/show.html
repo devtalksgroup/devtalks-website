@@ -1,0 +1,66 @@
+{{define "content"}}<div class="content-main">
+  <div class="site-wrap">
+    <div class="profile-grid">
+      <aside class="card">
+        <div class="profile-head">
+          {{if .Data.Avatar}}<img class="avatar large" src="/avatars/{{.Data.Avatar}}" alt="">{{else}}<span class="avatar large" aria-hidden="true">{{slice .Data.Username 0 1}}</span>{{end}}
+          <div>
+            <h1 style="font-size:22px;margin:0">{{.Data.DisplayName}}</h1>
+            <div class="meta">@{{.Data.Username}}</div>
+          </div>
+        </div>
+        {{if .Data.Headline}}<p style="margin-top:14px;color:var(--text-2)">{{.Data.Headline}}</p>{{end}}
+        {{if .Data.Location}}<p class="meta" style="margin-top:8px"><i data-icon="map-pin" class="icon-sm"></i> {{.Data.Location}}</p>{{end}}
+        <div class="actions">
+          {{if .Data.Experience}}<span class="tag">{{.Data.Experience}}</span>{{end}}
+          {{if eq .Data.Availability "open"}}<span class="tag green">آماده همکاری</span>{{else if eq .Data.Availability "freelance"}}<span class="tag">فریلنس</span>{{end}}
+        </div>
+        <div class="actions">
+          {{if .Data.GitHubURL}}<a class="btn ghost sm" href="{{.Data.GitHubURL}}" rel="nofollow noopener noreferrer"><i data-icon="github" class="icon-sm"></i> GitHub</a>{{end}}
+          {{if .Data.LinkedInURL}}<a class="btn ghost sm" href="{{.Data.LinkedInURL}}" rel="nofollow noopener noreferrer">LinkedIn</a>{{end}}
+          {{if .Data.ResumeURL}}<a class="btn ghost sm" href="{{.Data.ResumeURL}}" rel="nofollow noopener noreferrer"><i data-icon="file-text" class="icon-sm"></i> رزومه</a>{{end}}
+          {{if .Data.WebsiteURL}}<a class="btn ghost sm" href="{{.Data.WebsiteURL}}" rel="nofollow noopener noreferrer"><i data-icon="globe" class="icon-sm"></i> وب‌سایت</a>{{end}}
+        </div>
+        <h3 style="margin-top:22px">مهارت‌ها</h3>
+        <div class="actions" style="margin-top:8px">
+          {{range .Data.SkillList}}<span class="tag">{{.}}</span>{{else}}<p class="muted">مهارتی ثبت نشده است.</p>{{end}}
+        </div>
+        <p class="meta" style="margin-top:18px">تعداد رویدادهای حضور یافته: {{.Data.Attended}}</p>
+        <p class="meta">تاریخ ایجاد حساب: <span dir="ltr">{{.Data.Joined}}</span></p>
+      </aside>
+
+      <div class="stack">
+        <article class="card">
+          <h2>دربارهٔ من</h2>
+          <p class="prose" style="color:var(--text-2);line-height:2">{{.Data.Bio}}</p>
+        </article>
+        <section class="card">
+          <h2>پروژه‌های منتشرشده</h2>
+          <div class="grid" style="margin-top:14px">
+            {{range .Data.Projects}}
+            <article class="card">
+              <h3><a href="/projects/{{.ID}}">{{.Title}}</a></h3>
+              <p class="muted">{{.Summary}}</p>
+            </article>
+            {{else}}
+            <p class="muted">هنوز پروژه‌ای منتشر نشده است.</p>
+            {{end}}
+          </div>
+        </section>
+        <section class="card">
+          <h2>مقالات</h2>
+          <div class="stack" style="margin-top:10px">
+            {{range .Data.Posts}}
+            <article>
+              <h3><a href="/blog/{{.ID}}">{{.Title}}</a></h3>
+              <p class="muted">{{.Summary}}</p>
+            </article>
+            {{else}}
+            <p class="muted">هنوز مقاله‌ای منتشر نشده است.</p>
+            {{end}}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>{{end}}

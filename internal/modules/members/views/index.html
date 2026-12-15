@@ -1,0 +1,64 @@
+{{define "content"}}
+  <section class="page-hero">
+    <div class="site-wrap page-hero-inner">
+      <div>
+        <span class="kicker">people / behind the code</span>
+        <h1>اعضا؛ آدم‌هایی که<br><span class="grad">پشت کدها</span> هستند.</h1>
+        <p class="site-sub">توسعه‌دهندگان کرمان را بر اساس نام، تخصص یا مهارت پیدا کنید.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section compact" style="padding-top:8px">
+    <div class="site-wrap">
+      <form hx-boost="false" class="site-toolbar" method="get" action="/members">
+        <div class="site-search">
+          <i data-icon="search"></i>
+          <input name="q" value="{{.Data.Query}}" placeholder="نام یا مهارت؛ مثلاً Go یا React" aria-label="جستجو در اعضا">
+        </div>
+        <select name="experience" aria-label="سطح تجربه" style="height:34px;border:1px solid var(--border);border-radius:9px;background:var(--panel-2);color:var(--text);font-size:11.5px;padding:0 10px">
+          <option value="">همهٔ سطوح</option>
+          <option value="junior" {{if eq .Data.Experience "junior"}}selected{{end}}>Junior</option>
+          <option value="mid" {{if eq .Data.Experience "mid"}}selected{{end}}>Mid</option>
+          <option value="senior" {{if eq .Data.Experience "senior"}}selected{{end}}>Senior</option>
+          <option value="lead" {{if eq .Data.Experience "lead"}}selected{{end}}>Lead</option>
+        </select>
+        <select name="availability" aria-label="آمادگی همکاری" style="height:34px;border:1px solid var(--border);border-radius:9px;background:var(--panel-2);color:var(--text);font-size:11.5px;padding:0 10px">
+          <option value="">همه</option>
+          <option value="open" {{if eq .Data.Availability "open"}}selected{{end}}>آماده همکاری</option>
+          <option value="freelance" {{if eq .Data.Availability "freelance"}}selected{{end}}>فریلنس</option>
+          <option value="closed" {{if eq .Data.Availability "closed"}}selected{{end}}>عدم آمادگی</option>
+        </select>
+        <button class="btn sm primary" type="submit">جست‌وجو</button>
+      </form>
+
+      <div class="people-grid">
+        {{range .Data.Profiles}}
+        <article class="person-card" data-reveal>
+          <div class="person-top">
+            {{if .Avatar}}<img class="avatar" src="/avatars/{{.Avatar}}" alt="" loading="lazy" style="width:52px;height:52px;border-radius:16px">{{else}}<span class="person-avatar">{{slice .Username 0 1}}</span>{{end}}
+            <div class="person-top-main">
+              <h3><a href="/members/{{.Username}}">{{.DisplayName}}</a></h3>
+              <div class="person-role">@{{.Username}}</div>
+              {{if .Location}}<div class="person-loc"><i data-icon="map-pin"></i> {{.Location}}</div>{{end}}
+            </div>
+          </div>
+          <p class="person-bio">{{.Headline}}</p>
+          <div class="person-tags">
+            {{if .Experience}}<span class="tag">{{.Experience}}</span>{{end}}
+            {{range .SkillList}}<span class="tag plain">{{.}}</span>{{end}}
+          </div>
+          <div class="person-foot">
+            <span class="since">{{if eq .Availability "open"}}آماده همکاری{{else if eq .Availability "freelance"}}فریلنس{{else}}—{{end}}</span>
+            <a class="site-link" href="/members/{{.Username}}">دیدن پروفایل <i data-icon="arrow-left"></i></a>
+          </div>
+        </article>
+        {{else}}
+        <div class="empty-state">عضو منطبق با جست‌وجو وجود ندارد.</div>
+        {{end}}
+      </div>
+
+      <nav class="pagination section" aria-label="صفحات اعضا">{{if .Data.Prev}}<a class="btn ghost sm" href="{{.Data.Prev}}">قبلی</a>{{end}}<span class="meta">صفحه {{.Data.Page}}</span>{{if .Data.Next}}<a class="btn ghost sm" href="{{.Data.Next}}">بعدی</a>{{end}}</nav>
+    </div>
+  </section>
+{{end}}

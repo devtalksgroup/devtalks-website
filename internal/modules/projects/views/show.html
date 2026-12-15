@@ -1,0 +1,54 @@
+{{define "content"}}<div class="content-main">
+  <div class="site-wrap">
+    <article>
+      <span class="kicker">پروژهٔ انجمن</span>
+      {{if .Data.CoverID}}<img class="event-image" src="/library/{{.Data.CoverID}}/file" alt="" style="margin-top:18px">{{end}}
+      <h1 style="margin-top:16px;font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.45">{{.Data.Title}}</h1>
+      <p class="meta" style="margin-top:8px">نویسنده: <a href="/members/{{.Data.Username}}">{{.Data.Username}}</a></p>
+      <p style="color:var(--text-2);font-size:15px;line-height:2;margin-top:8px;max-width:72ch">{{.Data.Summary}}</p>
+      <div class="actions">
+        {{if .Data.Featured}}<span class="tag">منتخب انجمن</span>{{end}}
+        <span class="tag plain">{{.Data.Lifecycle}}</span>
+        {{if .Data.License}}<span class="tag plain">{{.Data.License}}</span>{{end}}
+        {{if .Data.Recruiting}}<span class="tag green">پذیرش همکار</span>{{end}}
+        {{if .Data.TechStack}}<span class="meta">{{.Data.TechStack}}</span>{{end}}
+      </div>
+      <div class="actions">
+        {{if .Data.DemoURL}}<a class="btn ghost" href="{{.Data.DemoURL}}" rel="noopener noreferrer"><i data-icon="play" class="icon-sm"></i> دموی پروژه</a>{{end}}
+        {{if .Data.ExternalURL}}<a class="btn ghost" href="{{.Data.ExternalURL}}" rel="nofollow noopener noreferrer"><i data-icon="github" class="icon-sm"></i> مخزن کد / وب‌سایت</a>{{end}}
+      </div>
+
+      {{if .Data.Metadata}}
+      <div class="grid section" style="margin-top:24px">
+        <div class="card"><p class="muted">Stars</p><div class="stat">{{.Data.Metadata.Stars}}</div></div>
+        <div class="card"><p class="muted">Forks</p><div class="stat">{{.Data.Metadata.Forks}}</div></div>
+        <div class="card"><p>{{.Data.Metadata.Language}}</p><p class="meta">{{.Data.Metadata.License}}</p><p class="meta">اطلاعات ذخیره‌شدهٔ GitHub</p></div>
+      </div>
+      {{end}}
+
+      <section class="section markdown" style="max-width:780px">{{.Data.HTML}}</section>
+    </article>
+
+    <section class="card" style="margin-top:36px">
+      <h2>تیم پروژه</h2>
+      <p>مالک: <a href="/members/{{.Data.Username}}">{{.Data.Username}}</a></p>
+      {{range .Data.Members}}<p class="meta" style="margin-top:6px">{{.Username}} • {{.Role}}</p>{{end}}
+    </section>
+
+    {{if and .User.ID (ne .User.ID .Data.OwnerID)}}
+    <section class="card" style="margin-top:24px;max-width:640px">
+      <h2>همکاری</h2>
+      {{if eq .Data.MyStatus "pending"}}<p>درخواست در حال بررسی است.</p>
+      <form hx-boost="false" method="post" action="/projects/{{.Data.ID}}/apply" class="actions"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn ghost" name="action" value="withdraw" type="submit">انصراف از درخواست</button></form>
+      {{else if eq .Data.MyStatus "accepted"}}<p>شما عضو تیم پروژه هستید.</p>
+      {{else if .Data.Recruiting}}
+      <form hx-boost="false" class="form-grid" method="post" action="/projects/{{.Data.ID}}/apply">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <label>مهارت و پیشنهاد همکاری<textarea name="message" maxlength="2000" required></textarea></label>
+        <button class="btn primary" name="action" value="apply" type="submit">درخواست همکاری</button>
+      </form>
+      {{else}}<p class="muted">پذیرش همکار فعال نیست.</p>{{end}}
+    </section>
+    {{end}}
+  </div>
+</div>{{end}}

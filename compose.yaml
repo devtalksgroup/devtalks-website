@@ -1,0 +1,32 @@
+services:
+  community:
+    build: .
+    stop_grace_period: 30s
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-4477}:8080"
+    environment:
+      APP_ADDR: ":8080"
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:4477}
+      APP_DATA_DIR: /data
+      APP_SECURE_COOKIE: ${APP_SECURE_COOKIE:-false}
+      APP_REQUIRE_ADMIN_MFA: ${APP_REQUIRE_ADMIN_MFA:-}
+      APP_TRUSTED_PROXIES: ${APP_TRUSTED_PROXIES:-}
+      APP_ADMIN_USERNAME: ${APP_ADMIN_USERNAME:-}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-}
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-}
+      APP_SMTP_ADDRESS: ${APP_SMTP_ADDRESS:-}
+      APP_SMTP_MODE: ${APP_SMTP_MODE:-starttls}
+      APP_BACKUP_INTERVAL: ${APP_BACKUP_INTERVAL:-24h}
+      APP_BACKUP_KEEP: ${APP_BACKUP_KEEP:-7}
+      APP_GITHUB_CLIENT_ID: ${APP_GITHUB_CLIENT_ID:-}
+      APP_GITHUB_CLIENT_SECRET: ${APP_GITHUB_CLIENT_SECRET:-}
+      APP_GITHUB_CALLBACK_URL: ${APP_GITHUB_CALLBACK_URL:-}
+    volumes:
+      - community-data:/data
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  community-data:

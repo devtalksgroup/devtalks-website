@@ -1,0 +1,358 @@
+{{define "content"}}
+  <!-- HERO -->
+  <section class="site-hero">
+    <div class="site-wrap site-hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="pulse"></span>
+          <b>جامعهٔ برنامه‌نویسان کرمان</b>
+          <span class="sep"></span>
+          <span>جامعه‌ای باز برای همه</span>
+        </div>
+        <h1>{{.Site.HeroTitle}}</h1>
+        <p class="site-hero-lede">{{.Site.HeroBody}}</p>
+        <div class="hero-actions">
+          {{if .User.ID}}
+          <a class="btn primary xl" href="/dashboard"><i data-icon="sparkles"></i> ورود به برنامه <i data-icon="arrow-left"></i></a>
+          {{else}}
+          <a class="btn primary xl" href="/register"><i data-icon="sparkles"></i> به جامعه بپیوند <i data-icon="arrow-left"></i></a>
+          {{end}}
+          <a class="btn ghost xl" href="/events"><i data-icon="calendar"></i> رویدادهای پیش‌رو</a>
+        </div>
+        <div class="hero-note">
+          <i data-icon="check-circle"></i><span>عضویت رایگان است</span>
+          <span class="dot-sep">·</span><span>برای تازه‌کارها و حرفه‌ای‌ها</span>
+          <span class="dot-sep">·</span><span>رویدادهای آنلاین و حضوری</span>
+        </div>
+        <div class="site-hero-stats">
+          <div class="hero-stat"><b>{{.Data.Members}}<span class="unit">+</span></b><span>عضو تأییدشده</span></div>
+          <div class="hero-stat"><b>{{.Data.Projects}}</b><span>پروژهٔ منتشرشده</span></div>
+          <div class="hero-stat"><b>{{.Data.Posts}}</b><span>مقاله</span></div>
+          <div class="hero-stat"><b>{{.Data.Events}}</b><span>رویداد</span></div>
+        </div>
+      </div>
+
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-ring r1"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="orbit-ring r3"></div>
+        <div class="orbit-core">
+          <span class="orbit-core-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>
+          <b>Kerman Developers</b>
+          <span>جامعهٔ ساختن</span>
+        </div>
+        <span class="orbit-chip"><span class="dot"></span> عضویت رایگان</span>
+
+        {{range $i, $e := .Data.UpcomingEvents}}{{if eq $i 0}}
+        <div class="orbit-card top">
+          <div class="orbit-card-head"><i data-icon="calendar" class="icon-xs"></i> next gathering</div>
+          <h3><a href="/events/{{$e.ID}}">{{$e.Title}}</a></h3>
+          <p>{{$e.Summary}}</p>
+          <div class="orbit-meta"><i data-icon="clock" class="icon-xs"></i> جزئیات و ثبت‌نام در صفحهٔ رویداد</div>
+        </div>
+        {{end}}{{end}}
+
+        <div class="orbit-card left">
+          <div class="orbit-card-head"><i data-icon="users" class="icon-xs"></i> community</div>
+          <h3>{{.Data.Members}}+ آدم کنجکاو</h3>
+          <p>توسعه‌دهنده‌هایی که با هم یاد می‌گیرند و می‌سازند.</p>
+          <div class="orbit-meta"><i data-icon="check-circle" class="icon-xs"></i> عضویت با تأیید پروفایل</div>
+        </div>
+
+        {{range $i, $e := .Data.LatestProjects}}{{if eq $i 0}}
+        <div class="orbit-card bottom">
+          <div class="orbit-card-head"><i data-icon="layers" class="icon-xs"></i> latest project</div>
+          <h3><a href="/projects/{{$e.ID}}">{{$e.Title}}</a></h3>
+          <p>{{$e.Summary}}</p>
+          <div class="orbit-meta"><i data-icon="heart" class="icon-xs"></i> تازه‌ترین پروژهٔ منتشرشده</div>
+        </div>
+        {{end}}{{end}}
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="site-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>یاد می‌گیریم</span><span>می‌سازیم</span><span>به اشتراک می‌گذاریم</span><span>کنار هم رشد می‌کنیم</span>
+      <span>یاد می‌گیریم</span><span>می‌سازیم</span><span>به اشتراک می‌گذاریم</span><span>کنار هم رشد می‌کنیم</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="site-section" id="about">
+    <div class="site-wrap about-grid">
+      <div class="about-copy" data-reveal>
+        <span class="kicker">kerman developers / what we do</span>
+        <h2 class="site-h2">یک انجمن، نه یک<br>گروه چت دیگر.</h2>
+        <p>
+          انجمن برنامه‌نویسان کرمان از یک سؤال ساده شروع شد: <b>چرا یاد گرفتن و ساختن را تنها ادامه بدهیم؟</b>
+          امروز جامعه‌ای هستیم که در آن آدم‌ها کنار هم یاد می‌گیرند، پروژه می‌سازند و تجربه‌هایشان را
+          بدون پیچیدگی به اشتراک می‌گذارند.
+        </p>
+        <p>
+          اینجا لازم نیست همه‌چیز را از قبل بلد باشی. مهم این است که بخواهی یاد بگیری، سؤال بپرسی
+          و قدم اول را برداری. بقیهٔ مسیر را با هم می‌رویم.
+        </p>
+        <div class="about-points">
+          <div class="about-point"><i data-icon="check-circle"></i><span>فضایی امن برای سؤال پرسیدن و اشتباه کردن</span></div>
+          <div class="about-point"><i data-icon="check-circle"></i><span>یادگیری از تجربهٔ واقعی، نه فقط تئوری</span></div>
+          <div class="about-point"><i data-icon="check-circle"></i><span>محتوای فارسی و متناسب با نیازهای کرمان</span></div>
+        </div>
+      </div>
+
+      <div class="about-panel" data-reveal>
+        <div class="about-panel-head">
+          <b>در یک نگاه</b>
+          <span class="badge green"><span class="dot"></span> فعال</span>
+        </div>
+        <div class="about-row">
+          <span class="about-ic"><i data-icon="calendar"></i></span>
+          <div><b>دورهمی و رویداد</b><p>آنلاین یا حضوری، با موضوع‌های متنوع؛ از گفت‌وگوهای ساده تا کارگاه‌های عملی.</p></div>
+        </div>
+        <div class="about-row">
+          <span class="about-ic green"><i data-icon="package"></i></span>
+          <div><b>پروژه‌های واقعی</b><p>از ایده تا انتشار، با هم می‌سازیم و از هم بازخورد می‌گیریم.</p></div>
+        </div>
+        <div class="about-row">
+          <span class="about-ic purple"><i data-icon="book-open"></i></span>
+          <div><b>دانشِ به اشتراک گذاشته‌شده</b><p>اعضا تجربه‌هایشان را می‌نویسند تا بقیه سریع‌تر مسیر را پیدا کنند.</p></div>
+        </div>
+        <div class="about-mini-stat"><span>بیشتر بدان</span><a class="site-link" href="/p/about">دربارهٔ انجمن <i data-icon="arrow-left"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAS -->
+  <section class="site-section tint compact">
+    <div class="site-wrap">
+      <div class="site-section-head center" data-reveal>
+        <span class="kicker">for every curious mind</span>
+        <h2 class="site-h2">این انجمن برای چه کسانی است؟</h2>
+        <p class="site-sub">برای هر کسی که دوست دارد چیزی یاد بگیرد، چیزی بسازد یا آدم‌های تازه‌ای را بشناسد. لازم نیست مدرک یا تخصص خاصی داشته باشی.</p>
+      </div>
+      <div class="persona-grid">
+        <article class="persona-card" data-reveal>
+          <span class="persona-ic"><i data-icon="compass"></i></span>
+          <h3>کنجکاوم، ولی تازه‌کارم</h3>
+          <p>نمی‌دانی از کجا شروع کنی؟ اینجا مسیرهای ساده، راهنما و آدم‌هایی داری که همین مسیر را رفته‌اند.</p>
+          <span class="tag purple">شروع از صفر</span>
+        </article>
+        <article class="persona-card" data-reveal>
+          <span class="persona-ic"><i data-icon="graduation-cap"></i></span>
+          <h3>دانشجو یا تازه‌کارم</h3>
+          <p>دنبال تجربهٔ واقعی، بازخورد و نمونه‌کاری برای شروع مسیر حرفه‌ای هستی؛ اینجا می‌توانی تمرین کنی.</p>
+          <span class="tag green">تجربهٔ واقعی</span>
+        </article>
+        <article class="persona-card" data-reveal>
+          <span class="persona-ic"><i data-icon="briefcase"></i></span>
+          <h3>حرفه‌ای یا صاحب کسب‌وکارم</h3>
+          <p>می‌خواهی دانشت را به اشتراک بگذاری، همکار خوب پیدا کنی یا به یک پروژه معنا داری کمک کنی.</p>
+          <span class="tag">همکاری و رشد</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="site-section" id="activities">
+    <div class="site-wrap">
+      <div class="site-section-head row" data-reveal>
+        <div>
+          <span class="kicker">four ways to join in</span>
+          <h2 class="site-h2">از کدام راه وارد می‌شوی؟</h2>
+          <p class="site-sub">هر کسی از یک نقطه شروع می‌کند. می‌توانی فقط تماشا کنی، در یک رویداد شرکت کنی یا اولین پروژه‌ات را شروع کنی.</p>
+        </div>
+        {{if not .User.ID}}<a class="site-link" href="/register">ساخت حساب رایگان <i data-icon="arrow-left"></i></a>{{end}}
+      </div>
+      <div class="activity-grid">
+        <a class="activity-card" href="/events" data-reveal>
+          <div class="activity-top"><span class="activity-ic"><i data-icon="calendar"></i></span><span class="activity-num">01 / events</span></div>
+          <h3>رویدادها؛ دور هم جمع می‌شویم</h3>
+          <p>کارگاه، گفت‌وگو و دورهمی؛ گاهی آنلاین، گاهی حضوری. برای شرکت لازم نیست متخصص باشی؛ فقط کنجکاو بودن کافی است.</p>
+          <div class="activity-foot"><span class="meta">{{.Data.Events}} رویداد منتشرشده</span><span class="activity-arrow"><i data-icon="arrow-left"></i></span></div>
+        </a>
+        <a class="activity-card" href="/projects" data-reveal>
+          <div class="activity-top"><span class="activity-ic"><i data-icon="package"></i></span><span class="activity-num">02 / projects</span></div>
+          <h3>پروژه‌ها؛ با هم می‌سازیم</h3>
+          <p>پروژه‌های اعضا؛ از ابزارهای کوچک تا محصول‌های واقعی. هر کسی می‌تواند یاد بگیرد، استفاده کند یا بهترش کند.</p>
+          <div class="activity-foot"><span class="meta">{{.Data.Projects}} پروژهٔ فعال</span><span class="activity-arrow"><i data-icon="arrow-left"></i></span></div>
+        </a>
+        <a class="activity-card" href="/blog" data-reveal>
+          <div class="activity-top"><span class="activity-ic"><i data-icon="book-open"></i></span><span class="activity-num">03 / reads</span></div>
+          <h3>مقالات؛ تجربه می‌نویسیم</h3>
+          <p>اعضا از چیزهایی که یاد گرفته‌اند می‌نویسند؛ به زبان ساده و از دل کار واقعی. خواندنشان برای همه آزاد است.</p>
+          <div class="activity-foot"><span class="meta">{{.Data.Posts}} مقالهٔ منتشرشده</span><span class="activity-arrow"><i data-icon="arrow-left"></i></span></div>
+        </a>
+        <a class="activity-card" href="/members" data-reveal>
+          <div class="activity-top"><span class="activity-ic"><i data-icon="users"></i></span><span class="activity-num">04 / people</span></div>
+          <h3>اعضا؛ آدم‌ها را می‌شناسی</h3>
+          <p>جامعه‌ای از طراح، مهندس، پژوهشگر، مدیر و آدم‌های کنجکاو که هر کدام چیزی برای یاد دادن دارند.</p>
+          <div class="activity-foot"><span class="meta">{{.Data.Members}}+ عضو تأییدشده</span><span class="activity-arrow"><i data-icon="arrow-left"></i></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS PREVIEW -->
+  <section class="site-section tint" id="events">
+    <div class="site-wrap">
+      <div class="site-section-head row" data-reveal>
+        <div>
+          <span class="kicker">next on the calendar</span>
+          <h2 class="site-h2">به‌زودی کنار هم</h2>
+          <p class="site-sub">رویدادها ساده و دوستانه‌اند. جزئیات برای همه آزاد است و برای ثبت‌نام باید عضو انجمن باشی.</p>
+        </div>
+        <a class="site-link" href="/events">همهٔ رویدادها <i data-icon="arrow-left"></i></a>
+      </div>
+      <div class="site-event-grid">
+        {{range .Data.UpcomingEvents}}
+        <article class="site-event-card" data-reveal>
+          <div class="site-event-top-main">
+            <div class="site-event-status"><span class="badge green"><span class="dot"></span> در راه است</span></div>
+            <h3><a href="/events/{{.ID}}">{{.Title}}</a></h3>
+          </div>
+          <p class="site-event-desc">{{.Summary}}</p>
+          <div class="site-event-foot"><span class="who">جزئیات و ثبت‌نام</span><a class="btn primary" href="/events/{{.ID}}">مشاهده <i data-icon="arrow-left" class="icon-xs"></i></a></div>
+        </article>
+        {{else}}
+        <div class="empty-state" data-reveal>رویداد جدیدی اعلام نشده است.</div>
+        {{end}}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS PREVIEW -->
+  <section class="site-section" id="projects">
+    <div class="site-wrap">
+      <div class="site-section-head row" data-reveal>
+        <div>
+          <span class="kicker">built together</span>
+          <h2 class="site-h2">چیزهایی که با هم ساخته‌ایم</h2>
+          <p class="site-sub">پروژه‌های ما فقط تمرین کدنویسی نیستند؛ ابزارهایی هستند که تیم‌ها و آدم‌ها از آن‌ها استفاده می‌کنند.</p>
+        </div>
+        <a class="site-link" href="/projects">همهٔ پروژه‌ها <i data-icon="arrow-left"></i></a>
+      </div>
+      <div class="project-grid">
+        {{range .Data.LatestProjects}}
+        <article class="project-tile" data-reveal>
+          <div class="project-top">
+            <div class="project-title-row">
+              <span class="project-ic"><i data-icon="layers"></i></span>
+              <div><h3><a href="/projects/{{.ID}}">{{.Title}}</a></h3><div class="project-owner">kerman / project</div></div>
+            </div>
+          </div>
+          <p class="project-desc">{{.Summary}}</p>
+          <div class="project-foot"><span class="tag plain">پروژهٔ انجمن</span><a class="site-link" href="/projects/{{.ID}}">دیدن پروژه <i data-icon="arrow-left"></i></a></div>
+        </article>
+        {{else}}
+        <div class="empty-state" data-reveal>هنوز پروژه‌ای منتشر نشده است.</div>
+        {{end}}
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES PREVIEW -->
+  <section class="site-section tint" id="stories">
+    <div class="site-wrap">
+      <div class="site-section-head row" data-reveal>
+        <div>
+          <span class="kicker">from the community</span>
+          <h2 class="site-h2">خواندنی‌هایی از دل جامعه</h2>
+          <p class="site-sub">مقاله‌ها را همه می‌توانند بخوانند. اگر عضو باشی، می‌توانی بنویسی و نظر بدهی.</p>
+        </div>
+        <a class="site-link" href="/blog">همهٔ مقالات <i data-icon="arrow-left"></i></a>
+      </div>
+      <div class="story-grid">
+        {{range .Data.LatestPosts}}
+        <article class="story-card" data-reveal>
+          <a class="story-cover" href="/blog/{{.ID}}" data-glyph="✦" aria-label="خواندن مقاله"><span class="tag">مقاله</span></a>
+          <div class="story-body">
+            <h3><a href="/blog/{{.ID}}">{{.Title}}</a></h3>
+            <p>{{.Summary}}</p>
+            <a class="story-open" href="/blog/{{.ID}}">خواندن مقاله <i data-icon="arrow-left"></i></a>
+          </div>
+        </article>
+        {{else}}
+        <div class="empty-state" data-reveal>هنوز مقاله‌ای منتشر نشده است.</div>
+        {{end}}
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="site-section" id="values">
+    <div class="site-wrap">
+      <div class="site-section-head center" data-reveal>
+        <span class="kicker">what we care about</span>
+        <h2 class="site-h2">چیزهایی که برایمان مهم است</h2>
+      </div>
+      <div class="values-grid">
+        <article class="value-card" data-reveal><i data-icon="compass"></i><h3>کنجکاوی مهم‌تر از مدرک است</h3><p>لازم نیست از قبل همه‌چیز را بدانی؛ کافی است بخواهی یاد بگیری.</p></article>
+        <article class="value-card" data-reveal><i data-icon="message-square"></i><h3>سؤال احمقانه نداریم</h3><p>هر سؤالی که تو را جلو ببرد، ارزش پرسیدن دارد.</p></article>
+        <article class="value-card" data-reveal><i data-icon="users"></i><h3>با هم، نه به‌جای هم</h3><p>موفقیت اینجا وقتی معنا دارد که بقیه هم بتوانند رشد کنند.</p></article>
+        <article class="value-card" data-reveal><i data-icon="globe"></i><h3>فارسی و شفاف</h3><p>دانش را به زبان خودمان و بدون پیچیدگی اضافه به اشتراک می‌گذاریم.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="site-section compact">
+    <div class="site-wrap">
+      <div class="join-banner" data-reveal>
+        <div class="join-inner">
+          <div class="join-copy">
+            <h2>قدم اول را بردار؛<br>بقیهٔ مسیر را <span class="grad">با هم</span> می‌رویم.</h2>
+            <p>عضویت رایگان است. یک حساب بساز، رویدادها را ببین و هر وقت آماده بودی، در یک پروژه یا گفت‌وگو شرکت کن.</p>
+            <div class="join-actions">
+              {{if .User.ID}}
+              <a class="btn primary xl" href="/dashboard"><i data-icon="sparkles"></i> ورود به برنامه</a>
+              {{else}}
+              <a class="btn primary xl" href="/register"><i data-icon="sparkles"></i> ساخت حساب رایگان</a>
+              {{end}}
+              <a class="btn ghost xl" href="/events"><i data-icon="calendar"></i> اول رویدادها را ببین</a>
+            </div>
+          </div>
+          <div class="join-facts">
+            <div class="join-fact"><i data-icon="check-circle"></i><span>بدون هزینه، بدون آزمون ورودی</span></div>
+            <div class="join-fact"><i data-icon="users"></i><span>{{.Data.Members}}+ عضو در انجمن</span></div>
+            <div class="join-fact"><i data-icon="shield"></i><span>فضایی محترمانه و امن برای همه</span></div>
+            <div class="join-fact"><i data-icon="heart"></i><span>هر زمان بخواهی می‌توانی خارج شوی</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="site-section compact" id="faq">
+    <div class="site-wrap">
+      <div class="site-section-head center" data-reveal>
+        <span class="kicker">questions, answered</span>
+        <h2 class="site-h2">سؤال‌های پرتکرار</h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details open>
+          <summary>برای عضویت باید برنامه‌نویسی بلد باشم؟<span class="plus"><i data-icon="plus" class="icon-sm"></i></span></summary>
+          <p>نه. این انجمن فقط برای برنامه‌نویس‌ها نیست. طراح، پژوهشگر، مدیر محصول، دانشجو و هر آدم کنجکاوی می‌تواند عضو شود. چیزی که مهم است، علاقه به یاد گرفتن و ساختن است.</p>
+        </details>
+        <details>
+          <summary>عضویت هزینه دارد؟<span class="plus"><i data-icon="plus" class="icon-sm"></i></span></summary>
+          <p>عضویت و بیشتر رویدادها رایگان‌اند. بعضی کارگاه‌های تخصصی ممکن است هزینهٔ محدودی داشته باشند، اما همیشه قبل از ثبت‌نام مشخص می‌شود.</p>
+        </details>
+        <details>
+          <summary>چطور شروع کنم؟<span class="plus"><i data-icon="plus" class="icon-sm"></i></span></summary>
+          <p>یک حساب بساز، پروفایلت را تکمیل کن تا تأیید شود. بعد می‌توانی رویدادها را ببینی و ثبت‌نام کنی، مقاله بخوانی یا در یک پروژه مشارکت کنی. اگر تازه‌کاری، از رویدادهای «مناسب همه» شروع کن.</p>
+        </details>
+        <details>
+          <summary>چقدر باید وقت بگذارم؟<span class="plus"><i data-icon="plus" class="icon-sm"></i></span></summary>
+          <p>هیچ الزام زمانی وجود ندارد. می‌توانی فقط مقالات را بخوانی، ماهی یک رویداد شرکت کنی یا در یک پروژه فعال شوی. مسیر و سرعت را خودت انتخاب می‌کنی.</p>
+        </details>
+        <details>
+          <summary>اگر فقط بخواهم تماشا کنم چه؟<span class="plus"><i data-icon="plus" class="icon-sm"></i></span></summary>
+          <p>خوش آمدی! خیلی از اعضا از تماشا کردن شروع کرده‌اند. بدون فشار، هر وقت خواستی می‌توانی سؤال بپرسی یا در بحثی شرکت کنی.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+{{end}}
