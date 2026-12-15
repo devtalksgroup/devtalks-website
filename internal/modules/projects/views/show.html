@@ -8,7 +8,7 @@
       <p style="color:var(--text-2);font-size:15px;line-height:2;margin-top:8px;max-width:72ch">{{.Data.Summary}}</p>
       <div class="actions">
         {{if .Data.Featured}}<span class="tag">منتخب انجمن</span>{{end}}
-        <span class="tag plain">{{.Data.Lifecycle}}</span>
+        <span class="tag plain">{{if eq .Data.Lifecycle "planning"}}برنامه‌ریزی{{else if eq .Data.Lifecycle "active"}}فعال{{else if eq .Data.Lifecycle "completed"}}تکمیل‌شده{{else if eq .Data.Lifecycle "archived"}}آرشیو{{else}}{{.Data.Lifecycle}}{{end}}</span>
         {{if .Data.License}}<span class="tag plain">{{.Data.License}}</span>{{end}}
         {{if .Data.Recruiting}}<span class="tag green">پذیرش همکار</span>{{end}}
         {{if .Data.TechStack}}<span class="meta">{{.Data.TechStack}}</span>{{end}}
@@ -26,7 +26,7 @@
       </div>
       {{end}}
 
-      <section class="section markdown" style="max-width:780px">{{.Data.HTML}}</section>
+      <section class="section markdown" style="max-width:780px;margin-inline:auto">{{.Data.HTML}}</section>
     </article>
 
     <section class="card" style="margin-top:36px">

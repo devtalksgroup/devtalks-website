@@ -6,13 +6,13 @@
           {{if .Data.Avatar}}<img class="avatar large" src="/avatars/{{.Data.Avatar}}" alt="">{{else}}<span class="avatar large" aria-hidden="true">{{slice .Data.Username 0 1}}</span>{{end}}
           <div>
             <h1 style="font-size:22px;margin:0">{{.Data.DisplayName}}</h1>
-            <div class="meta">@{{.Data.Username}}</div>
+            <div class="meta"><bdi>@{{.Data.Username}}</bdi></div>
           </div>
         </div>
         {{if .Data.Headline}}<p style="margin-top:14px;color:var(--text-2)">{{.Data.Headline}}</p>{{end}}
         {{if .Data.Location}}<p class="meta" style="margin-top:8px"><i data-icon="map-pin" class="icon-sm"></i> {{.Data.Location}}</p>{{end}}
         <div class="actions">
-          {{if .Data.Experience}}<span class="tag">{{.Data.Experience}}</span>{{end}}
+          {{if .Data.Experience}}<span class="tag">{{if eq .Data.Experience "junior"}}تازه‌کار{{else if eq .Data.Experience "mid"}}سطح میانی{{else if eq .Data.Experience "senior"}}باتجربه{{else if eq .Data.Experience "lead"}}لید{{else}}{{.Data.Experience}}{{end}}</span>{{end}}
           {{if eq .Data.Availability "open"}}<span class="tag green">آماده همکاری</span>{{else if eq .Data.Availability "freelance"}}<span class="tag">فریلنس</span>{{end}}
         </div>
         <div class="actions">

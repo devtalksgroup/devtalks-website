@@ -11,8 +11,8 @@
       <p style="color:var(--text-2);font-size:15px;line-height:2;margin-top:8px;max-width:72ch">{{.Data.Summary}}</p>
       {{if .Data.Details.OnlineURL}}<div class="actions"><a class="btn ghost" href="{{.Data.Details.OnlineURL}}" rel="noopener noreferrer"><i data-icon="video" class="icon-sm"></i> ورود به جلسه آنلاین</a></div>{{end}}
 
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:22px">
-        <div class="card"><strong>زمان</strong><p class="meta" style="margin-top:4px">{{.Data.Start}} تا {{.Data.End}} (ایران)</p></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:22px;align-items:start">
+        <div class="card"><strong>زمان</strong><p class="meta" style="margin-top:4px">از <bdi>{{.Data.Start}}</bdi> تا <bdi>{{.Data.End}}</bdi> (به وقت ایران)</p></div>
         <div class="card"><strong>محل</strong><p class="meta" style="margin-top:4px">{{.Data.Venue}}</p></div>
         <div class="card"><strong>ظرفیت</strong><p class="meta" style="margin-top:4px">{{.Data.Registered}} از {{.Data.Capacity}} نفر</p></div>
       </div>
@@ -37,7 +37,7 @@
         {{if and (eq .Data.Status "completed") (eq .Data.MyStatus "attended")}}<div class="actions"><a class="btn ghost" href="/events/{{.Data.ID}}/certificate"><i data-icon="award" class="icon-sm"></i> گواهی حضور</a></div>{{end}}
       </div>
 
-      <section class="markdown" style="max-width:780px;margin-top:28px">{{.Data.HTML}}</section>
+      <section class="markdown" style="max-width:780px;margin:28px auto 0">{{.Data.HTML}}</section>
     </article>
 
     {{if .Data.Program.Speakers}}

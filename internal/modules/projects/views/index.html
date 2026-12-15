@@ -50,7 +50,7 @@
           <p class="project-desc">{{.Summary}}</p>
           {{if .Recruiting}}<div><span class="tag green">پذیرش همکار</span></div>{{end}}
           {{if .TechStack}}<div class="project-impact">{{.TechStack}}</div>{{end}}
-          <div class="project-foot"><span class="tag plain">{{.Lifecycle}}</span><a class="site-link" href="/projects/{{.ID}}">دیدن پروژه <i data-icon="arrow-left"></i></a></div>
+          <div class="project-foot"><span class="tag plain">{{if eq .Lifecycle "planning"}}برنامه‌ریزی{{else if eq .Lifecycle "active"}}فعال{{else if eq .Lifecycle "completed"}}تکمیل‌شده{{else if eq .Lifecycle "archived"}}آرشیو{{else}}{{.Lifecycle}}{{end}}</span><a class="site-link" href="/projects/{{.ID}}">دیدن پروژه <i data-icon="arrow-left"></i></a></div>
         </article>
         {{else}}
         <div class="empty-state">پروژه‌ای مطابق فیلترها وجود ندارد.</div>

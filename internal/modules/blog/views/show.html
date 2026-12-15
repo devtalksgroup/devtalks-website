@@ -10,7 +10,7 @@
         {{if .Data.ExternalURL}}<div class="actions"><a class="btn ghost" href="{{.Data.ExternalURL}}" rel="nofollow noopener noreferrer">منبع مقاله <i data-icon="external-link" class="icon-sm"></i></a></div>{{end}}
       </div>
 
-      <section class="markdown" style="max-width:780px;margin-top:26px">{{.Data.HTML}}</section>
+      <section class="markdown" style="max-width:780px;margin:26px auto 0">{{.Data.HTML}}</section>
 
       <div class="actions" style="margin-top:26px">
         {{range .Data.Tags}}<a class="tag" href="/blog?tag={{.}}">{{.}}</a>{{end}}
@@ -26,7 +26,7 @@
       </div>
     </article>
 
-    <section style="max-width:780px;margin-top:44px">
+    <section style="max-width:780px;margin:44px auto 0">
       <h2 class="site-h2" style="font-size:24px">نظرات</h2>
       {{if .Error}}<div class="alert" role="status" style="margin-top:14px">{{.Error}}</div>{{end}}
       {{if .User.ID}}
