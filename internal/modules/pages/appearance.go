@@ -37,7 +37,7 @@ func(h Handler)loadAppearance(r *http.Request,admin bool)(AppearanceData,error){
 func(h Handler)SiteMiddleware(next http.Handler)http.Handler{
  return http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   p:=r.URL.Path
-  if strings.HasPrefix(p,"/static/")||strings.HasPrefix(p,"/media/")||strings.HasPrefix(p,"/avatars/")||strings.HasPrefix(p,"/library/")||p=="/healthz"{next.ServeHTTP(w,r);return}
+  if strings.HasPrefix(p,"/static/")||strings.HasPrefix(p,"/media/")||strings.HasPrefix(p,"/img/")||strings.HasPrefix(p,"/library/")||p=="/healthz"{next.ServeHTTP(w,r);return}
   d,err:=h.loadAppearance(r,false);if err!=nil{web.Error(w,err);return};next.ServeHTTP(w,web.WithSite(r,d.Site))
  })
 }

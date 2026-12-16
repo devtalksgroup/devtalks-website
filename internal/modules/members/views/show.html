@@ -1,66 +1,148 @@
-{{define "content"}}<div class="content-main">
-  <div class="site-wrap">
-    <div class="profile-grid">
-      <aside class="card">
-        <div class="profile-head">
-          {{if .Data.Avatar}}<img class="avatar large" src="/avatars/{{.Data.Avatar}}" alt="">{{else}}<span class="avatar large" aria-hidden="true">{{slice .Data.Username 0 1}}</span>{{end}}
-          <div>
-            <h1 style="font-size:22px;margin:0">{{.Data.DisplayName}}</h1>
-            <div class="meta"><bdi>@{{.Data.Username}}</bdi></div>
-          </div>
-        </div>
-        {{if .Data.Headline}}<p style="margin-top:14px;color:var(--text-2)">{{.Data.Headline}}</p>{{end}}
-        {{if .Data.Location}}<p class="meta" style="margin-top:8px"><i data-icon="map-pin" class="icon-sm"></i> {{.Data.Location}}</p>{{end}}
-        <div class="actions">
-          {{if .Data.Experience}}<span class="tag">{{if eq .Data.Experience "junior"}}تازه‌کار{{else if eq .Data.Experience "mid"}}سطح میانی{{else if eq .Data.Experience "senior"}}باتجربه{{else if eq .Data.Experience "lead"}}لید{{else}}{{.Data.Experience}}{{end}}</span>{{end}}
-          {{if eq .Data.Availability "open"}}<span class="tag green">آماده همکاری</span>{{else if eq .Data.Availability "freelance"}}<span class="tag">فریلنس</span>{{end}}
-        </div>
-        <div class="actions">
-          {{if .Data.GitHubURL}}<a class="btn ghost sm" href="{{.Data.GitHubURL}}" rel="nofollow noopener noreferrer"><i data-icon="github" class="icon-sm"></i> GitHub</a>{{end}}
-          {{if .Data.LinkedInURL}}<a class="btn ghost sm" href="{{.Data.LinkedInURL}}" rel="nofollow noopener noreferrer">LinkedIn</a>{{end}}
-          {{if .Data.ResumeURL}}<a class="btn ghost sm" href="{{.Data.ResumeURL}}" rel="nofollow noopener noreferrer"><i data-icon="file-text" class="icon-sm"></i> رزومه</a>{{end}}
-          {{if .Data.WebsiteURL}}<a class="btn ghost sm" href="{{.Data.WebsiteURL}}" rel="nofollow noopener noreferrer"><i data-icon="globe" class="icon-sm"></i> وب‌سایت</a>{{end}}
-        </div>
-        <h3 style="margin-top:22px">مهارت‌ها</h3>
-        <div class="actions" style="margin-top:8px">
-          {{range .Data.SkillList}}<span class="tag">{{.}}</span>{{else}}<p class="muted">مهارتی ثبت نشده است.</p>{{end}}
-        </div>
-        <p class="meta" style="margin-top:18px">تعداد رویدادهای حضور یافته: {{.Data.Attended}}</p>
-        <p class="meta">تاریخ ایجاد حساب: <span dir="ltr">{{.Data.Joined}}</span></p>
-      </aside>
+{{define "content"}}{{with .Data}}
+<div class="content-main member-page">
+  <div class="site-wrap content-wrap">
+    <nav class="content-crumb" aria-label="مسیر صفحه">
+      <a href="/members"><i data-icon="arrow-right" class="icon-xs"></i> اعضا</a>
+      <span class="sep">/</span><span class="current" aria-current="page">{{.Name}}</span>
+    </nav>
 
-      <div class="stack">
-        <article class="card">
-          <h2>دربارهٔ من</h2>
-          <p class="prose" style="color:var(--text-2);line-height:2">{{.Data.Bio}}</p>
-        </article>
-        <section class="card">
-          <h2>پروژه‌های منتشرشده</h2>
-          <div class="grid" style="margin-top:14px">
-            {{range .Data.Projects}}
-            <article class="card">
-              <h3><a href="/projects/{{.ID}}">{{.Title}}</a></h3>
-              <p class="muted">{{.Summary}}</p>
-            </article>
-            {{else}}
-            <p class="muted">هنوز پروژه‌ای منتشر نشده است.</p>
-            {{end}}
-          </div>
-        </section>
-        <section class="card">
-          <h2>مقالات</h2>
-          <div class="stack" style="margin-top:10px">
-            {{range .Data.Posts}}
-            <article>
-              <h3><a href="/blog/{{.ID}}">{{.Title}}</a></h3>
-              <p class="muted">{{.Summary}}</p>
-            </article>
-            {{else}}
-            <p class="muted">هنوز مقاله‌ای منتشر نشده است.</p>
-            {{end}}
-          </div>
-        </section>
+    <section class="profile-hero">
+      <div class="profile-cover" aria-hidden="true">
+        <span class="cover-code"><span class="k">const</span> member = {<br>
+          &nbsp;&nbsp;username: <span class="s">'{{.Username}}'</span>,<br>
+          {{- if .Skills}}
+          &nbsp;&nbsp;skills: [{{range $i, $s := .CoverSkills}}{{if $i}}, {{end}}<span class="s">'{{$s}}'</span>{{end}}],<br>
+          {{- end}}
+          };</span>
       </div>
+      <div class="profile-main">
+        {{if .AvatarURL}}<img class="avatar xl" src="{{.AvatarURL}}" alt="تصویر {{.Name}}" width="104" height="104">{{else}}<span class="avatar xl {{.Palette}}" aria-hidden="true">{{.Initial}}</span>{{end}}
+        <div class="profile-ident">
+          <h1>{{.Name}} <bdi class="handle">@{{.Username}}</bdi></h1>
+          <div class="role">{{.Headline}}</div>
+          <div class="meta-row">
+            {{with .Location}}<span class="item"><i data-icon="map-pin" class="icon-xs"></i> {{.}}</span>{{end}}
+            {{with .Status}}<span class="item"><span class="status-dot {{.Dot}}"></span> {{.Label}}</span>{{end}}
+            {{with .JoinedLabel}}<span class="item"><i data-icon="calendar" class="icon-xs"></i> عضو از {{.}}</span>{{end}}
+          </div>
+          {{if .Links}}<div class="member-links">
+            {{range .Links}}<a class="btn sm ghost" href="{{.URL}}" target="_blank" rel="noopener noreferrer me" title="{{.Text}}"><i data-icon="{{.Icon}}" class="icon-sm"></i> {{.Label}}</a>{{end}}
+          </div>{{end}}
+        </div>
+        <div class="profile-actions">
+          {{with .Email}}<a class="btn primary" href="mailto:{{.}}"><i data-icon="mail"></i> ارسال ایمیل</a>{{end}}
+          <button class="btn ghost" type="button" data-print><i data-icon="download"></i> چاپ رزومه</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="profile-grid">
+      <div class="stack member-main">
+        <section class="panel" aria-labelledby="about-title">
+          <div class="panel-head"><i data-icon="user"></i> <h2 id="about-title">دربارهٔ من</h2></div>
+          <div class="panel-body"><p class="about-text">{{.Bio}}</p></div>
+        </section>
+
+        {{if .Experience}}
+        <section class="panel" aria-labelledby="experience-title">
+          <div class="panel-head"><i data-icon="briefcase"></i> <h2 id="experience-title">سوابق کاری</h2></div>
+          <div class="panel-body">
+            <ol class="timeline">
+              {{range .Experience}}
+              <li class="tl-item{{if .Current}} current{{end}}">
+                <div class="tl-card">
+                  <div class="tl-head">
+                    <div><h3 class="tl-title">{{.Role}}</h3><div class="tl-org">{{.Company}}</div></div>
+                    {{with .Period}}<span class="tl-date">{{.}}</span>{{end}}
+                  </div>
+                  {{if .Activities}}<ul class="tl-body">{{range .Activities}}<li>{{.}}</li>{{end}}</ul>{{end}}
+                </div>
+              </li>
+              {{end}}
+            </ol>
+          </div>
+        </section>
+        {{end}}
+
+        {{if .Projects}}
+        <section class="panel" aria-labelledby="projects-title">
+          <div class="panel-head"><i data-icon="package"></i> <h2 id="projects-title">پروژه‌ها</h2><span class="end"><span class="badge muted">{{.ProjectCount}}</span></span></div>
+          <div class="panel-body">
+            <div class="member-projects">{{range .FeaturedProjects}}{{template "member-project" .}}{{end}}</div>
+            {{if .OtherProjects}}
+            <details class="member-more" data-print-open>
+              <summary><span class="when-closed">نمایش {{.OtherProjectCount}} پروژهٔ دیگر</span><span class="when-open">بستن</span> <i data-icon="chevron-down" class="icon-sm"></i></summary>
+              <div class="member-projects">{{range .OtherProjects}}{{template "member-project" .}}{{end}}</div>
+            </details>
+            {{end}}
+          </div>
+        </section>
+        {{end}}
+
+        {{if .Education}}
+        <section class="panel" aria-labelledby="education-title">
+          <div class="panel-head"><i data-icon="graduation-cap"></i> <h2 id="education-title">تحصیلات</h2></div>
+          <div class="panel-body member-education">
+            {{range .Education}}
+            <article class="card edu-card">
+              <span class="edu-badge"><i data-icon="graduation-cap"></i></span>
+              <div>
+                <h3>{{.Degree}}</h3>
+                <div class="org">{{.Institution}}{{with .Period}} · {{.}}{{end}}</div>
+                {{with .Details}}<p>{{.}}</p>{{end}}
+              </div>
+            </article>
+            {{end}}
+          </div>
+        </section>
+        {{end}}
+      </div>
+
+      <aside class="profile-aside">
+        <section class="panel" aria-labelledby="facts-title">
+          <div class="panel-head"><i data-icon="file-text"></i> <h2 id="facts-title">کارت رزومه</h2></div>
+          <div class="panel-body">
+            <div class="fact-list">
+              <div class="fact"><i data-icon="briefcase"></i> <b>{{.Headline}}</b></div>
+              {{with .Location}}<div class="fact"><i data-icon="map-pin"></i> {{.}}</div>{{end}}
+              {{if .Languages}}<div class="fact"><i data-icon="message-square"></i> {{range $i, $l := .Languages}}{{if $i}} · {{end}}{{$l}}{{end}}</div>{{end}}
+              {{with .JoinedLabel}}<div class="fact"><i data-icon="calendar"></i> عضو از {{.}}</div>{{end}}
+              {{with .EventsAttended}}<div class="fact"><i data-icon="ticket"></i> حضور در {{.}} رویداد</div>{{end}}
+              {{with .Email}}<div class="fact"><i data-icon="mail"></i> <a class="member-ltr" href="mailto:{{.}}">{{.}}</a></div>{{end}}
+              {{range .Links}}<div class="fact"><i data-icon="{{.Icon}}"></i> <a class="member-ltr" href="{{.URL}}" target="_blank" rel="noopener noreferrer me">{{.Text}}</a></div>{{end}}
+            </div>
+          </div>
+        </section>
+
+        {{if .Skills}}
+        <section class="panel" aria-labelledby="skills-title">
+          <div class="panel-head"><i data-icon="zap"></i> <h2 id="skills-title">مهارت‌ها</h2></div>
+          <div class="panel-body"><div class="chips">{{range .SkillLinks}}<a class="tag" href="{{.URL}}" title="اعضای دیگر با مهارت {{.Name}}"><bdi>{{.Name}}</bdi></a>{{end}}</div></div>
+        </section>
+        {{end}}
+
+        {{if and .Community .Community.Badges}}
+        <section class="panel" aria-labelledby="badges-title">
+          <div class="panel-head"><i data-icon="award"></i> <h2 id="badges-title">نشان‌ها</h2></div>
+          <div class="panel-body"><div class="badge-list">{{range .Community.Badges}}<span class="badge"><i data-icon="award" class="icon-xs"></i> {{.}}</span>{{end}}</div></div>
+        </section>
+        {{end}}
+      </aside>
     </div>
   </div>
-</div>{{end}}
+</div>
+{{end}}{{end}}
+
+{{define "member-project"}}
+<article class="card repo-card">
+  <div class="repo-top">
+    <div class="repo-ic"><i data-icon="package"></i></div>
+    <div class="repo-head">
+      <h3 class="repo-name">{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Name}} <i data-icon="arrow-up-right" class="icon-xs"></i></a>{{else}}{{.Name}}{{end}}</h3>
+      {{with .Category}}<div class="repo-owner">{{.}}</div>{{end}}
+    </div>
+  </div>
+  <p class="repo-desc">{{.Description}}</p>
+  {{with .Host}}<div class="repo-meta"><span class="item"><i data-icon="link"></i> <bdi>{{.}}</bdi></span></div>{{end}}
+</article>
+{{end}}

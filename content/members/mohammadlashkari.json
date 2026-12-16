@@ -1,0 +1,56 @@
+{
+  "username": "mohammadlashkari",
+  "name": "محمد لشکری",
+  "headline": "برنامه‌نویس",
+  "avatar": "/img/members/mohammadlashkari.jpg",
+  "location": "کرمان",
+  "bio": "علاقه‌مند به دنیای کامپیوتر و نرم‌افزارم و از یادگیری چیزهای جدید لذت می‌برم. همیشه برام جالبه که بدونم سیستم‌ها چطور کار می‌کنن و پشت صحنه چه اتفاقاتی می‌افته.",
+  "collaboration_status": "open",
+  "email": "moe.lashkari@gmail.com",
+  "languages": [
+    "فارسی",
+    "انگلیسی"
+  ],
+  "skills": [
+    "Go",
+    "Rust"
+  ],
+  "social_links": {
+    "github": "https://github.com/mohammadlashkari",
+    "website": "https://mohammadlashkari.com",
+    "linkedin": "https://www.linkedin.com/in/mohammadlashkari"
+  },
+  "experience": [
+    {
+      "company": "راهکار صنعت",
+      "role": "برنامه‌نویس بک‌اند",
+      "activities": [
+        "توسعه میکروسرویس‌ها با Go و gRPC"
+      ],
+      "from": "2024",
+      "to": "2026"
+    }
+  ],
+  "education": [
+    {
+      "degree": "کارشناسی ارشد مهندسی کامپیوتر",
+      "institution": "دانشگاه باهنر کرمان",
+      "from": "2023",
+      "to": "2026",
+      "details": "گرایش شبکه"
+    }
+  ],
+  "projects": [
+    {
+      "name": "r8",
+      "description": "شبیه‌ساز یک پردازنده‌ی هشت‌بیتی برای اجرای کد ماشین، همراه با پیاده‌سازی رجیسترها، حافظه، فلگ‌ها و پرش‌های شرطی.",
+      "url": "https://github.com/mohammadlashkari/r8",
+      "category": "Systems"
+    }
+  ],
+  "community": {
+    "joined_at": "2026-12-09",
+    "events_attended": 0,
+    "badges": []
+  }
+}

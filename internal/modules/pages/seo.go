@@ -23,9 +23,9 @@ func(h Handler)sitemap(w http.ResponseWriter,r *http.Request){
  d:=sitemapDocument{Namespace:"http://www.sitemaps.org/schemas/sitemap/0.9"}
  appendPath:=func(path string){d.Entries=append(d.Entries,sitemapEntry{base+path})}
  for _,p:=range []string{"/","/members","/projects","/blog","/events","/contact"}{appendPath(p)}
+ for _,u:=range h.Members{appendPath("/members/"+url.PathEscape(u))}
  queries:=[]struct{prefix,sql string}{
  {"/p/","SELECT slug FROM pages WHERE published=1 ORDER BY slug"},
- {"/members/","SELECT u.username FROM users u JOIN member_profiles p ON p.user_id=u.id WHERE p.visible=1 AND u.active=1 AND u.role IN ('member','admin') ORDER BY u.id DESC"},
  {"/projects/","SELECT CAST(id AS TEXT) FROM projects WHERE status='published' ORDER BY id DESC"},
  {"/blog/","SELECT CAST(id AS TEXT) FROM posts WHERE status='published' ORDER BY id DESC"},
  {"/events/","SELECT CAST(id AS TEXT) FROM events WHERE status IN ('published','completed') ORDER BY id DESC"},

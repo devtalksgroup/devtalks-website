@@ -11,8 +11,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/smae1993/kerman_dev_community/content"
 	"github.com/smae1993/kerman_dev_community/internal/config"
 	"github.com/smae1993/kerman_dev_community/internal/database"
+	"github.com/smae1993/kerman_dev_community/internal/modules/members"
 )
 
 var csrfPattern = regexp.MustCompile("name=\"csrf\" value=\"([a-f0-9]{64})\"")
@@ -78,6 +80,31 @@ func TestCommunityFlows(t *testing.T) {
 	for _, path := range []string{"/", "/members", "/projects", "/blog", "/events", "/p/about", "/contact", "/login", "/register", "/healthz"} {
 		get(guest, path, 200)
 	}
+	// Public member pages come from the static profiles in content/members.
+	directory, err := members.Load(content.FS)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range directory.All() {
+		if !strings.Contains(get(guest, "/members/"+m.Username, 200), m.Name) {
+			t.Fatalf("profile page for %s does not show the member's name", m.Username)
+		}
+		if m.AvatarURL() != "" {
+			get(guest, m.AvatarURL(), 200)
+		}
+	}
+	if len(directory.All()) > 0 {
+		first := directory.All()[0]
+		if !strings.Contains(get(guest, "/members", 200), "/members/"+first.Username) {
+			t.Fatal("member directory does not link to profiles")
+		}
+		if !strings.Contains(get(guest, "/sitemap.xml", 200), "/members/"+first.Username) {
+			t.Fatal("sitemap does not list member profiles")
+		}
+	}
+	get(guest, "/members/no-such-member", 404)
+	get(guest, "/members?status=bogus", 400)
+	get(guest, "/img/members/no-such-file.jpg", 404)
 	get(guest, "/dashboard", 303)
 	get(guest, "/admin", 303)
 	post(guest, "/register", url.Values{"username": {"testuser"}, "password": {"test-user-password"}}, 403)
@@ -103,9 +130,8 @@ func TestCommunityFlows(t *testing.T) {
 		t.Fatal(e)
 	}
 	post(admin, "/admin/users/"+id, url.Values{"role": {"member"}, "active": {"1"}, "csrf": {token(get(admin, "/admin/users", 200))}}, 303)
-	if !strings.Contains(get(guest, "/members/testuser", 200), "Test Member") {
-		t.Fatal("public profile missing")
-	}
+	// DB profiles are not published while the member directory is static.
+	get(guest, "/members/testuser", 404)
 	post(admin, "/admin/projects/1/review", url.Values{"status": {"published"}, "csrf": {token(get(admin, "/admin/projects", 200))}}, 303)
 	if !strings.Contains(get(guest, "/projects/1", 200), "<strong>Safe</strong>") {
 		t.Fatal("rendered project missing")

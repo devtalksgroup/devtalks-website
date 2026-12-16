@@ -11,6 +11,7 @@
 - لی‌اوت مشترک در `web/layout.html` بر اساس `Panel` سه حالت دارد: سایت عمومی (`""`)، ورود/عضویت (`"auth"`) و پنل کاربری/مدیریت (`"member"`/`"admin"`). نام سایت، منوها، لوگو و رنگ اصلی از تنظیمات «ظاهر و منوها» در پنل مدیریت (`/admin/appearance`) خوانده می‌شوند.
 - احراز هویت سمت سرور است (کوکی نشست Go)؛ اسکریپت‌های نمایشی `localStorage`ای UI قدیمی حذف شده‌اند و `site-ui.js` فقط تعامل ظاهری (تم، منوی موبایل، reveal اسکرول، آیکن‌ها) را مدیریت می‌کند.
 - مسیرهای عمومی: `/`، `/events`، `/members`، `/projects`، `/blog`، `/contact` و `/p/{slug}`؛ ورود: `/login`، `/register`، `/login/otp`؛ پنل: `/dashboard` و `/admin`.
+- صفحه‌های اعضا (`/members`) فعلاً ایستا هستند و از فایل‌های JSON پوشهٔ `content/members` ساخته می‌شوند؛ راهنمای افزودن عضو: [`content/members/README.md`](content/members/README.md).
 
 ## راه‌اندازی سریع
 

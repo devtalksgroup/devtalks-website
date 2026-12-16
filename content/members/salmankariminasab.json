@@ -1,0 +1,260 @@
+{
+  "username": "salmankariminasab",
+  "name": "سلمان کریمی نسب",
+  "headline": "هم‌بنیان‌گذار و مدیر فنی نبکاتوم",
+  "avatar": "/img/members/salmankariminasab.jpg",
+  "location": "کرمان",
+  "bio": "مهندس مکانیکم و از سال ۲۰۱۳ روی اتوماسیون صنعتی، رباتیک و ساخت ماشین‌آلات کار می‌کنم؛ از برنامه‌نویسی PLC و HMI تا طراحی خط تولید. الان هم‌بنیان‌گذار و مدیر فنی نبکاتوم‌ام و روی توسعه‌ی محصول‌های سخت‌افزاری کار می‌کنم.",
+  "collaboration_status": "busy",
+  "email": "salman.71.karimi@gmail.com",
+  "languages": ["فارسی", "انگلیسی"],
+  "skills": ["PLC", "HMI", "VFD", "SolidWorks", "Arduino", "C/C++"],
+  "social_links": {
+    "website": "https://www.nebkatum.ir",
+    "linkedin": "https://www.linkedin.com/in/salman-karimi-nasab-506a6310b/",
+    "instagram": "https://www.instagram.com/salmankariminasab/"
+  },
+  "experience": [
+    {
+      "company": "نبکاتوم",
+      "role": "هم‌بنیان‌گذار و مدیر فنی",
+      "activities": [
+        "توسعه و ساخت دستگاه خودپرداز طلا",
+        "توسعه‌ی سیستم پایش جابجایی مواد در انفجار"
+      ],
+      "from": "2026",
+      "to": null
+    },
+    {
+      "company": "شرکت کشت و صنعت و گردشگری فجر صفا",
+      "role": "مشاور اتوماسیون",
+      "activities": ["مشاوره‌ی ماشین‌آلات و اتوماسیون برای کشاورزی و دامداری صنعتی"],
+      "from": "2024",
+      "to": null
+    },
+    {
+      "company": "کارخانه کود کیمیا یادگار هزار",
+      "role": "مشاور اتوماسیون",
+      "activities": [
+        "طراحی و اجرای راکتورهای گرمایش و سرمایش سیال فرایندی",
+        "طراحی و ساخت دستگاه‌های پرکن کیسه و گالن",
+        "طراحی چیدمان کامل خط تولید، شامل جانمایی ماشین‌آلات و برق، آب و گاز"
+      ],
+      "from": "2024",
+      "to": "2024"
+    },
+    {
+      "company": "فرهان افراز",
+      "role": "مدیر اتوماسیون و تحقیق و توسعه",
+      "activities": [
+        "شروع به‌عنوان مهندس اتوماسیون و ارتقا به مدیر تحقیق و توسعه؛ مدیریت تیم‌های کنترل، اتوماسیون و توسعه‌ی محصول",
+        "ساخت دستگاه‌هایی مثل سورتر گوسفند با RFID، دستگاه‌های RO، تزریق کود برای باغ‌های پسته و حسگرهای IoT خاک و اقلیم",
+        "تهیه‌ی نقشه‌های ساخت و طراحی خط تولید تریلی کفی و کمپرسی"
+      ],
+      "from": "2021",
+      "to": "2024"
+    },
+    {
+      "company": "مرکز تحقیقات ژئومکانیک کاشیگر",
+      "role": "مشاور",
+      "activities": ["بازسازی و ارتقای دستگاه‌های مربوط به تست‌های ژئومکانیکی"],
+      "from": "2020",
+      "to": null
+    },
+    {
+      "company": "مرکز تحقیقات فرآوری مواد کاشیگر",
+      "role": "مشاور اتوماسیون",
+      "activities": ["مشاوره‌ی ابزار دقیق و سیستم‌های کنترل برای کارخانه‌های فرآوری و پالایش مواد معدنی در سرچشمه و گل‌گهر"],
+      "from": "2020",
+      "to": "2023"
+    },
+    {
+      "company": "زرکابل کرمان",
+      "role": "مشاور اتوماسیون",
+      "activities": [
+        "مشاوره‌ی نگهداری و تعمیرات و خرید",
+        "برنامه‌نویسی PLC ماشین Twister",
+        "مدیریت تأمین و واردات خط تولید Up-Cast مس، و مشاوره و نظارت بر نصب و راه‌اندازی آن"
+      ],
+      "from": "2019",
+      "to": null
+    },
+    {
+      "company": "ویستا شهد",
+      "role": "مشاور اتوماسیون",
+      "activities": ["مشاوره‌ی اتوماسیون خشک‌کن‌های پیوسته‌ی میوه با نوار نقاله"],
+      "from": "2019",
+      "to": "2020"
+    },
+    {
+      "company": "دنده‌کار کرمان",
+      "role": "مهندس اتوماسیون",
+      "activities": [
+        "طراحی و مهندسی معکوس ماشین‌آلات خط تولید سیم و کابل",
+        "برنامه‌نویسی PLC و HMI ماشین‌های Spooler، Twister، Buncher و کویلر",
+        "کنترل دقیق سرعت و کشش در ماشین کشش متوسط"
+      ],
+      "from": "2018",
+      "to": "2020"
+    },
+    {
+      "company": "آسمان صنعت یسنا پارس",
+      "role": "بنیان‌گذار و مدیر فنی",
+      "activities": [
+        "راه‌اندازی یکی از اولین شرکت‌های فتوگرامتری با پهپاد در جنوب شرق ایران",
+        "طراحی و ساخت پهپادهای سفارشی برای تصویربرداری و نقشه‌برداری"
+      ],
+      "from": "2013",
+      "to": "2018"
+    }
+  ],
+  "education": [
+    {
+      "degree": "کارشناسی ارشد مهندسی مکاترونیک (ناتمام)",
+      "institution": "دانشگاه صنعتی خواجه نصیرالدین طوسی",
+      "from": "2015",
+      "to": "2017",
+      "details": "موضوع پروژه: ربات موازی کابلی با افزونگی درجه آزادی"
+    },
+    {
+      "degree": "کارشناسی مهندسی مکانیک",
+      "institution": "دانشگاه شهید باهنر کرمان",
+      "from": "2011",
+      "to": "2015",
+      "details": "رتبه‌ی دوم ورودی؛ پایان‌نامه: طراحی و ساخت باکس کنترل کایت برای پروژه‌ی kitegen"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Gold ATM",
+      "description": "دستگاه خودپرداز طلا که سکه‌های طلای استاندارد را به‌صورت کاملاً اتوماتیک و شبانه‌روزی تحویل می‌دهد.",
+      "url": "https://nebkatum.ir/fa/products/gold-atm/",
+      "category": "Hardware"
+    },
+    {
+      "name": "Copper Up-Cast Line",
+      "description": "مدیریت تأمین و واردات خط تولید Up-Cast مس، و مشاوره و نظارت بر نصب و راه‌اندازی آن در سال‌های ۲۰۲۴ و ۲۰۲۵ (زرکابل کرمان).",
+      "category": "Production Line"
+    },
+    {
+      "name": "Hot Drum Forming Machine",
+      "description": "دستگاه Hot Drum Forming برای تولید ظرف‌های مدل Airpot (فرهان افراز).",
+      "category": "Machinery"
+    },
+    {
+      "name": "Fertilizer Injection Device",
+      "description": "دستگاه تزریق کود برای باغ‌های پسته با آبیاری قطره‌ای (فرهان افراز).",
+      "category": "Agriculture"
+    },
+    {
+      "name": "Reverse Osmosis Machines",
+      "description": "دستگاه‌های اسمز معکوس (RO) در چند مدل (فرهان افراز).",
+      "category": "Machinery"
+    },
+    {
+      "name": "RFID Sheep Sorter",
+      "description": "دستگاه سورتر گوسفند با RFID برای مدیریت دام (فرهان افراز).",
+      "category": "Livestock"
+    },
+    {
+      "name": "Agriculture Management Software",
+      "description": "نرم‌افزار مدیریت کشاورزی برای پایش آبیاری، کنترل آفات، ردیابی ماشین‌آلات و رشد محصول (فرهان افراز).",
+      "category": "Software"
+    },
+    {
+      "name": "Greenhouse Irrigation System",
+      "description": "سیستم آبیاری گلخانه برای نهالستان‌های پسته (فرهان افراز).",
+      "category": "Agriculture"
+    },
+    {
+      "name": "Parallel Irrigation Pump System",
+      "description": "سیستم پمپ‌های موازی آبیاری برای کشاورزی (فرهان افراز).",
+      "category": "Agriculture"
+    },
+    {
+      "name": "Space-Frame Structure",
+      "description": "تأمین بیش از ۱۲۰٬۰۰۰ قطعه برای یکی از بزرگ‌ترین سازه‌های فضاکار ایران در منطقه‌ی ویژه‌ی اقتصادی رفسنجان (فرهان افراز).",
+      "category": "Manufacturing"
+    },
+    {
+      "name": "Flatbed Trailer & Tipper Production Line",
+      "description": "خط تولید تریلی کفی و کمپرسی: نقشه‌های کامل ساخت، طراحی فیکسچرها و ایستگاه‌های جوش، سندبلاست، رنگ و مونتاژ، و تأمین تجهیزات (فرهان افراز).",
+      "category": "Production Line"
+    },
+    {
+      "name": "Soil & Climate Sensors",
+      "description": "حسگرهای خاک و اقلیم مبتنی بر IoT برای جمع‌آوری داده با ارتباط سیم‌کارتی (فرهان افراز).",
+      "category": "IoT"
+    },
+    {
+      "name": "Process Fluid Reactors",
+      "description": "طراحی و اجرای راکتورهای گرمایش و سرمایش سیال فرایندی (کارخانه کود کیمیا یادگار هزار).",
+      "category": "Process"
+    },
+    {
+      "name": "Cyclones & Dust Collectors",
+      "description": "طراحی سیکلون و غبارگیر برای جمع‌آوری ذرات (کارخانه کود کیمیا یادگار هزار).",
+      "category": "Process"
+    },
+    {
+      "name": "Bag & Gallon Filling Machines",
+      "description": "طراحی و ساخت دستگاه‌های پرکن کیسه و گالن (کارخانه کود کیمیا یادگار هزار).",
+      "category": "Machinery"
+    },
+    {
+      "name": "Screw Conveyors",
+      "description": "محاسبات اولیه و طراحی نقاله‌های حلزونی و پیگیری خرید آن‌ها (کارخانه کود کیمیا یادگار هزار).",
+      "category": "Machinery"
+    },
+    {
+      "name": "Fertilizer Plant Layout",
+      "description": "طراحی چیدمان کامل خط تولید، شامل جانمایی ماشین‌آلات و برق، آب و گاز (کارخانه کود کیمیا یادگار هزار).",
+      "category": "Production Line"
+    },
+    {
+      "name": "Evaporator System",
+      "description": "طراحی کامل یک سیستم اواپراتور که ساخته نشد (کارخانه کود کیمیا یادگار هزار).",
+      "category": "Process"
+    },
+    {
+      "name": "Spooler Machine",
+      "description": "برنامه‌ی PLC و HMI برای خودکارسازی قرقره‌پیچی (دنده‌کار کرمان).",
+      "category": "Automation"
+    },
+    {
+      "name": "Twister Machine",
+      "description": "برنامه‌نویسی سیستم کنترل ماشین Twister برای تاباندن یکنواخت سیم (دنده‌کار و زرکابل کرمان).",
+      "category": "Automation"
+    },
+    {
+      "name": "Buncher Machine",
+      "description": "منطق اتوماسیون برای بهینه‌کردن چرخه‌ی بانچ سیم (دنده‌کار کرمان).",
+      "category": "Automation"
+    },
+    {
+      "name": "Wire Coiling Machine",
+      "description": "طراحی HMI و توالی کنترل برای کویل‌کردن خودکار سیم (دنده‌کار کرمان).",
+      "category": "Automation"
+    },
+    {
+      "name": "Medium Drawing Machine",
+      "description": "برنامه‌ی PLC برای کنترل دقیق سرعت و کشش در کشش سیم (دنده‌کار کرمان).",
+      "category": "Automation"
+    },
+    {
+      "name": "Continuous Fruit Dryer",
+      "description": "مشاوره‌ی اتوماسیون خشک‌کن پیوسته‌ی میوه با نوار نقاله (ویستا شهد).",
+      "category": "Automation"
+    },
+    {
+      "name": "Custom Survey UAVs",
+      "description": "طراحی و ساخت پهپادهای سفارشی برای تصویربرداری و نقشه‌برداری (آسمان صنعت یسنا پارس).",
+      "category": "UAV"
+    },
+    {
+      "name": "UAV Photogrammetry",
+      "description": "خدمات فتوگرامتری و نقشه‌برداری هوایی با پهپاد (آسمان صنعت یسنا پارس).",
+      "category": "UAV"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "username": "mohammadnaghashhosseini",
+  "name": "سید محمد نقاش حسینی",
+  "headline": "مشاور امنیت و مهندس نرم‌افزار",
+  "avatar": "/img/members/mohammadnaghashhosseini.jpg",
+  "bio": "مهندس نرم‌افزار و متخصص بک‌اند با بیش از یک دهه تجربه در معماری نرم‌افزار، توسعه بک‌اند و طراحی سیستم‌های امن.",
+  "email": "hoseiny.69@gmail.com",
+  "collaboration_status": "open",
+  "languages": ["فارسی", "انگلیسی"],
+  "skills": [".NET", "Go", "PHP", "Python", "Bash", "DevOps", "Backend", "Security Analysis"],
+  "social_links": {
+    "linkedin": "https://www.linkedin.com/in/sayed-muhammad-naghash-husayni/",
+    "instagram": "https://www.instagram.com/full_stack_developer"
+  },
+  "experience": [
+    {
+      "company": "فریلنس",
+      "role": "مهندس امنیت مستقل",
+      "activities": [
+        "ارزیابی امنیتی و تست نفوذ مجاز برای وب‌اپلیکیشن‌ها و APIها",
+        "تحلیل آسیب‌پذیری و ارائه گزارش فنی همراه با راهکار رفع",
+        "سخت‌سازی سرورهای لینوکس و امنیت Docker و CI/CD"
+      ],
+      "from": "2026",
+      "to": null
+    },
+    {
+      "company": "امن‌پرداز",
+      "role": "مدیر پروژه، مهندس نرم‌افزار و مشاور امنیت",
+      "activities": [
+        "طراحی و نگهداری سیستم‌های بک‌اند با .NET، Node.js، Laravel، MongoDB و Redis",
+        "بررسی گزارش‌های امنیتی و ارزیابی مداوم آسیب‌پذیری",
+        "مشاوره و آموزش در حوزه امنیت"
+      ],
+      "from": "2020",
+      "to": "2026"
+    },
+    {
+      "company": "کارآفرینان بلند آوازه",
+      "role": "مدیر فنی موقت",
+      "activities": [
+        "مدیریت توسعه اپلیکیشن، خرید نرم‌افزار و سخت‌افزار و تحقیق و توسعه",
+        "یکپارچه‌سازی با سرویس‌های SOAP و توسعه اپلیکیشن‌های مدیریتی بک‌اند",
+        "کسب مقام دوم Silkroad Startup 2018 با پلتفرم تبلیغاتی ایران‌اد"
+      ],
+      "from": "2018",
+      "to": "2020"
+    },
+    {
+      "company": "جامعه توسعه‌دهندگان DevTalks",
+      "role": "موسس",
+      "from": "2018",
+      "to": null
+    },
+    {
+      "company": "کارآفرینان بلند آوازه",
+      "role": "مدیر پروژه",
+      "activities": [
+        "هدایت پروژه‌های شرکت در کنار تیم توسعه",
+        "مدیریت فرایند اسکرام و اسپرینت‌ها"
+      ],
+      "from": "2017",
+      "to": "2020"
+    },
+    {
+      "company": "کارآفرینان بلند آوازه",
+      "role": "توسعه‌دهنده ارشد بک‌اند PHP و مدیر سرور",
+      "activities": [
+        "توسعه با Laravel و MongoDB",
+        "ساخت سیستم اعلان و پخش پیام بلادرنگ با Node.js و socket.io",
+        "توسعه وب‌سرویس‌های SOAP"
+      ],
+      "from": "2016",
+      "to": "2020"
+    },
+    {
+      "company": "کارآفرینان بلند آوازه",
+      "role": "مهندس DevOps (جونیور)",
+      "activities": [
+        "استقرار ماشین‌های مجازی و خودکارسازی مدیریت سرور با Bash",
+        "راه‌اندازی CI/CD و استقرار برنامه‌ها در محیط‌های توسعه، تست و تولید"
+      ],
+      "from": "2016",
+      "to": "2017"
+    },
+    {
+      "company": "سماتوس",
+      "role": "توسعه‌دهنده بک‌اند PHP و iOS",
+      "activities": [
+        "توسعه وب‌سرویس‌ها، ماژول‌ها و پلاگین‌های فریم‌ورک",
+        "ساخت اپلیکیشن چندزبانه iOS و اتصال آن به وب‌سرویس‌های PHP"
+      ],
+      "from": "2015",
+      "to": "2016"
+    },
+    {
+      "company": "نویان",
+      "role": "عضو هیئت‌مدیره و سرپرست تیم توسعه وب",
+      "activities": [
+        "کار روی پروژه‌های نرم‌افزاری جدید و برنامه‌نویسی وب با PHP، jQuery، جاوااسکریپت و CSS",
+        "کسب مقام دوم مسابقات آپا شریف ۱۳۹۱ در گروه امنیتی نویان",
+        "مشارکت در ترجمه کتاب Beginning VB.NET از انتشارات Wrox در سال ۲۰۱۲"
+      ],
+      "from": "2012",
+      "to": "2015"
+    },
+    {
+      "company": "بنیاد نرم‌افزارهای آزاد کرمان (KLUG)",
+      "role": "موسس",
+      "from": "2011",
+      "to": null
+    }
+  ],
+  "education": [
+    {
+      "degree": "کارشناسی مهندسی کامپیوتر",
+      "institution": "دانشگاه آزاد اسلامی",
+      "from": "2008",
+      "to": "2012"
+    }
+  ],
+  "projects": [
+    {
+      "name": "IranAd",
+      "description": "سامانه خودکار مدیریت تبلیغات آنلاین با پشتیبانی از بنر کلیکی و زمانی، تبلیغات متنی و تبلیغات محیطی، ساخته‌شده با Laravel. مقام دوم Silkroad Startup 2018.",
+      "category": "Web"
+    },
+    {
+      "name": "PilaPet",
+      "description": "شبکه اجتماعی شبیه اینستاگرام برای پیدا کردن دوست، کلینیک و فروشگاه برای حیوانات خانگی، با دیوار فروش و تبلیغات ویژه.",
+      "category": "Social"
+    },
+    {
+      "name": "IPFS File Transfer Platform",
+      "description": "پلتفرم انتقال فایل بر بستر شبکه غیرمتمرکز IPFS.",
+      "category": "Distributed Systems"
+    },
+    {
+      "name": "Streaming CMS",
+      "description": "نرم‌افزار مدیریت محتوای استریمینگ بر بستر .NET.",
+      "category": "Backend"
+    },
+    {
+      "name": "salamati24",
+      "description": "مشاور پروژه و منتور تیم، آموزش Git و مشارکت در بخشی از توسعه."
+    },
+    {
+      "name": "Atna",
+      "description": "سامانه ارزیابی آنلاین وزارت بهداشت ایران.",
+      "category": "Web"
+    },
+    {
+      "name": "RAD",
+      "description": "پورتال بزرگ رتبه‌بندی دانشگاه‌های علوم پزشکی بر پایه PHP.",
+      "category": "Web"
+    },
+    {
+      "name": "Managers Service System",
+      "description": "اپلیکیشن اندروید و iOS سامانه خدمات مدیران، ساخته‌شده با Ionic.",
+      "category": "Mobile"
+    },
+    {
+      "name": "Mashhad Official Experts",
+      "description": "وب‌سایت رسمی کارشناسان رسمی مشهد.",
+      "category": "Web"
+    },
+    {
+      "name": "Online Razavi TV",
+      "description": "اپلیکیشن پخش آنلاین از حرم امام رضا (ع) همراه با صوت و مستندات.",
+      "category": "Media"
+    }
+  ]
+}

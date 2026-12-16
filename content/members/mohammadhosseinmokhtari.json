@@ -1,0 +1,93 @@
+{
+  "username": "mohammadhosseinmokhtari",
+  "name": "محمد حسین مختاری",
+  "headline": "مهندس کامپیوتر | توسعه‌دهنده هوش مصنوعی و واقعیت مجازی",
+  "avatar": "/img/members/mohammadhosseinmokhtari.jpg",
+  "bio": "مهندس کامپیوتر از دانشگاه شهید باهنر کرمان هستم. در حوزه‌های هوش مصنوعی، توسعه اپلیکیشن موبایل و واقعیت مجازی فعالیت می‌کنم و علاقه‌مندم فناوری را به راهکارهای کاربردی تبدیل کنم.",
+  "collaboration_status": "open",
+  "languages": [
+    "فارسی",
+    "انگلیسی"
+  ],
+  "skills": [
+    "Python",
+    "Android Development",
+    "Kotlin",
+    "Java",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Unity",
+    "Virtual Reality"
+  ],
+  "social_links": {
+    "website": "http://mokhtary-tech.ir"
+  },
+  "experience": [
+    {
+      "company": "آینده‌نگر",
+      "role": "مدیر تحقیق و توسعه",
+      "activities": [
+        "برنامه‌نویسی و توسعه پروژه‌های هوش مصنوعی",
+        "تدریس و تدوین دوره‌های هوش مصنوعی کاربردی"
+      ],
+      "from": "2022",
+      "to": "2025"
+    },
+    {
+      "company": "خانه خلاق و نوآوری فرامهارت",
+      "role": "برنامه‌نویس موبایل و مسئول واقعیت مجازی",
+      "activities": [
+        "توسعه اپلیکیشن‌های موبایل",
+        "برگزاری دوره تخصصی واقعیت مجازی"
+      ],
+      "from": "2019",
+      "to": null
+    },
+    {
+      "company": "کیهان رباتیک",
+      "role": "متخصص هوش مصنوعی",
+      "activities": [
+        "برگزاری ورکشاپ‌های هوش مصنوعی کاربردی"
+      ],
+      "from": "2024",
+      "to": "2025"
+    },
+    {
+      "company": "موازی‌پرداز کریمان",
+      "role": "توسعه‌دهنده نرم‌افزار و هوش مصنوعی",
+      "activities": [
+        "توسعه اپلیکیشن موبایل",
+        "تولید ویدیو با هوش مصنوعی",
+        "پیاده‌سازی پروژه‌های واقعیت مجازی"
+      ],
+      "from": "2019",
+      "to": null
+    }
+  ],
+  "education": [
+    {
+      "degree": "کارشناسی مهندسی کامپیوتر",
+      "institution": "دانشگاه شهید باهنر کرمان"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Dialectic",
+      "description": "توسعه اپلیکیشن دیالکتیک با همکاری شرکت موازی‌پرداز کریمان.",
+      "url": "http://mokhtary-tech.ir/p/35/اپلیکیشن-دیالکتیک/",
+      "category": "Mobile"
+    },
+    {
+      "name": "Hefziat",
+      "description": "توسعه اپلیکیشن حفظیت.",
+      "url": "http://mokhtary-tech.ir/p/34/اپلیکیشن-حفظیت/",
+      "category": "Mobile"
+    },
+    {
+      "name": "AI Parenting Video",
+      "description": "ساخت ویدیوی هوش مصنوعی با موضوع تربیت فرزند برای اپلیکیشن دیالکتیک.",
+      "url": "http://mokhtary-tech.ir/p/41/ساخت-ویدیو-هوش-مصنوعی-تربیت-فرزند/",
+      "category": "AI"
+    }
+  ]
+}
