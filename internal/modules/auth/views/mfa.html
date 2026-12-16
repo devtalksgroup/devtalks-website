@@ -1,0 +1,25 @@
+{{define "content"}}<div class="auth-card">
+  <a class="brand" href="/" aria-label="{{.Site.Name}}">
+    {{if .Site.Logo}}<img class="brand-logo" src="{{.Site.Logo}}" alt="">{{else}}<span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>{{end}}
+    <span class="brand-text"><span class="brand-name">{{.Site.Name}}</span><span class="brand-sub">KERMAN DEVELOPERS</span></span>
+  </a>
+  <span class="kicker">two-factor</span>
+  <h1>تأیید دومرحله‌ای</h1>
+  <p class="auth-sub">کد برنامه احراز هویت یا کد بازیابی را وارد کن.</p>
+  {{if .Error}}<div class="auth-error" role="alert" style="margin-top:16px"><i data-icon="alert-circle" class="icon-sm"></i><span>{{.Error}}</span></div>{{end}}
+  <form hx-boost="false" class="auth-form" method="post">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <div class="auth-field">
+      <label for="code">کد تأیید</label>
+      <div class="auth-input">
+        <i data-icon="shield"></i>
+        <input id="code" class="ltr" name="code" autocomplete="one-time-code" maxlength="24" required placeholder="••••••">
+      </div>
+    </div>
+    <button class="btn primary block" name="action" value="verify" type="submit">تأیید ورود <i data-icon="arrow-left" class="icon-sm"></i></button>
+  </form>
+  <form hx-boost="false" class="auth-form" method="post" style="margin-top:0">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <button class="btn ghost block" name="action" value="cancel" type="submit">لغو ورود</button>
+  </form>
+</div>{{end}}

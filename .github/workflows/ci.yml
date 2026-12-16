@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate SQL queries and assets
+        run: |
+          make assets
+          make generate
+          go mod tidy
+      - name: Test and vet
+        run: |
+          go test -race -count=1 ./...
+          go vet ./...
+      - name: Build binary
+        run: CGO_ENABLED=0 go build -trimpath -o /tmp/community ./cmd/server
+      - name: Build container
+        run: docker build -t community:ci .
+      - name: Container smoke test
+        run: |
+          docker run -d --name community-ci -p 127.0.0.1:8080:8080 community:ci
+          trap 'docker logs community-ci; docker rm -f community-ci' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/healthz; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/healthz
+          curl -fsS http://127.0.0.1:8080/ > /tmp/home.html
+          grep -q 'KERMAN DEVELOPERS' /tmp/home.html
+          curl -fsS http://127.0.0.1:8080/static/htmx.min.js > /dev/null
+          curl -fsS http://127.0.0.1:8080/static/css/style.css > /dev/null
+          curl -fsS http://127.0.0.1:8080/static/css/site.css > /dev/null
+          curl -fsS http://127.0.0.1:8080/static/js/site-ui.js > /dev/null
+          curl -fsS http://127.0.0.1:8080/static/fonts/Vazirmatn-arabic.woff2 > /dev/null

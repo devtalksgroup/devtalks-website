@@ -1,0 +1,66 @@
+{{define "content"}}
+  <section class="page-hero">
+    <div class="site-wrap page-hero-inner">
+      <div>
+        <span class="kicker">events / come as you are</span>
+        <h1>رویدادها؛ بهانه‌ای برای<br><span class="grad">دور هم بودن</span> و یاد گرفتن.</h1>
+        <p class="site-sub">نشست‌ها، کارگاه‌ها و رویدادهای گذشته و آینده؛ زمان‌ها به وقت ایران هستند. جزئیات برای همه آزاد است و برای ثبت‌نام باید عضو انجمن باشی.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section compact" style="padding-top:8px">
+    <div class="site-wrap">
+      <form class="site-toolbar" method="get" action="/events">
+        <div class="site-search">
+          <i data-icon="search"></i>
+          <input name="q" value="{{.Data.Query}}" placeholder="عنوان یا محل رویداد…" aria-label="جستجو در رویدادها">
+        </div>
+        <select name="period" aria-label="بازه زمانی" style="height:34px;border:1px solid var(--border);border-radius:9px;background:var(--panel-2);color:var(--text);font-size:11.5px;padding:0 10px">
+          <option value="upcoming" {{if eq .Data.Period "upcoming"}}selected{{end}}>پیش‌رو</option>
+          <option value="past" {{if eq .Data.Period "past"}}selected{{end}}>گذشته</option>
+          <option value="all" {{if eq .Data.Period "all"}}selected{{end}}>همه</option>
+        </select>
+        <select name="format" aria-label="نوع رویداد" style="height:34px;border:1px solid var(--border);border-radius:9px;background:var(--panel-2);color:var(--text);font-size:11.5px;padding:0 10px">
+          <option value="">همهٔ انواع</option>
+          <option value="in-person" {{if eq .Data.Format "in-person"}}selected{{end}}>حضوری</option>
+          <option value="online" {{if eq .Data.Format "online"}}selected{{end}}>آنلاین</option>
+          <option value="hybrid" {{if eq .Data.Format "hybrid"}}selected{{end}}>ترکیبی</option>
+        </select>
+        <button class="btn sm primary" type="submit">جست‌وجو</button>
+      </form>
+
+      <div class="site-event-grid">
+        {{range .Data.Items}}
+        <article class="site-event-card" data-reveal>
+          {{if .Details.CoverID}}<img class="catalog-cover" src="/library/{{.Details.CoverID}}/file" alt="" loading="lazy">{{end}}
+          <div class="site-event-top">
+            <div class="site-datebox">
+              <b>{{slice .Start 8 10}}</b>
+              <span>{{if eq (slice .Start 5 7) "01"}}ژانویه{{else if eq (slice .Start 5 7) "02"}}فوریه{{else if eq (slice .Start 5 7) "03"}}مارس{{else if eq (slice .Start 5 7) "04"}}آوریل{{else if eq (slice .Start 5 7) "05"}}مه{{else if eq (slice .Start 5 7) "06"}}ژوئن{{else if eq (slice .Start 5 7) "07"}}ژوئیه{{else if eq (slice .Start 5 7) "08"}}اوت{{else if eq (slice .Start 5 7) "09"}}سپتامبر{{else if eq (slice .Start 5 7) "10"}}اکتبر{{else if eq (slice .Start 5 7) "11"}}نوامبر{{else}}دسامبر{{end}}</span>
+            </div>
+            <div class="site-event-top-main">
+              <div class="site-event-status">
+                {{if eq .Status "completed"}}<span class="badge">برگزار شده</span>{{else if eq .Status "cancelled"}}<span class="badge orange">لغو شده</span>{{else if .Open}}<span class="badge green"><span class="dot"></span> ثبت‌نام باز</span>{{else}}<span class="badge">ثبت‌نام بسته</span>{{end}}
+                {{if eq .Details.Format "online"}}<span class="badge green"><i data-icon="globe" class="icon-xs"></i> آنلاین</span>{{else if eq .Details.Format "hybrid"}}<span class="badge accent">ترکیبی</span>{{else}}<span class="badge orange"><i data-icon="map-pin" class="icon-xs"></i> حضوری</span>{{end}}
+              </div>
+              <h3><a href="/events/{{.ID}}">{{.Title}}</a></h3>
+            </div>
+          </div>
+          <p class="site-event-desc">{{.Summary}}</p>
+          <div class="site-event-meta">
+            <span><i data-icon="clock"></i> <bdi>{{.Start}}</bdi></span>
+            <span><i data-icon="map-pin"></i> {{.Venue}}</span>
+            <span><i data-icon="users"></i> {{.Registered}} از {{.Capacity}} نفر</span>
+          </div>
+          <div class="site-event-foot"><span class="who">جزئیات و ثبت‌نام</span><a class="btn primary" href="/events/{{.ID}}">مشاهده <i data-icon="arrow-left" class="icon-xs"></i></a></div>
+        </article>
+        {{else}}
+        <div class="empty-state">رویدادی مطابق فیلترها وجود ندارد.</div>
+        {{end}}
+      </div>
+
+      <nav class="pagination section" aria-label="صفحات رویدادها">{{if .Data.Prev}}<a class="btn ghost sm" href="{{.Data.Prev}}">قبلی</a>{{end}}<span class="meta">صفحه {{.Data.Page}}</span>{{if .Data.Next}}<a class="btn ghost sm" href="{{.Data.Next}}">بعدی</a>{{end}}</nav>
+    </div>
+  </section>
+{{end}}

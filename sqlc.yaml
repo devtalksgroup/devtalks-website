@@ -1,0 +1,16 @@
+version: "2"
+sql:
+  - engine: sqlite
+    schema: migrations
+    queries: internal/modules/projects/queries.sql
+    gen:
+      go:
+        package: db
+        out: internal/modules/projects/db
+  - engine: sqlite
+    schema: migrations
+    queries: internal/modules/blog/queries.sql
+    gen:
+      go:
+        package: db
+        out: internal/modules/blog/db

@@ -1,0 +1,105 @@
+{{define "content"}}<div class="content-main">
+  <div class="site-wrap">
+    <article>
+      <span class="kicker">رویداد انجمن</span>
+      {{if .Data.Details.CoverID}}<img src="/library/{{.Data.Details.CoverID}}/file" class="event-image" alt="" style="margin-top:18px">{{end}}
+      <div class="site-event-status" style="margin-top:16px">
+        {{if eq .Data.Details.Format "online"}}<span class="badge green"><i data-icon="globe" class="icon-xs"></i> آنلاین</span>{{else if eq .Data.Details.Format "hybrid"}}<span class="badge accent">ترکیبی</span>{{else}}<span class="badge orange"><i data-icon="map-pin" class="icon-xs"></i> حضوری</span>{{end}}
+        {{if eq .Data.Status "completed"}}<span class="badge">برگزار شده</span>{{else if eq .Data.Status "cancelled"}}<span class="badge orange">لغو شده</span>{{end}}
+      </div>
+      <h1 style="margin-top:10px;font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.45">{{.Data.Title}}</h1>
+      <p style="color:var(--text-2);font-size:15px;line-height:2;margin-top:8px;max-width:72ch">{{.Data.Summary}}</p>
+      {{if .Data.Details.OnlineURL}}<div class="actions"><a class="btn ghost" href="{{.Data.Details.OnlineURL}}" rel="noopener noreferrer"><i data-icon="video" class="icon-sm"></i> ورود به جلسه آنلاین</a></div>{{end}}
+
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:22px;align-items:start">
+        <div class="card"><strong>زمان</strong><p class="meta" style="margin-top:4px">از <bdi>{{.Data.Start}}</bdi> تا <bdi>{{.Data.End}}</bdi> (به وقت ایران)</p></div>
+        <div class="card"><strong>محل</strong><p class="meta" style="margin-top:4px">{{.Data.Venue}}</p></div>
+        <div class="card"><strong>ظرفیت</strong><p class="meta" style="margin-top:4px">{{.Data.Registered}} از {{.Data.Capacity}} نفر</p></div>
+      </div>
+
+      <div style="margin-top:20px">
+        {{if eq .Data.Status "cancelled"}}<p class="alert">رویداد لغو شده است.</p>
+        {{else if eq .Data.Status "completed"}}<span class="tag">برگزار شده</span>
+        {{else if eq .Data.MyStatus "registered"}}<span class="tag green">ثبت‌نام شما انجام شده است</span>
+          {{if .Data.CanCancel}}<form hx-boost="false" method="post" action="/events/{{.Data.ID}}/cancel" class="actions"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn ghost" type="submit">انصراف از ثبت‌نام</button></form>{{end}}
+          {{if .Data.HasPhone}}<form hx-boost="false" method="post" action="/events/{{.Data.ID}}/sms-consent" class="actions"><input type="hidden" name="csrf" value="{{.CSRF}}"><button name="consent" value="{{if .Data.SMSOptIn}}0{{else}}1{{end}}" class="btn ghost sm" type="submit">{{if .Data.SMSOptIn}}لغو یادآوری پیامکی{{else}}دریافت یادآوری پیامکی (اختیاری){{end}}</button></form>{{end}}
+        {{else if eq .Data.MyStatus "attended"}}<span class="tag green">حضور شما ثبت شد</span>
+        {{else if .Data.Waiting}}<span class="tag">در فهرست انتظار هستید</span>
+          <form hx-boost="false" method="post" action="/events/{{.Data.ID}}/waitlist/leave" class="actions"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn ghost" type="submit">خروج از فهرست انتظار</button></form>
+        {{else if .Data.Open}}
+          {{if .User.ID}}<form hx-boost="false" method="post" action="/events/{{.Data.ID}}/register"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn primary" type="submit">ثبت‌نام در رویداد <i data-icon="arrow-left" class="icon-sm"></i></button></form>
+          {{else}}<a class="btn primary" href="/login">ورود برای ثبت‌نام <i data-icon="arrow-left" class="icon-sm"></i></a>{{end}}
+        {{else if .Data.CanWait}}
+          {{if .User.ID}}<form hx-boost="false" method="post" action="/events/{{.Data.ID}}/waitlist"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn primary" type="submit">عضویت در فهرست انتظار</button></form>
+          {{else}}<a class="btn ghost" href="/login">ورود برای فهرست انتظار</a>{{end}}
+        {{else}}<span class="tag">ثبت‌نام بسته است</span>{{end}}
+        {{if and (eq .Data.Status "published") (eq .Data.MyStatus "registered")}}<div class="actions"><a class="btn ghost" href="/events/{{.Data.ID}}/ticket"><i data-icon="ticket" class="icon-sm"></i> دریافت بلیت</a></div>{{end}}
+        {{if and (eq .Data.Status "completed") (eq .Data.MyStatus "attended")}}<div class="actions"><a class="btn ghost" href="/events/{{.Data.ID}}/certificate"><i data-icon="award" class="icon-sm"></i> گواهی حضور</a></div>{{end}}
+      </div>
+
+      <section class="markdown" style="max-width:780px;margin:28px auto 0">{{.Data.HTML}}</section>
+    </article>
+
+    {{if .Data.Program.Speakers}}
+    <section style="margin-top:44px">
+      <h2 class="site-h2" style="font-size:26px">سخنرانان</h2>
+      <div class="grid" style="margin-top:16px">
+        {{range .Data.Program.Speakers}}
+        <article class="card">
+          <h3>{{.Name}}</h3>
+          <p class="meta">{{.Headline}}</p>
+          <p class="muted" style="margin-top:8px">{{.Bio}}</p>
+          {{if .Username}}<a class="site-link" href="/members/{{.Username}}" style="margin-top:8px">پروفایل عضو <i data-icon="arrow-left"></i></a>{{end}}
+        </article>
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+
+    {{if .Data.Program.Agenda}}
+    <section class="card" style="margin-top:36px">
+      <h2>برنامهٔ زمانی</h2>
+      {{range .Data.Program.Agenda}}
+      <article style="padding:12px 0;border-bottom:1px solid var(--border-soft)">
+        <p class="meta">{{.Start}} — {{.End}}</p>
+        <h3 style="margin-top:4px">{{.Title}}</h3>
+        <p class="muted">{{.Speaker}} · {{.Description}}</p>
+      </article>
+      {{end}}
+    </section>
+    {{end}}
+
+    {{if .Data.Program.Resources}}
+    <section class="card" style="margin-top:36px">
+      <h2>منابع رویداد</h2>
+      {{range .Data.Program.Resources}}<p><a href="{{.URL}}" rel="noopener noreferrer">{{.Title}}</a></p>{{end}}
+    </section>
+    {{end}}
+
+    {{if and (eq .Data.Status "completed") (eq .Data.MyStatus "attended")}}
+    <section class="card" style="margin-top:36px;max-width:640px">
+      <h2>بازخورد رویداد</h2>
+      <form hx-boost="false" class="form-grid" method="post" action="/events/{{.Data.ID}}/feedback">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <label>امتیاز از ۵<input name="rating" type="number" min="1" max="5" value="{{if .Data.Program.MyRating}}{{.Data.Program.MyRating}}{{else}}5{{end}}" required></label>
+        <label>نظر شما<textarea name="body">{{.Data.Program.MyFeedback}}</textarea></label>
+        <button class="btn primary" type="submit">ثبت بازخورد</button>
+      </form>
+    </section>
+    {{end}}
+
+    {{if .Data.Gallery}}
+    <section style="margin-top:44px">
+      <h2 class="site-h2" style="font-size:26px">گالری رویداد</h2>
+      <div class="gallery" style="margin-top:16px">
+        {{range .Data.Gallery}}
+        <figure class="card" style="padding:12px">
+          <a hx-boost="false" href="/media/{{.Filename}}"><img src="/media/{{.Filename}}" alt="{{.Caption}}" loading="lazy"></a>
+          <figcaption class="meta" style="margin-top:8px">{{.Caption}}</figcaption>
+        </figure>
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+  </div>
+</div>{{end}}

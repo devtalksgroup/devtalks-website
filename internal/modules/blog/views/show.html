@@ -1,0 +1,54 @@
+{{define "content"}}<div class="content-main">
+  <div class="site-wrap content-wrap">
+    <article>
+      <div class="article-hero">
+        <span class="kicker">مقالهٔ انجمن</span>
+        <h1 style="margin-top:12px;font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.5">{{.Data.Title}}</h1>
+        {{if .Data.CategoryName}}<span class="tag" style="margin-top:10px">{{.Data.CategoryName}}</span>{{end}}
+        <p class="meta" style="margin-top:12px">نویسنده: <a href="/members/{{.Data.Username}}">{{.Data.Username}}</a></p>
+        <p style="color:var(--text-2);font-size:15px;line-height:2;margin-top:8px;max-width:72ch">{{.Data.Summary}}</p>
+        {{if .Data.ExternalURL}}<div class="actions"><a class="btn ghost" href="{{.Data.ExternalURL}}" rel="nofollow noopener noreferrer">منبع مقاله <i data-icon="external-link" class="icon-sm"></i></a></div>{{end}}
+      </div>
+
+      <section class="markdown" style="max-width:780px;margin:26px auto 0">{{.Data.HTML}}</section>
+
+      <div class="actions" style="margin-top:26px">
+        {{range .Data.Tags}}<a class="tag" href="/blog?tag={{.}}">{{.}}</a>{{end}}
+      </div>
+      <div class="actions">
+        <span class="meta"><i data-icon="heart" class="icon-sm"></i> {{.Data.ReactionCount}} پسند</span>
+        {{if .User.ID}}
+        <form hx-boost="false" method="post" action="/blog/{{.Data.ID}}/react"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn ghost sm" type="submit">{{if .Data.Reacted}}لغو پسند{{else}}پسندیدن{{end}}</button></form>
+        <form hx-boost="false" method="post" action="/blog/{{.Data.ID}}/bookmark"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn ghost sm" type="submit">{{if .Data.Bookmarked}}حذف از ذخیره‌ها{{else}}ذخیره مقاله{{end}}</button></form>
+        {{else}}
+        <a class="btn ghost sm" href="/login">برای پسندیدن و ذخیره وارد شو</a>
+        {{end}}
+      </div>
+    </article>
+
+    <section style="max-width:780px;margin:44px auto 0">
+      <h2 class="site-h2" style="font-size:24px">نظرات</h2>
+      {{if .Error}}<div class="alert" role="status" style="margin-top:14px">{{.Error}}</div>{{end}}
+      {{if .User.ID}}
+      <form hx-boost="false" class="card form-grid" method="post" action="/blog/{{.Data.ID}}/comment" style="margin-top:16px">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <label>نظر شما<textarea name="body" required maxlength="3000"></textarea></label>
+        <p class="muted" style="font-size:12px">نظرات پس از بررسی منتشر می‌شوند.</p>
+        <button class="btn primary" type="submit">ارسال نظر</button>
+      </form>
+      {{else}}
+      <p style="margin-top:14px">برای ثبت نظر <a class="site-link" href="/login">وارد شوید</a>.</p>
+      {{end}}
+      <div class="stack" style="margin-top:18px">
+        {{range .Data.Comments}}
+        <article class="card">
+          <strong>{{.Username}}</strong>
+          <p class="prose muted" style="margin-top:6px">{{.Body}}</p>
+        </article>
+        {{else}}
+        <p class="empty">هنوز نظری منتشر نشده است.</p>
+        {{end}}
+      </div>
+    </section>
+  </div>
+</div>{{end}}

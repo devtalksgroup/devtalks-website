@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" style="--accent:{{.Site.Accent}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{if .Panel}}<meta name="robots" content="noindex,nofollow">{{end}}
+<meta name="description" content="{{if .SEO.Description}}{{.SEO.Description}}{{else}}{{.Site.Description}}{{end}}">
+<meta name="theme-color" content="#090d13">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{if .SEO.Title}}{{.SEO.Title}}{{else}}{{.Title}}{{end}} | {{.Site.Name}}">
+<meta property="og:description" content="{{if .SEO.Description}}{{.SEO.Description}}{{else}}{{.Site.Description}}{{end}}">
+<meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false}'>
+<title>{{if .SEO.Title}}{{.SEO.Title}}{{else}}{{.Title}}{{end}} | {{.Site.Name}}</title>
+<script src="/static/js/theme-init.js"></script>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/fonts.css">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/go-bridge.css">
+<link rel="stylesheet" href="/static/css/site.css">
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/js/icons.js" defer></script>
+<script src="/static/js/site-ui.js" defer></script>
+<script src="/static/scanner.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+{{if eq .Panel "auth"}}<body class="auth-body" data-auth-page>
+{{else if .Panel}}<body>
+{{else}}<body class="site-body">
+{{end}}
+<div id="request-notice" class="request-notice" role="alert" hidden></div>
+<a class="skip-link" href="#main">پرش به محتوا</a>
+<div id="nav-progress" class="htmx-indicator" role="status"><span class="sr-only">در حال بارگذاری</span></div>
+<div id="shell"{{if eq .Panel "auth"}} data-body-class="auth-body"{{else if .Panel}} data-body-class=""{{else}} data-body-class="site-body"{{end}} style="--accent:{{.Site.Accent}}" hx-history="false" hx-boost="true" hx-target="#shell" hx-select="#shell" hx-swap="outerHTML" hx-push-url="true" hx-indicator="#nav-progress">
+
+{{if eq .Panel "auth"}}
+<div class="auth-wrap">
+  <aside class="auth-visual">
+    <a class="brand" href="/" aria-label="{{.Site.Name}} — خانه">
+      {{if .Site.Logo}}<img class="brand-logo" src="{{.Site.Logo}}" alt="">{{else}}<span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>{{end}}
+      <span class="brand-text"><span class="brand-name">{{.Site.Name}}</span><span class="brand-sub">KERMAN DEVELOPERS</span></span>
+    </a>
+    <div class="auth-visual-copy">
+      <span class="kicker">Kerman Developers</span>
+      <h2>به جمع ما<br><span class="grad">برگرد.</span></h2>
+      <p>{{.Site.Tagline}} {{.Site.Description}}</p>
+    </div>
+    <div>
+      <div class="auth-visual-note"><i data-icon="shield"></i><span>حساب انجمن کرمان؛ رویدادها، پروژه‌ها و مقالات اعضا در یک فضا.</span></div>
+    </div>
+  </aside>
+  <main class="auth-panel" id="main" tabindex="-1">
+    <a class="auth-back" href="/"><i data-icon="arrow-right" class="icon-sm"></i> بازگشت به وب‌سایت</a>
+    <button class="icon-btn auth-theme" data-theme-toggle aria-label="تغییر تم" title="تغییر تم"></button>
+    {{template "content" .}}
+  </main>
+</div>
+
+{{else if .Panel}}
+<div class="app">
+  <div class="titlebar" data-titlebar>
+    <button class="icon-btn mobile-only" data-sidebar-toggle aria-label="نمایش منو" title="منو"><i data-icon="menu"></i></button>
+    <div class="tb-brand">
+      <a class="brand" href="/" aria-label="{{.Site.Name}} — خانه">
+        {{if .Site.Logo}}<img class="brand-logo" src="{{.Site.Logo}}" alt="">{{else}}<span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>{{end}}
+        <span class="brand-text"><span class="brand-name">{{.Site.Name}}</span><span class="brand-sub">KERMAN DEVELOPERS</span></span>
+      </a>
+    </div>
+    <div class="tb-divider"></div>
+    <a class="cmdk" href="/members" aria-label="جستجو در میان اعضا"><i data-icon="search"></i><span class="cmdk-label">جستجو در جامعه…</span></a>
+    <div class="tb-actions">
+      <a class="icon-btn" href="/" aria-label="وب‌سایت {{.Site.Name}}" title="وب‌سایت"><i data-icon="globe"></i></a>
+      <button class="icon-btn" data-theme-toggle aria-label="تغییر تم" title="تغییر تم"></button>
+      {{if .User.ID}}<a class="tb-avatar" href="/dashboard/profile" aria-label="پروفایل من — {{.User.Username}}" title="{{.User.Username}}">{{slice .User.Username 0 1}}</a>{{end}}
+      <form hx-boost="false" method="post" action="/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="icon-btn" type="submit" aria-label="خروج از حساب" title="خروج"><i data-icon="logout"></i></button></form>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <nav class="activitybar" aria-label="میانبرها">
+      <a class="act-btn" href="/"><i data-icon="home"></i><span class="act-tip">خانه</span></a>
+      <a class="act-btn" href="/members"><i data-icon="users"></i><span class="act-tip">اعضا</span></a>
+      <a class="act-btn" href="/events"><i data-icon="calendar"></i><span class="act-tip">رویدادها</span></a>
+      <a class="act-btn" href="/projects"><i data-icon="package"></i><span class="act-tip">پروژه‌ها</span></a>
+      <a class="act-btn" href="/blog"><i data-icon="book-open"></i><span class="act-tip">مقالات</span></a>
+      <a class="act-btn" href="/dashboard"><i data-icon="user"></i><span class="act-tip">حساب من</span></a>
+      {{if .User.Can "admin.access"}}<a class="act-btn" href="/admin"><i data-icon="shield"></i><span class="act-tip">مدیریت</span></a>{{end}}
+      <span class="act-spacer"></span>
+      {{if .User.ID}}<a class="act-avatar" href="/dashboard/profile" aria-label="پروفایل من">{{slice .User.Username 0 1}}</a>{{end}}
+    </nav>
+
+    <aside class="sidebar" id="sidebar" aria-label="پنل">
+      <div class="side-head">{{if eq .Panel "admin"}}مدیریت انجمن{{else}}حساب کاربری{{end}}<span class="mono" style="margin-inline-start:auto;font-size:9px">{{if eq .Panel "admin"}}admin/{{else}}account/{{end}}</span></div>
+      <div class="side-scroll">
+        <nav class="panel-nav" aria-label="منوی پنل">
+        {{if eq .Panel "admin"}}
+          <a class="tree-file{{if eq .Path "/admin"}} active{{end}}" href="/admin"><i data-icon="grid" class="icon-sm"></i><span class="file-label">نمای کلی</span></a>
+          {{if .User.Can "users.manage"}}<a class="tree-file{{if eq .Path "/admin/users"}} active{{end}}" href="/admin/users"><i data-icon="users" class="icon-sm"></i><span class="file-label">کاربران</span></a>{{end}}
+          {{if eq .User.Role "admin"}}<a class="tree-file{{if eq .Path "/admin/roles"}} active{{end}}" href="/admin/roles"><i data-icon="shield" class="icon-sm"></i><span class="file-label">نقش‌ها و مجوزها</span></a><a class="tree-file{{if eq .Path "/admin/system"}} active{{end}}" href="/admin/system"><i data-icon="server" class="icon-sm"></i><span class="file-label">سیستم و پشتیبان‌گیری</span></a>{{end}}
+          {{if .User.Can "pages.manage"}}<a class="tree-file{{if eq .Path "/admin/pages"}} active{{end}}" href="/admin/pages"><i data-icon="file-text" class="icon-sm"></i><span class="file-label">صفحات و تماس‌ها</span></a><a class="tree-file{{if eq .Path "/admin/appearance"}} active{{end}}" href="/admin/appearance"><i data-icon="sliders" class="icon-sm"></i><span class="file-label">ظاهر و منوها</span></a><a class="tree-file{{if eq .Path "/admin/media"}} active{{end}}" href="/admin/media"><i data-icon="layers" class="icon-sm"></i><span class="file-label">رسانه‌ها</span></a>{{end}}
+          {{if .User.Can "projects.manage"}}<a class="tree-file{{if eq .Path "/admin/projects"}} active{{end}}" href="/admin/projects"><i data-icon="package" class="icon-sm"></i><span class="file-label">پروژه‌ها</span></a>{{end}}
+          {{if .User.Can "posts.manage"}}<a class="tree-file{{if eq .Path "/admin/blog"}} active{{end}}" href="/admin/blog"><i data-icon="book-open" class="icon-sm"></i><span class="file-label">مقالات</span></a>{{end}}
+          {{if .User.Can "events.manage"}}<a class="tree-file{{if eq .Path "/admin/events"}} active{{end}}" href="/admin/events"><i data-icon="calendar" class="icon-sm"></i><span class="file-label">رویدادها</span></a>{{end}}
+          {{if .User.Can "settings.manage"}}<a class="tree-file{{if eq .Path "/admin/settings"}} active{{end}}" href="/admin/settings"><i data-icon="message-square" class="icon-sm"></i><span class="file-label">تنظیمات پیامک</span></a><a class="tree-file{{if eq .Path "/admin/communications"}} active{{end}}" href="/admin/communications"><i data-icon="send" class="icon-sm"></i><span class="file-label">ارتباطات گروهی</span></a>{{if eq .User.Role "admin"}}<a class="tree-file{{if eq .Path "/admin/settings/email"}} active{{end}}" href="/admin/settings/email"><i data-icon="mail" class="icon-sm"></i><span class="file-label">تنظیمات ایمیل</span></a>{{end}}{{end}}
+          {{if .User.Can "audit.read"}}<a class="tree-file{{if eq .Path "/admin/audit"}} active{{end}}" href="/admin/audit"><i data-icon="list" class="icon-sm"></i><span class="file-label">سوابق مدیریت</span></a>{{end}}
+          <a class="tree-file{{if eq .Path "/dashboard"}} active{{end}}" href="/dashboard"><i data-icon="user" class="icon-sm"></i><span class="file-label">پنل کاربری</span></a>
+        {{else}}
+          <a class="tree-file{{if eq .Path "/dashboard"}} active{{end}}" href="/dashboard"><i data-icon="grid" class="icon-sm"></i><span class="file-label">داشبورد</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/profile"}} active{{end}}" href="/dashboard/profile"><i data-icon="user" class="icon-sm"></i><span class="file-label">پروفایل</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/security"}} active{{end}}" href="/dashboard/security"><i data-icon="lock" class="icon-sm"></i><span class="file-label">امنیت حساب</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/communications"}} active{{end}}" href="/dashboard/communications"><i data-icon="bell" class="icon-sm"></i><span class="file-label">تنظیمات ارتباطات</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/media"}} active{{end}}" href="/dashboard/media"><i data-icon="layers" class="icon-sm"></i><span class="file-label">رسانه‌های من</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/projects"}} active{{end}}" href="/dashboard/projects"><i data-icon="package" class="icon-sm"></i><span class="file-label">پروژه‌های من</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/project-collaborations"}} active{{end}}" href="/dashboard/project-collaborations"><i data-icon="users" class="icon-sm"></i><span class="file-label">همکاری‌های من</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/blog"}} active{{end}}" href="/dashboard/blog"><i data-icon="book-open" class="icon-sm"></i><span class="file-label">مقالات من</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/events"}} active{{end}}" href="/dashboard/events"><i data-icon="calendar" class="icon-sm"></i><span class="file-label">ثبت‌نام‌های من</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/blog/bookmarks"}} active{{end}}" href="/dashboard/blog/bookmarks"><i data-icon="star" class="icon-sm"></i><span class="file-label">ذخیره‌ها</span></a>
+          <a class="tree-file{{if eq .Path "/dashboard/notifications"}} active{{end}}" href="/dashboard/notifications"><i data-icon="bell" class="icon-sm"></i><span class="file-label">اعلان‌ها</span></a>
+          {{if .User.Can "admin.access"}}<a class="tree-file" href="/admin"><i data-icon="shield" class="icon-sm"></i><span class="file-label">مدیریت انجمن</span></a>{{end}}
+        {{end}}
+        </nav>
+        <form hx-boost="false" method="post" action="/logout" style="padding:10px"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn ghost block" type="submit"><i data-icon="logout" class="icon-sm"></i> خروج</button></form>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+
+    <main class="editor" id="main" tabindex="-1">
+      <div class="crumbs">
+        <a href="/">{{.Site.Name}}</a><span class="sep"><i data-icon="chevron-left" class="icon-xs"></i></span>
+        <span class="crumb-current"><i data-icon="file-text" class="icon-sm"></i> {{.Title}}</span>
+        <div class="crumbs-actions">
+          <a class="icon-btn" href="/" aria-label="وب‌سایت" title="وب‌سایت"><i data-icon="globe"></i></a>
+        </div>
+      </div>
+      <div class="editor-scroll" id="editorScroll">
+        <div class="page">{{template "content" .}}</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="statusbar">
+    <span class="status-item"><i data-icon="git-branch" class="icon-sm"></i> {{.Site.Name}}</span>
+    {{if .User.ID}}<span class="status-item hide-xs"><i data-icon="user" class="icon-sm"></i> {{.User.Username}}</span>{{end}}
+    {{if eq .Panel "admin"}}<span class="status-item hide-xs">حالت مدیریت</span>{{end}}
+    <span class="status-fill"></span>
+    <button class="status-item" data-theme-toggle aria-label="تغییر تم" title="تغییر تم"></button>
+  </div>
+</div>
+
+{{else}}
+<header class="site-header" data-site-header>
+  <div class="site-wrap nav-wrap">
+    <a class="brand site-brand" href="/" aria-label="{{.Site.Name}} — خانه">
+      {{if .Site.Logo}}<img class="brand-logo" src="{{.Site.Logo}}" alt="">{{else}}<span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>{{end}}
+      <span class="brand-text"><span class="brand-name">{{.Site.Name}}</span><span class="brand-sub">KERMAN DEVELOPERS</span></span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی">
+      <a href="/"{{if eq .Path "/"}} class="active"{{end}}>خانه</a>
+      {{range .Site.Header}}{{if ne .URL "/"}}<a href="{{.URL}}"{{if or (eq $.Path .URL) (hasPrefix $.Path (printf "%s/" .URL))}} class="active"{{end}}>{{.Label}}</a>{{end}}{{end}}
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="تغییر تم" title="تغییر تم"></button>
+      {{if .User.ID}}
+      <a class="nav-user" href="/dashboard"><span class="nav-avatar">{{slice .User.Username 0 1}}</span><span>{{.User.Username}}</span></a>
+      {{if .User.Can "admin.access"}}<a class="btn sm ghost" href="/admin">مدیریت</a>{{end}}
+      <form hx-boost="false" method="post" action="/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="icon-btn" type="submit" aria-label="خروج از حساب" title="خروج"><i data-icon="logout"></i></button></form>
+      {{else}}
+      <a class="btn sm ghost" href="/login">ورود</a>
+      <a class="btn sm primary" href="/register">عضویت</a>
+      {{end}}
+      <button class="nav-burger" data-nav-toggle aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteNav"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<main class="site-main" id="main" tabindex="-1">{{template "content" .}}</main>
+
+<footer class="site-footer">
+  <div class="site-wrap">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <a class="brand" href="/" aria-label="{{.Site.Name}}">
+          {{if .Site.Logo}}<img class="brand-logo" src="{{.Site.Logo}}" alt="">{{else}}<span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="M14.5 6 11 18"/><path d="m16 8 4 4-4 4"/></svg></span>{{end}}
+          <span class="brand-text"><span class="brand-name">{{.Site.Name}}</span><span class="brand-sub">KERMAN DEVELOPERS</span></span>
+        </a>
+        <p>{{.Site.Tagline}} {{.Site.Description}}</p>
+        <div class="site-foot-socials">
+          <a class="icon-btn" href="https://github.com/smae1993/kerman_dev_community" target="_blank" rel="noopener" aria-label="GitHub"><i data-icon="github" class="icon-sm"></i></a>
+          {{if .Site.ContactEmail}}<a class="icon-btn" href="mailto:{{.Site.ContactEmail}}" aria-label="ایمیل"><i data-icon="mail" class="icon-sm"></i></a>{{end}}
+          <a class="icon-btn" href="/contact" aria-label="ارتباط با ما"><i data-icon="send" class="icon-sm"></i></a>
+        </div>
+      </div>
+      <div class="site-foot-col">
+        <h4>community</h4>
+        <a href="/events">رویدادها</a>
+        <a href="/members">اعضا</a>
+        <a href="/projects">پروژه‌ها</a>
+        <a href="/blog">مقالات</a>
+      </div>
+      <div class="site-foot-col">
+        <h4>get started</h4>
+        {{range .Site.Footer}}<a href="{{.URL}}">{{.Label}}</a>{{end}}
+        <a href="/contact">ارتباط با ما</a>
+        <a href="/p/about">دربارهٔ انجمن</a>
+      </div>
+      <div class="site-foot-news">
+        <h4 style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px">newsletter</h4>
+        <p>از حساب کاربری‌ات می‌توانی عضویت در خبرنامه و اطلاع‌رسانی‌ها را مدیریت کنی.</p>
+        {{if .User.ID}}<a class="btn primary" href="/dashboard/communications"><i data-icon="bell" class="icon-sm"></i> تنظیمات ارتباطات</a>{{else}}<a class="btn primary" href="/register"><i data-icon="sparkles" class="icon-sm"></i> ساخت حساب رایگان</a>{{end}}
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <span>{{.Site.Name}}</span><span class="dot-sep">·</span>
+      <span>ساخته‌شده با Go، کنار هم</span>
+      <span class="mono">community v1</span>
+    </div>
+  </div>
+</footer>
+{{end}}
+
+</div>
+</body></html>
