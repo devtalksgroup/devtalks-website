@@ -4,61 +4,68 @@
       <div>
         <span class="kicker">people / behind the code</span>
         <h1>اعضا؛ آدم‌هایی که<br><span class="grad">پشت کدها</span> هستند.</h1>
-        <p class="site-sub">توسعه‌دهندگان کرمان را بر اساس نام، تخصص یا مهارت پیدا کنید.</p>
+        <p class="site-sub">توسعه‌دهندگان کرمان را بر اساس نام، تخصص یا مهارت پیدا کنید و رزومه‌شان را ببینید.</p>
+      </div>
+      <div class="page-hero-side">
+        <div class="hero-mini-stat"><span>عضو</span><b>{{.Data.Total}}</b></div>
+        <div class="hero-mini-stat"><span>آماده همکاری</span><b>{{.Data.Open}}</b></div>
+        <div class="hero-mini-stat"><span>مهارت</span><b>{{.Data.SkillSum}}</b></div>
       </div>
     </div>
   </section>
 
-  <section class="site-section compact" style="padding-top:8px">
+  <section class="site-section compact member-directory" style="padding-top:8px">
     <div class="site-wrap">
-      <form hx-boost="false" class="site-toolbar" method="get" action="/members">
+      <form hx-boost="false" class="site-toolbar" method="get" action="/members" role="search">
         <div class="site-search">
           <i data-icon="search"></i>
-          <input name="q" value="{{.Data.Query}}" placeholder="نام یا مهارت؛ مثلاً Go یا React" aria-label="جستجو در اعضا">
+          <input type="search" name="q" value="{{.Data.Query}}" placeholder="نام، تخصص یا مهارت؛ مثلاً Go یا هوش مصنوعی" aria-label="جست‌وجو در اعضا" maxlength="160">
         </div>
-        <select name="experience" aria-label="سطح تجربه" style="height:34px;border:1px solid var(--border);border-radius:9px;background:var(--panel-2);color:var(--text);font-size:11.5px;padding:0 10px">
-          <option value="">همهٔ سطوح</option>
-          <option value="junior" {{if eq .Data.Experience "junior"}}selected{{end}}>Junior</option>
-          <option value="mid" {{if eq .Data.Experience "mid"}}selected{{end}}>Mid</option>
-          <option value="senior" {{if eq .Data.Experience "senior"}}selected{{end}}>Senior</option>
-          <option value="lead" {{if eq .Data.Experience "lead"}}selected{{end}}>Lead</option>
+        <select class="member-select" name="status" aria-label="وضعیت همکاری">
+          <option value="">همهٔ وضعیت‌ها</option>
+          {{range .Data.Statuses}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}
         </select>
-        <select name="availability" aria-label="آمادگی همکاری" style="height:34px;border:1px solid var(--border);border-radius:9px;background:var(--panel-2);color:var(--text);font-size:11.5px;padding:0 10px">
-          <option value="">همه</option>
-          <option value="open" {{if eq .Data.Availability "open"}}selected{{end}}>آماده همکاری</option>
-          <option value="freelance" {{if eq .Data.Availability "freelance"}}selected{{end}}>فریلنس</option>
-          <option value="closed" {{if eq .Data.Availability "closed"}}selected{{end}}>عدم آمادگی</option>
-        </select>
+        {{if .Data.Skill}}<input type="hidden" name="skill" value="{{.Data.Skill}}">{{end}}
         <button class="btn sm primary" type="submit">جست‌وجو</button>
+        {{if .Data.Filtered}}<a class="btn sm ghost" href="{{.Data.ResetURL}}"><i data-icon="x" class="icon-sm"></i> پاک کردن</a>{{end}}
+        <span class="result" aria-live="polite">{{.Data.Result}}</span>
       </form>
 
+      {{if .Data.Skills}}
+      <nav class="site-chips member-skill-chips" aria-label="فیلتر بر اساس مهارت">
+        <a class="site-chip{{if not .Data.Skill}} active{{end}}" href="{{.Data.AllURL}}"{{if not .Data.Skill}} aria-current="true"{{end}}>همه</a>
+        {{range .Data.Skills}}<a class="site-chip{{if .Active}} active{{end}}" href="{{.URL}}"{{if .Active}} aria-current="true"{{end}}><bdi>{{.Name}}</bdi> <span class="num">{{.Count}}</span></a>{{end}}
+      </nav>
+      {{end}}
+
       <div class="people-grid">
-        {{range .Data.Profiles}}
+        {{range .Data.Members}}
         <article class="person-card" data-reveal>
           <div class="person-top">
-            {{if .Avatar}}<img class="avatar" src="/avatars/{{.Avatar}}" alt="" loading="lazy" style="width:52px;height:52px;border-radius:16px">{{else}}<span class="person-avatar">{{slice .Username 0 1}}</span>{{end}}
+            {{if .AvatarURL}}<img class="person-avatar" src="{{.AvatarURL}}" alt="" width="52" height="52" loading="lazy" decoding="async">{{else}}<span class="person-avatar {{.Palette}}" aria-hidden="true">{{.Initial}}</span>{{end}}
             <div class="person-top-main">
-              <h3><a href="/members/{{.Username}}">{{.DisplayName}}</a></h3>
-              <div class="person-role"><bdi>@{{.Username}}</bdi></div>
+              <h3><a class="person-link" href="/members/{{.Username}}">{{.Name}}</a></h3>
+              <div class="person-role">{{.Headline}}</div>
               {{if .Location}}<div class="person-loc"><i data-icon="map-pin"></i> {{.Location}}</div>{{end}}
             </div>
           </div>
-          <p class="person-bio">{{.Headline}}</p>
-          <div class="person-tags">
-            {{if .Experience}}<span class="tag">{{if eq .Experience "junior"}}تازه‌کار{{else if eq .Experience "mid"}}سطح میانی{{else if eq .Experience "senior"}}باتجربه{{else if eq .Experience "lead"}}لید{{else}}{{.Experience}}{{end}}</span>{{end}}
-            {{range .SkillList}}<span class="tag plain">{{.}}</span>{{end}}
-          </div>
+          <p class="person-bio">{{.Bio}}</p>
+          {{if .Skills}}<div class="person-tags">
+            {{range .CardSkills}}<a class="tag plain" href="{{.URL}}"><bdi>{{.Name}}</bdi></a>{{end}}
+            {{with .MoreSkills}}<span class="tag plain">{{.}}</span>{{end}}
+          </div>{{end}}
           <div class="person-foot">
-            <span class="since">{{if eq .Availability "open"}}آماده همکاری{{else if eq .Availability "freelance"}}فریلنس{{else}}—{{end}}</span>
-            <a class="site-link" href="/members/{{.Username}}">دیدن پروفایل <i data-icon="arrow-left"></i></a>
+            <span class="since">{{with .Status}}<span class="status-dot {{.Dot}}"></span> {{.Label}}{{else}}<bdi class="mono">@{{.Username}}</bdi>{{end}}</span>
+            <a class="site-link" href="/members/{{.Username}}" tabindex="-1" aria-hidden="true">دیدن رزومه <i data-icon="arrow-left"></i></a>
           </div>
         </article>
         {{else}}
-        <div class="empty-state">عضو منطبق با جست‌وجو وجود ندارد.</div>
+        <div class="empty-state member-empty">
+          <i data-icon="users"></i>
+          {{if .Data.Filtered}}عضوی با این جست‌وجو پیدا نشد. <a class="site-link" href="{{.Data.ResetURL}}">دیدن همهٔ اعضا</a>{{else}}هنوز عضوی ثبت نشده است.{{end}}
+        </div>
         {{end}}
       </div>
-
-      <nav class="pagination section" aria-label="صفحات اعضا">{{if .Data.Prev}}<a class="btn ghost sm" href="{{.Data.Prev}}">قبلی</a>{{end}}<span class="meta">صفحه {{.Data.Page}}</span>{{if .Data.Next}}<a class="btn ghost sm" href="{{.Data.Next}}">بعدی</a>{{end}}</nav>
     </div>
   </section>
 {{end}}

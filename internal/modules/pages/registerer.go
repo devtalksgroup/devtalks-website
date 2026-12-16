@@ -23,7 +23,9 @@ var pageView = web.NewView(views, "views/page.html")
 var contactView = web.NewView(views, "views/contact.html")
 var adminView = web.NewView(views, "views/admin.html")
 
-type Handler struct{ DB *sql.DB; PublicURL string }
+// Members lists the usernames of the static member profiles (for the
+// sitemap and the home page count).
+type Handler struct{ DB *sql.DB; PublicURL string; Members []string }
 type Page struct{ Slug, Title, Body, SEOTitle, SEODescription string; Published int; HTML template.HTML }
 type Message struct {
 	ID                int64
@@ -48,7 +50,8 @@ func (h Handler) Register(m *http.ServeMux) {
 }
 func (h Handler) home(w http.ResponseWriter, r *http.Request) {
 	var d HomeData
-	err := h.DB.QueryRowContext(r.Context(), "SELECT (SELECT count(*) FROM users WHERE role='member' AND active=1),(SELECT count(*) FROM projects WHERE status='published'),(SELECT count(*) FROM posts WHERE status='published'),(SELECT count(*) FROM events WHERE status='published' OR status='completed')").Scan(&d.Members, &d.Projects, &d.Posts, &d.Events)
+	err := h.DB.QueryRowContext(r.Context(), "SELECT (SELECT count(*) FROM projects WHERE status='published'),(SELECT count(*) FROM posts WHERE status='published'),(SELECT count(*) FROM events WHERE status='published' OR status='completed')").Scan(&d.Projects, &d.Posts, &d.Events)
+	d.Members = len(h.Members)
 	if err != nil {
 		web.Error(w, err)
 		return

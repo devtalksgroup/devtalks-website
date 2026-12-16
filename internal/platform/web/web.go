@@ -132,7 +132,7 @@ func Security(secure bool, next http.Handler) http.Handler {
 		if secure {
 			w.Header().Set("Strict-Transport-Security", "max-age=31536000")
 		}
-		if strings.HasPrefix(r.URL.Path, "/static/") || strings.HasPrefix(r.URL.Path, "/media/") || r.URL.Path == "/healthz" {
+		if strings.HasPrefix(r.URL.Path, "/static/") || strings.HasPrefix(r.URL.Path, "/media/") || strings.HasPrefix(r.URL.Path, "/img/") || r.URL.Path == "/healthz" {
 			if r.Method == "GET" || r.Method == "HEAD" {
 				next.ServeHTTP(w, r)
 				return

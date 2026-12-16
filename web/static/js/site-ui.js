@@ -289,6 +289,10 @@
     D.addEventListener("htmx:load", (e) => {
       if (e.detail && e.detail.elt) hydrate(e.detail.elt);
     });
+    // Collapsed sections (e.g. extra projects on a resume) must still print.
+    window.addEventListener("beforeprint", () => {
+      $$("details[data-print-open]").forEach((d) => { d.open = true; });
+    });
   }
 
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot);

@@ -3,10 +3,12 @@ package app
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"io/fs"
 	"net/http"
 	"path/filepath"
 
+	"github.com/smae1993/kerman_dev_community/content"
 	"github.com/smae1993/kerman_dev_community/internal/config"
 	"github.com/smae1993/kerman_dev_community/internal/modules/admin"
 	"github.com/smae1993/kerman_dev_community/internal/modules/auth"
@@ -37,12 +39,16 @@ func NewWithBackup(ctx context.Context, c config.Config, db *sql.DB,b *backup.Se
 		return nil, err
 	}
 	a.Register(m)
-	p:=pages.Handler{DB:db,PublicURL:c.PublicURL}
+	directory, err := members.Load(content.FS)
+	if err != nil {
+		return nil, fmt.Errorf("load member profiles: %w", err)
+	}
+	p:=pages.Handler{DB:db,PublicURL:c.PublicURL,Members:directory.Usernames()}
 	p.Register(m)
 	media.Handler{DB:db,Dir:filepath.Join(c.DataDir,"library")}.Register(m)
 	admin.Handler{DB: db}.Register(m)
 	admin.SystemHandler{DBBackup:b}.Register(m)
-	members.Handler{DB: db, Images: storage.Images{Dir: filepath.Join(c.DataDir, "avatars")}}.Register(m)
+	members.Handler{DB: db, Images: storage.Images{Dir: filepath.Join(c.DataDir, "avatars")}, Members: directory}.Register(m)
 	projects.Handler{DB: db}.Register(m)
 	blog.Handler{DB: db, PublicURL: c.PublicURL}.Register(m)
 	notifications.Handler{DB: db}.Register(m)
